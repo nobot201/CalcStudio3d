@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrossSection 3D — Volume & Cross-Section Studio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Math.js for safe, human-friendly equation parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+
+  <!-- Three.js r128 & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Precision studio scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.4);
+    }
+
+    /* Custom precision range sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      border: 2px solid #060913;
+      margin-top: -6px;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+      background: #7dd3fc;
+    }
+    input[type="range"].amber-slider::-webkit-slider-thumb {
+      background: #fbbf24;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+    }
+    input[type="range"].amber-slider::-webkit-slider-thumb:hover {
+      background: #fde68a;
+    }
+
+    /* Subtle ambient studio glow behind the 3D stage */
+    .viewport-backdrop {
+      background:
+        radial-gradient(circle at 55% 42%, rgba(14, 165, 233, 0.11) 0%, rgba(16, 185, 129, 0.04) 36%, rgba(6, 9, 19, 1) 78%),
+        #060913;
+    }
+
+    .tab-panel {
+      animation: panelFade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#060913] text-slate-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden lg:overflow-hidden flex flex-col min-h-screen lg:h-screen">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-[#0a0f1e]/90 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-6 py-3 flex items-center justify-between gap-4 z-30 shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-cyan-500 to-emerald-500 p-[1px] shadow-lg shadow-sky-500/20">
+        <div class="w-full h-full rounded-[11px] bg-[#080d1a] flex items-center justify-center">
+          <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3L21 8.5V15.5L12 21L3 15.5V8.5L12 3Z" />
+            <path d="M3 8.5L12 14L21 8.5" stroke="#34d399" />
+            <path d="M12 14V21" stroke-opacity="0.7" />
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">CrossSection <span class="bg-gradient-to-r from-sky-400 to-emerald-400 bg-clip-text text-transparent">3D</span></h1>
+          <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-sky-500/10 text-sky-300 border border-sky-400/20">Calculus Studio</span>
+        </div>
+        <p class="hidden md:block text-[11px] text-slate-400">Known cross-section solids, auto-intersection solver &amp; volume integration</p>
+      </div>
+    </div>
+
+    <!-- Header Quick Actions & Preset Library -->
+    <div class="flex items-center gap-2">
+      <div class="relative">
+        <button id="examplesMenuBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-100 border border-white/[0.09] transition flex items-center gap-2 shadow-sm">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+          <span>Preset Solids</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Presets Dropdown -->
+        <div id="examplesDropdown" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-[#0d1426]/95 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
+          <div class="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Classic Calculus Solids</div>
+          <button type="button" data-preset="circle" class="preset-btn w-full text-left px-3 py-2.5 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-white">Circular Base Dome</div>
+              <div class="font-mono text-[10px] text-slate-400">±√(9 - x²) · [-3, 3]</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-400/20">Square</span>
+          </button>
+          <button type="button" data-preset="parabola" class="preset-btn w-full text-left px-3 py-2.5 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-white">Parabolic Lens</div>
+              <div class="font-mono text-[10px] text-slate-400">4 - x² &amp; x² - 4</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/20">Semicircle</span>
+          </button>
+          <button type="button" data-preset="sine" class="preset-btn w-full text-left px-3 py-2.5 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-white">Sine Wave Arch</div>
+              <div class="font-mono text-[10px] text-slate-400">3·sin(x) &amp; 0 · [0, π]</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-400/20">Equilateral</span>
+          </button>
+          <button type="button" data-preset="intersectParabolaLine" class="preset-btn w-full text-left px-3 py-2.5 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-white">Line &amp; Parabola</div>
+              <div class="font-mono text-[10px] text-slate-400">x + 2 &amp; x² · [-1, 2]</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-300 border border-purple-400/20">Right △</span>
+          </button>
+          <button type="button" data-preset="diamond" class="preset-btn w-full text-left px-3 py-2.5 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-white">Diamond Octahedron</div>
+              <div class="font-mono text-[10px] text-slate-400">3 - |x| &amp; |x| - 3</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-400/20">Rectangle</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 flex flex-col-reverse lg:flex-row min-h-0 relative">
+
+    <!-- LEFT CONTROL STUDIO SIDEBAR -->
+    <aside class="w-full lg:w-[410px] xl:w-[430px] bg-[#0a0f1e]/95 border-t lg:border-t-0 lg:border-r border-white/[0.08] flex flex-col min-h-0 shrink-0 z-20">
+
+      <!-- Step Navigation Pill Bar -->
+      <div class="px-4 pt-3.5 pb-2.5 border-b border-white/[0.07] shrink-0">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#050811] border border-white/[0.07]">
+          <button type="button" data-tab="curves" class="studio-tab py-2 px-3 rounded-lg text-xs font-semibold bg-gradient-to-r from-sky-500/20 to-emerald-500/15 text-white border border-sky-400/35 shadow-sm transition flex items-center justify-center gap-1.5">
+            <span class="w-4 h-4 rounded-full bg-sky-400/20 text-sky-300 text-[10px] flex items-center justify-center font-mono">1</span>
+            <span>Curves &amp; Intersections</span>
+          </button>
+          <button type="button" data-tab="shape" class="studio-tab py-2 px-3 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition flex items-center justify-center gap-1.5">
+            <span class="w-4 h-4 rounded-full bg-white/[0.06] text-slate-400 text-[10px] flex items-center justify-center font-mono">2</span>
+            <span>Cross-Section &amp; 3D</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Studio Body -->
+      <div class="flex-1 lg:overflow-y-auto p-5 space-y-5">
+
+        <!-- Validation / Status Message Banner -->
+        <div id="statusBanner" class="hidden rounded-xl p-3 text-xs font-medium border flex items-start gap-2.5 transition-all">
+          <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <span id="statusText"></span>
+        </div>
+
+        <!-- TAB 1: BASE CURVES & AUTO-INTERSECTOR -->
+        <div id="tab-curves" class="tab-panel space-y-4">
+
+          <!-- Equations Card -->
+          <div class="rounded-2xl bg-[#060a15] border border-white/[0.08] p-4 space-y-3.5 shadow-inner">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Bounding Equations</h2>
+                <p class="text-[11px] text-slate-400 mt-0.5">Supports <span class="font-mono text-slate-300">x^2, sqrt(), sin(), ln(), |x|, pi</span></p>
+              </div>
+              <button id="swapCurvesBtn" type="button" title="Swap f(x) and g(x)" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border border-white/[0.08] transition flex items-center gap-1">
+                <span>f ↔ g</span>
+              </button>
+            </div>
+
+            <!-- Curve 1: f(x) -->
+            <div class="space-y-1">
+              <div class="relative flex items-center">
+                <span class="absolute left-3.5 flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-400 select-none">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                  f(x) =
+                </span>
+                <input id="fxInput" type="text" value="sqrt(9 - x^2)" spellcheck="false" autocomplete="off"
+                  class="w-full bg-[#0b1224] border border-white/10 focus:border-emerald-400/70 focus:ring-2 focus:ring-emerald-500/20 rounded-xl pl-[4.5rem] pr-3 py-2.5 font-mono text-sm text-white outline-none transition" />
+              </div>
+            </div>
+
+            <!-- Curve 2: g(x) -->
+            <div class="space-y-1">
+              <div class="relative flex items-center">
+                <span class="absolute left-3.5 flex items-center gap-1.5 font-mono text-xs font-semibold text-cyan-400 select-none">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+                  g(x) =
+                </span>
+                <input id="gxInput" type="text" value="-sqrt(9 - x^2)" spellcheck="false" autocomplete="off"
+                  class="w-full bg-[#0b1224] border border-white/10 focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-500/20 rounded-xl pl-[4.5rem] pr-3 py-2.5 font-mono text-sm text-white outline-none transition" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto-Intersector & Bounds Card -->
+          <div class="rounded-2xl bg-[#060a15] border border-white/[0.08] p-4 space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Auto-Intersector &amp; Bounds</h3>
+                <p id="boundsSourceTag" class="text-[11px] text-emerald-400 font-mono mt-0.5">Intersects at x = -3, 3</p>
+              </div>
+              <button id="findIntersectionsBtn" type="button" title="Solve f(x) = g(x) and snap bounds [a, b]"
+                class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 transition flex items-center gap-1.5 shrink-0 shadow-sm">
+                <span id="autoBoundsDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="autoBoundsLabel">Auto: ON</span>
+              </button>
+            </div>
+
+            <!-- Detected Intersection Pills (Clickable to inspect or jump) -->
+            <div id="intersectionPillsRow" class="flex flex-wrap items-center gap-1.5"></div>
+
+            <!-- Multi-Region Switcher when 3+ intersections form multiple enclosed loops -->
+            <div id="multiIntervalBar" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-400/25 text-[11px]">
+              <span id="multiIntervalInfo" class="text-sky-200 font-mono truncate">Region 1/2: [-3.14, 0]</span>
+              <button id="nextIntervalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-sky-500/25 hover:bg-sky-500/35 text-sky-200 font-semibold shrink-0 transition">
+                Next Region ↻
+              </button>
+            </div>
+
+            <!-- Lower & Upper Bound Inputs -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="boundAInput" class="block text-[11px] font-medium text-slate-400 mb-1">Lower Bound (<span class="font-mono text-slate-300">a</span>)</label>
+                <input id="boundAInput" type="text" value="-3" spellcheck="false" autocomplete="off"
+                  class="w-full bg-[#0b1224] border border-white/10 focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 rounded-xl px-3 py-2 font-mono text-sm text-white outline-none transition" />
+              </div>
+              <div>
+                <label for="boundBInput" class="block text-[11px] font-medium text-slate-400 mb-1">Upper Bound (<span class="font-mono text-slate-300">b</span>)</label>
+                <input id="boundBInput" type="text" value="3" spellcheck="false" autocomplete="off"
+                  class="w-full bg-[#0b1224] border border-white/10 focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20 rounded-xl px-3 py-2 font-mono text-sm text-white outline-none transition" />
+              </div>
+            </div>
+
+            <!-- Live 2D Base Region & Intersection Mini-Plot -->
+            <div class="pt-1">
+              <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5">
+                <span class="uppercase tracking-wider font-semibold">2D Base Region Preview (xy-plane)</span>
+                <span class="font-mono text-emerald-400/90">● Intersections</span>
+              </div>
+              <div class="rounded-xl bg-[#04070f] border border-white/[0.07] overflow-hidden">
+                <svg id="baseRegion2DPlot" class="w-full h-32 block" viewBox="0 0 320 128" preserveAspectRatio="none"></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Step CTA -->
+          <button type="button" data-goto-tab="shape" class="goto-tab-btn w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500/20 to-emerald-500/15 hover:from-sky-500/30 hover:to-emerald-500/25 text-xs font-semibold text-white border border-sky-400/30 transition flex items-center justify-between shadow-sm">
+            <span>Configure Cross-Section Shape &amp; Size</span>
+            <span class="text-sky-300 font-mono">Step 2 →</span>
+          </button>
+        </div>
+
+        <!-- TAB 2: CROSS-SECTION SHAPE, SIZE & SLICE INSPECTOR -->
+        <div id="tab-shape" class="tab-panel hidden space-y-4">
+
+          <!-- Shape Selection Card -->
+          <div class="rounded-2xl bg-[#060a15] border border-white/[0.08] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Cross-Section Geometry</h2>
+                <p class="text-[11px] text-slate-400 mt-0.5">Slices perpendicular to x-axis</p>
+              </div>
+              <span id="areaFormulaBadge" class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-400/25">
+                A(x) = s²
+              </span>
+            </div>
+
+            <!-- 2-Column Shape Cards -->
+            <div class="grid grid-cols-2 gap-2" id="shapeSelectorGrid">
+              <button type="button" data-shape="square" class="shape-card active p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 bg-sky-500/15 border-sky-400/60 text-white">
+                <svg class="w-6 h-6 text-sky-400 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="6" y="6" width="20" height="20" rx="1.5" fill="currentColor" fill-opacity="0.18" />
+                  <line x1="6" y1="26" x2="26" y2="26" stroke="#34d399" stroke-width="2.5" />
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate">Square</div>
+                  <div class="text-[10px] font-mono text-slate-400">A = s²</div>
+                </div>
+              </button>
+
+              <button type="button" data-shape="semicircle" class="shape-card p-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 text-left transition flex items-center gap-2.5">
+                <svg class="w-6 h-6 text-sky-400 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 23 A 12 12 0 0 1 28 23 Z" fill="currentColor" fill-opacity="0.18" />
+                  <line x1="4" y1="23" x2="28" y2="23" stroke="#34d399" stroke-width="2.5" />
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate">Semicircle</div>
+                  <div class="text-[10px] font-mono text-slate-400">A = (π/8)s²</div>
+                </div>
+              </button>
+
+              <button type="button" data-shape="equilateral" class="shape-card p-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 text-left transition flex items-center gap-2.5">
+                <svg class="w-6 h-6 text-sky-400 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="16,5 28,26 4,26" fill="currentColor" fill-opacity="0.18" />
+                  <line x1="4" y1="26" x2="28" y2="26" stroke="#34d399" stroke-width="2.5" />
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate">Equilateral △</div>
+                  <div class="text-[10px] font-mono text-slate-400">A = (√3/4)s²</div>
+                </div>
+              </button>
+
+              <button type="button" data-shape="rightLeg" class="shape-card p-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 text-left transition flex items-center gap-2.5">
+                <svg class="w-6 h-6 text-sky-400 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="6,6 26,26 6,26" fill="currentColor" fill-opacity="0.18" />
+                  <line x1="6" y1="26" x2="26" y2="26" stroke="#34d399" stroke-width="2.5" />
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate">Right △ (Leg)</div>
+                  <div class="text-[10px] font-mono text-slate-400">A = ½s²</div>
+                </div>
+              </button>
+
+              <button type="button" data-shape="rightHyp" class="shape-card p-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 text-left transition flex items-center gap-2.5">
+                <svg class="w-6 h-6 text-sky-400 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="16,13 28,25 4,25" fill="currentColor" fill-opacity="0.18" />
+                  <line x1="4" y1="25" x2="28" y2="25" stroke="#34d399" stroke-width="2.5" />
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate">Right △ (Hyp)</div>
+                  <div class="text-[10px] font-mono text-slate-400">A = ¼s²</div>
+                </div>
+              </button>
+
+              <button type="button" data-shape="rectangle" class="shape-card p-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 text-left transition flex items-center gap-2.5">
+                <svg class="w-6 h-6 text-sky-400 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="12" width="22" height="14" rx="1.5" fill="currentColor" fill-opacity="0.18" />
+                  <line x1="5" y1="26" x2="27" y2="26" stroke="#34d399" stroke-width="2.5" />
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate">Rectangle</div>
+                  <div class="text-[10px] font-mono text-slate-400">A = k·s²</div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Custom Height Ratio Slider (Visible for Rectangle) -->
+            <div id="rectRatioContainer" class="hidden p-3 rounded-xl bg-sky-500/[0.08] border border-sky-400/25 space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-200 font-medium">Height Multiplier (<span class="font-mono text-sky-400">h = k·s</span>)</span>
+                <span id="rectRatioVal" class="font-mono text-sky-400 font-semibold">0.50×</span>
+              </div>
+              <input id="rectRatioSlider" type="range" min="0.1" max="3.0" step="0.05" value="0.5" class="w-full" />
+            </div>
+          </div>
+
+          <!-- Interactive Cross-Section Slice Inspector & Sweep -->
+          <div class="rounded-2xl bg-[#060a15] border border-amber-500/25 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="inspectorToggle" class="flex items-center gap-2 text-xs font-semibold text-amber-300 cursor-pointer">
+                <input id="inspectorToggle" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-amber-400 bg-slate-950 border-white/20 cursor-pointer" />
+                <span>Slice Inspector</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <button id="playSweepBtn" type="button" title="Animate cross-section slice across [a, b]" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition">
+                  ▶ Sweep
+                </button>
+                <button id="cutawayToggleBtn" type="button" title="Cut open the 3D solid at x₀" class="px-2 py-0.5 rounded-lg text-[10px] font-medium bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 border border-white/10 transition">
+                  Cutaway: Off
+                </button>
+                <span id="inspectorXVal" class="font-mono text-xs text-amber-400 font-semibold ml-1">x₀ = 0.00</span>
+              </div>
+            </div>
+
+            <input id="inspectorSlider" type="range" min="0" max="1" step="0.002" value="0.5" class="w-full amber-slider" />
+
+            <!-- 2D Cross-Section Blueprint + Real-Time Dimensions -->
+            <div id="inspectorHud" class="flex items-center gap-3.5 pt-1">
+              <div class="p-1.5 rounded-xl bg-[#0b1224] border border-white/[0.07] shrink-0">
+                <svg id="crossSectionDiagram" class="w-16 h-14 block" viewBox="0 0 80 64"></svg>
+              </div>
+              <div class="grid grid-cols-3 gap-2 flex-1 font-mono text-xs">
+                <div class="p-2 rounded-xl bg-[#0b1224] border border-white/[0.05]">
+                  <div class="text-[10px] text-slate-400 font-sans">Base s(x₀)</div>
+                  <div id="hudSliceBase" class="text-emerald-400 font-semibold mt-0.5">6.000</div>
+                </div>
+                <div class="p-2 rounded-xl bg-[#0b1224] border border-white/[0.05]">
+                  <div class="text-[10px] text-slate-400 font-sans">Height h(x₀)</div>
+                  <div id="hudSliceHeight" class="text-sky-300 font-semibold mt-0.5">6.000</div>
+                </div>
+                <div class="p-2 rounded-xl bg-[#0b1224] border border-white/[0.05]">
+                  <div class="text-[10px] text-slate-400 font-sans">Area A(x₀)</div>
+                  <div id="hudSliceArea" class="text-amber-300 font-semibold mt-0.5">36.000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Solid Rendering & Riemann Subdivisions -->
+          <div class="rounded-2xl bg-[#060a15] border border-white/[0.08] p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">3D Mesh &amp; Slabs</span>
+              <div class="grid grid-cols-3 gap-1 p-0.5 bg-[#0b1224] rounded-xl border border-white/[0.08]">
+                <button type="button" data-mode="hybrid" class="mode-btn py-1 px-2.5 rounded-lg text-[11px] font-semibold bg-sky-500 text-slate-950 shadow transition">
+                  Hybrid
+                </button>
+                <button type="button" data-mode="smooth" class="mode-btn py-1 px-2.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition">
+                  Solid
+                </button>
+                <button type="button" data-mode="riemann" class="mode-btn py-1 px-2.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition">
+                  Slabs
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5 pt-0.5">
+              <div class="space-y-1.5">
+                <div class="flex justify-between items-center text-[11px]">
+                  <span class="text-slate-400">Slices (<span class="font-mono text-sky-400">n</span>)</span>
+                  <span id="sliceCountVal" class="font-mono text-sky-400 font-semibold">24</span>
+                </div>
+                <input id="sliceCountSlider" type="range" min="4" max="120" step="1" value="24" class="w-full" />
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between items-center text-[11px]">
+                  <span class="text-slate-400">Shell Opacity</span>
+                  <span id="opacityVal" class="font-mono text-slate-300">65%</span>
+                </div>
+                <input id="opacitySlider" type="range" min="0.15" max="1.0" step="0.05" value="0.65" class="w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT 3D VIEWPORT STAGE -->
+    <section class="relative flex-1 h-[54vh] min-h-[370px] lg:h-auto viewport-backdrop overflow-hidden select-none">
+
+      <!-- Three.js WebGL Container -->
+      <div id="canvasContainer" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+      <!-- TOP-LEFT FLOATING VOLUME & INTEGRAL CARD -->
+      <div class="absolute top-4 left-4 max-w-[calc(100%-2rem)] sm:max-w-md bg-[#0a0f1e]/85 backdrop-blur-2xl border border-white/12 rounded-2xl px-4 py-3.5 shadow-2xl pointer-events-auto z-10">
+        <div class="flex items-center justify-between gap-5">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Exact Solid Volume</span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="exactVolumeDisplay" class="text-2xl sm:text-[26px] font-bold font-mono tracking-tight text-white">144.0000</span>
+              <span class="text-xs font-medium text-slate-400">units³</span>
+            </div>
+          </div>
+          <button id="toggleFormulaBtn" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 transition shrink-0">
+            Integral ▾
+          </button>
+        </div>
+
+        <!-- Expandable Integral & Riemann Breakdown -->
+        <div id="formulaDetailsDrawer" class="hidden mt-3 pt-3 border-t border-white/[0.08] space-y-2.5">
+          <div id="integralFormulaDisplay" class="font-mono text-[11px] text-sky-200 bg-[#050811] border border-white/[0.07] rounded-xl px-3 py-2 overflow-x-auto whitespace-nowrap">
+            V = ∫[-3 to 3] [2·√(9 - x²)]² dx
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <span>Riemann Sum (n=<span id="hudSliceN">24</span>):</span>
+            <span><strong id="riemannVolumeDisplay" class="text-sky-400 font-semibold">143.7500</strong> <span id="errorPctDisplay" class="text-slate-500">(0.17%)</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP-RIGHT COMPACT LEGEND PILL -->
+      <div class="hidden sm:flex absolute top-4 right-4 items-center gap-3 bg-[#0a0f1e]/80 backdrop-blur-xl border border-white/10 rounded-full px-3.5 py-1.5 text-[11px] text-slate-300 shadow-lg z-10 pointer-events-none">
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>f(x)</span>
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>g(x)</span>
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Slice x₀</span>
+      </div>
+
+      <!-- BOTTOM-CENTER FLOATING CAMERA DOCK -->
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-[#0a0f1e]/85 backdrop-blur-2xl border border-white/12 rounded-full p-1.5 shadow-2xl z-10">
+        <button id="camIsoBtn" type="button" title="3D Isometric View" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-white/12 text-white hover:bg-white/20 transition">
+          3D Iso
+        </button>
+        <button id="camTopBtn" type="button" title="Top-Down 2D Base Region View" class="px-3.5 py-1 rounded-full text-xs font-medium text-slate-300 hover:bg-white/10 hover:text-white transition">
+          Top (xy)
+        </button>
+        <button id="camFrontBtn" type="button" title="Side Profile View" class="px-3.5 py-1 rounded-full text-xs font-medium text-slate-300 hover:bg-white/10 hover:text-white transition">
+          Side
+        </button>
+        <div class="w-px h-4 bg-white/12 mx-0.5"></div>
+        <button id="toggleAxesBtn" type="button" title="Toggle Coordinate Grid & Axes" class="px-3.5 py-1 rounded-full text-xs font-medium text-sky-300 hover:bg-white/10 transition">
+          Grid: On
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /**
+     * CrossSection 3D — Interactive Calculus Volume & Cross-Section Visualizer
+     * Architecture:
+     *  1. AppState & Presets: Centralized state for equations, auto-intersector, shapes, and rendering.
+     *  2. MathEngine: Human-friendly expression normalizer, Math.js evaluator, multi-scale root &
+     *     intersection solver (handling sign changes, tangent roots, and domain-edge roots),
+     *     Simpson's Rule volume integrator, and Riemann sum calculator.
+     *  3. GeometryBuilder: Builds normalized 2D cross-section profiles, smooth lofted 3D meshes,
+     *     extruded Riemann slabs, 2D base footprints, glowing intersection pins, and slice overlays.
+     *  4. SceneManager: Three.js WebGLRenderer, OrbitControls, studio lighting, and animation loop.
+     *  5. UIController: Wires controls, live 2D base region SVG plot, cross-section blueprint,
+     *     animated sweep playback, and volume HUD.
+     */
+
+    // =========================================================================
+    // 1. APPLICATION STATE & PRESETS
+    // =========================================================================
+    const PRESETS = {
+      circle: {
+        name: 'Circular Base Dome',
+        fx: 'sqrt(9 - x^2)',
+        gx: '-sqrt(9 - x^2)',
+        a: '-3',
+        b: '3',
+        shape: 'square',
+        rectRatio: 0.5,
+      },
+      parabola: {
+        name: 'Parabolic Lens',
+        fx: '4 - x^2',
+        gx: 'x^2 - 4',
+        a: '-2',
+        b: '2',
+        shape: 'semicircle',
+        rectRatio: 0.5,
+      },
+      sine: {
+        name: 'Sine Wave Arch',
+        fx: '3 * sin(x)',
+        gx: '0',
+        a: '0',
+        b: 'pi',
+        shape: 'equilateral',
+        rectRatio: 0.5,
+      },
+      intersectParabolaLine: {
+        name: 'Line & Parabola',
+        fx: 'x + 2',
+        gx: 'x^2',
+        a: '-1',
+        b: '2',
+        shape: 'rightLeg',
+        rectRatio: 0.5,
+      },
+      diamond: {
+        name: 'Diamond Octahedron',
+        fx: '3 - abs(x)',
+        gx: 'abs(x) - 3',
+        a: '-3',
+        b: '3',
+        shape: 'rectangle',
+        rectRatio: 0.75,
+      },
+    };
+
+    const SHAPE_META = {
+      square: {
+        title: 'Square Cross-Section',
+        formulaBadge: 'A(x) = s²',
+        heightFactor: () => 1.0,
+        areaFactor: () => 1.0,
+        integralFactorTex: '',
+      },
+      semicircle: {
+        title: 'Semicircle Cross-Section',
+        formulaBadge: 'A(x) = (π/8)s²',
+        heightFactor: () => 0.5,
+        areaFactor: () => Math.PI / 8,
+        integralFactorTex: '(π/8)·',
+      },
+      equilateral: {
+        title: 'Equilateral Triangle',
+        formulaBadge: 'A(x) = (√3/4)s²',
+        heightFactor: () => Math.sqrt(3) / 2,
+        areaFactor: () => Math.sqrt(3) / 4,
+        integralFactorTex: '(√3/4)·',
+      },
+      rightLeg: {
+        title: 'Isosceles Right △ (Leg on Base)',
+        formulaBadge: 'A(x) = ½s²',
+        heightFactor: () => 1.0,
+        areaFactor: () => 0.5,
+        integralFactorTex: '(1/2)·',
+      },
+      rightHyp: {
+        title: 'Isosceles Right △ (Hypotenuse on Base)',
+        formulaBadge: 'A(x) = ¼s²',
+        heightFactor: () => 0.5,
+        areaFactor: () => 0.25,
+        integralFactorTex: '(1/4)·',
+      },
+      rectangle: {
+        title: 'Custom Rectangle Cross-Section',
+        formulaBadge: 'A(x) = k·s²',
+        heightFactor: (k) => k,
+        areaFactor: (k) => k,
+        integralFactorTex: (k) => `${Number(k).toFixed(2)}·`,
+      },
+    };
+
+    const AppState = {
+      fxRaw: 'sqrt(9 - x^2)',
+      gxRaw: '-sqrt(9 - x^2)',
+      aRaw: '-3',
+      bRaw: '3',
+      a: -3,
+      b: 3,
+      autoBounds: true,
+      detectedRoots: [],
+      detectedIntervals: [],
+      activeIntervalIdx: 0,
+      fxCompiled: null,
+      gxCompiled: null,
+      shape: 'square',
+      rectRatio: 0.5,
+      renderMode: 'hybrid',
+      sliceCount: 24,
+      opacity: 0.65,
+      showInspector: true,
+      cutaway: false,
+      inspectorT: 0.5,
+      isSweeping: false,
+      sweepDir: 1,
+      showAxes: true,
+    };
+
+    // =========================================================================
+    // 2. MATH, AUTO-INTERSECTOR & NUMERICAL INTEGRATION ENGINE
+    // =========================================================================
+    const MathEngine = {
+      /**
+       * Normalizes human-written math expressions into clean Math.js syntax.
+       */
+      preprocessExpr(rawStr) {
+        if (!rawStr) return '';
+        let s = rawStr.trim();
+
+        // Strip leading "y =", "f(x) =", "g(x) ="
+        s = s.replace(/^\s*(?:y|[a-zA-Z]\s*\(\s*x\s*\))\s*=\s*/i, '');
+
+        // Normalize unicode operators & constants
+        s = s
+          .replace(/[−–—]/g, '-')
+          .replace(/[×·]/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/π/g, 'pi')
+          .replace(/√/g, 'sqrt');
+
+        // Convert |expr| vertical bars to abs(expr)
+        s = s.replace(/\|([^|]+)\|/g, 'abs($1)');
+
+        // Convert trig powers like sin^2(x) -> (sin(x))^2
+        s = s.replace(
+          /\b(sin|cos|tan|sec|csc|cot)\s*\^\s*(\d+|\([^)]+\))\s*\(([^()]+)\)/gi,
+          '($1($3))^$2'
+        );
+
+        // Convert ln(...) and inverse trig arcsin/arccos/arctan
+        s = s
+          .replace(/\bln\s*\(/gi, 'log(')
+          .replace(/\barcsin\s*\(/gi, 'asin(')
+          .replace(/\barccos\s*\(/gi, 'acos(')
+          .replace(/\barctan\s*\(/gi, 'atan(');
+
+        return s.trim();
+      },
+
+      compileEquations(fxStr, gxStr) {
+        const cleanF = this.preprocessExpr(fxStr);
+        const cleanG = this.preprocessExpr(gxStr);
+        if (!cleanF || !cleanG) {
+          throw new Error('Please enter expressions for both f(x) and g(x).');
+        }
+        try {
+          const fComp = math.compile(cleanF);
+          const gComp = math.compile(cleanG);
+
+          // Probe at multiple points to confirm valid numeric expressions
+          const probePoints = [0.25, 1.0, -0.5, 2.5];
+          let anyValid = false;
+          for (const px of probePoints) {
+            const vf = fComp.evaluate({ x: px, ln: Math.log });
+            const vg = gComp.evaluate({ x: px, ln: Math.log });
+            if (typeof vf === 'function' || typeof vg === 'function') {
+              throw new Error('Enter an expression in terms of x (for example: x + 2).');
+            }
+            if (!Number.isNaN(this.safeEval(fComp, px)) || !Number.isNaN(this.safeEval(gComp, px))) {
+              anyValid = true;
+            }
+          }
+          if (!anyValid) {
+            throw new Error('Equations did not evaluate to real numbers.');
+          }
+          return { fComp, gComp };
+        } catch (err) {
+          throw new Error(`Equation syntax error: ${err.message}`);
+        }
+      },
+
+      evalScalar(exprStr) {
+        const clean = this.preprocessExpr(exprStr);
+        if (!clean) {
+          throw new Error('Bounds a and b cannot be empty.');
+        }
+        try {
+          const val = math.evaluate(clean, { ln: Math.log });
+          if (typeof val !== 'number' || !Number.isFinite(val)) {
+            throw new Error('Bound must evaluate to a finite real number.');
+          }
+          return val;
+        } catch (err) {
+          throw new Error(`Invalid bound "${exprStr}": ${err.message}`);
+        }
+      },
+
+      safeEval(compiledExpr, x) {
+        if (!compiledExpr) return NaN;
+        try {
+          const val = compiledExpr.evaluate({ x, ln: Math.log });
+          if (typeof val === 'number') {
+            return Number.isFinite(val) ? val : NaN;
+          }
+          if (val && typeof val === 'object' && 're' in val && 'im' in val) {
+            return Math.abs(val.im) < 1e-6 && Number.isFinite(val.re) ? val.re : NaN;
+          }
+          return NaN;
+        } catch {
+          return NaN;
+        }
+      },
+
+      evaluateAt(x) {
+        const yTop = this.safeEval(AppState.fxCompiled, x);
+        const yBot = this.safeEval(AppState.gxCompiled, x);
+        if (Number.isNaN(yTop) || Number.isNaN(yBot)) {
+          return { valid: false, yTop: NaN, yBot: NaN, s: 0, h: 0, area: 0 };
+        }
+        const s = Math.abs(yTop - yBot);
+        const meta = SHAPE_META[AppState.shape];
+        const h = meta.heightFactor(AppState.rectRatio) * s;
+        const area = meta.areaFactor(AppState.rectRatio) * s * s;
+        return { valid: true, yTop, yBot, s, h, area };
+      },
+
+      computeExactVolume(a, b) {
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        const span = hi - lo;
+        if (span <= 0) return 0;
+
+        const n = 1000;
+        const eps = span * 1e-7;
+        const start = lo + eps;
+        const end = hi - eps;
+        const h = (end - start) / n;
+
+        let sum = 0;
+        let validCount = 0;
+
+        for (let i = 0; i <= n; i++) {
+          const x = start + i * h;
+          const res = this.evaluateAt(x);
+          if (!res.valid) continue;
+          validCount++;
+          const weight = i === 0 || i === n ? 1 : i % 2 === 1 ? 4 : 2;
+          sum += weight * res.area;
+        }
+
+        if (validCount < n * 0.25) return NaN;
+        const sign = b >= a ? 1 : -1;
+        return sign * (h / 3) * sum;
+      },
+
+      computeRiemannVolume(a, b, N) {
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        const dx = (hi - lo) / N;
+        let sum = 0;
+
+        for (let i = 0; i < N; i++) {
+          const xMid = lo + (i + 0.5) * dx;
+          const res = this.evaluateAt(xMid);
+          if (res.valid) {
+            sum += res.area * dx;
+          }
+        }
+        const sign = b >= a ? 1 : -1;
+        return sign * sum;
+      },
+
+      formatRoot(val) {
+        if (Math.abs(val) < 1e-7) return '0';
+        const nearestInt = Math.round(val);
+        if (Math.abs(val - nearestInt) < 1e-6) {
+          return String(nearestInt);
+        }
+        if (Math.abs(val - Math.PI) < 1e-6) return 'pi';
+        if (Math.abs(val + Math.PI) < 1e-6) return '-pi';
+        if (Math.abs(val - 2 * Math.PI) < 1e-6) return '2*pi';
+        if (Math.abs(val + 2 * Math.PI) < 1e-6) return '-2*pi';
+        if (Math.abs(val - Math.PI / 2) < 1e-6) return 'pi/2';
+        if (Math.abs(val + Math.PI / 2) < 1e-6) return '-pi/2';
+        return Number(val.toFixed(4)).toString();
+      },
+
+      /**
+       * Multi-scale root & intersection solver for f(x) = g(x).
+       * Handles:
+       *  - Transverse sign-change intersections (via bisection)
+       *  - Tangent / even-multiplicity intersections (via golden-section search)
+       *  - Domain-edge intersections & roots immediately adjacent to domain edges
+       *  - Asymptote rejection (checks residual and finite function magnitude)
+       */
+      findBounds(fComp, gComp) {
+        const diff = (x) => {
+          const y1 = this.safeEval(fComp, x);
+          const y2 = this.safeEval(gComp, x);
+          if (Number.isNaN(y1) || Number.isNaN(y2)) return NaN;
+          if (Math.abs(y1) > 1e7 || Math.abs(y2) > 1e7) return NaN;
+          return y1 - y2;
+        };
+
+        const bisectSignChange = (xLeft, xRight) => {
+          let lo = xLeft;
+          let hi = xRight;
+          let dLo = diff(lo);
+          let dHi = diff(hi);
+          if (Number.isNaN(dLo) || Number.isNaN(dHi) || dLo * dHi > 0) return null;
+
+          for (let iter = 0; iter < 60; iter++) {
+            const mid = 0.5 * (lo + hi);
+            const dMid = diff(mid);
+            if (Number.isNaN(dMid)) break;
+            if (Math.abs(dMid) < 1e-12) {
+              lo = hi = mid;
+              break;
+            }
+            if (dLo * dMid <= 0) {
+              hi = mid;
+            } else {
+              lo = mid;
+              dLo = dMid;
+            }
+          }
+          const candidate = 0.5 * (lo + hi);
+          const res = Math.abs(diff(candidate));
+          return !Number.isNaN(res) && res < 1e-4 ? candidate : null;
+        };
+
+        const scanRange = (minX, maxX, steps) => {
+          const roots = [];
+          const domainEdges = [];
+          const step = (maxX - minX) / steps;
+
+          let prevX = minX;
+          let prevD = diff(prevX);
+          let prevAbs = Math.abs(prevD);
+          let prevPrevAbs = Infinity;
+
+          for (let i = 1; i <= steps; i++) {
+            const x = minX + i * step;
+            const currD = diff(x);
+            const currAbs = Math.abs(currD);
+            const prevValid = !Number.isNaN(prevD);
+            const currValid = !Number.isNaN(currD);
+
+            if (prevValid && currValid) {
+              // 1. Exact grid hit
+              if (currAbs < 1e-10) {
+                roots.push(x);
+              }
+              // 2. Sign change -> bisect
+              else if (prevD * currD < 0) {
+                const r = bisectSignChange(prevX, x);
+                if (r !== null) roots.push(r);
+              }
+
+              // 3. Local minimum of |diff(x)| -> tangent / double root
+              if (
+                i >= 2 &&
+                !Number.isNaN(prevPrevAbs) &&
+                prevAbs <= prevPrevAbs &&
+                prevAbs <= currAbs &&
+                prevAbs < 0.12
+              ) {
+                let a = minX + (i - 2) * step;
+                let b = x;
+                const phi = (Math.sqrt(5) - 1) / 2;
+                let c = b - phi * (b - a);
+                let d = a + phi * (b - a);
+                for (let iter = 0; iter < 60; iter++) {
+                  const fc = Math.abs(diff(c));
+                  const fd = Math.abs(diff(d));
+                  if (Number.isNaN(fc) || Number.isNaN(fd)) break;
+                  if (fc < fd) {
+                    b = d;
+                    d = c;
+                    c = b - phi * (b - a);
+                  } else {
+                    a = c;
+                    c = d;
+                    d = a + phi * (b - a);
+                  }
+                }
+                const candidate = 0.5 * (a + b);
+                const res = Math.abs(diff(candidate));
+                if (!Number.isNaN(res) && res < 1e-4) {
+                  roots.push(candidate);
+                }
+              }
+            } else if (prevValid !== currValid) {
+              // 4. Domain boundary transition (e.g., sqrt(x) at x = 0)
+              let validSide = prevValid ? prevX : x;
+              let invalidSide = prevValid ? x : prevX;
+              for (let iter = 0; iter < 55; iter++) {
+                const mid = 0.5 * (validSide + invalidSide);
+                if (!Number.isNaN(diff(mid))) {
+                  validSide = mid;
+                } else {
+                  invalidSide = mid;
+                }
+              }
+              domainEdges.push(validSide);
+
+              // Check if the domain boundary itself is an intersection
+              if (Math.abs(diff(validSide)) < 1e-3) {
+                roots.push(validSide);
+              }
+
+              // ALSO check if a sign change occurs between the domain boundary and the valid grid endpoint!
+              const gridValidEnd = prevValid ? prevX : x;
+              const dEdge = diff(validSide);
+              const dEnd = diff(gridValidEnd);
+              if (!Number.isNaN(dEdge) && !Number.isNaN(dEnd) && dEdge * dEnd < 0) {
+                const r = bisectSignChange(
+                  Math.min(validSide, gridValidEnd),
+                  Math.max(validSide, gridValidEnd)
+                );
+                if (r !== null) roots.push(r);
+              }
+            }
+
+            prevPrevAbs = prevAbs;
+            prevX = x;
+            prevD = currD;
+            prevAbs = currAbs;
+          }
+
+          return { roots, domainEdges };
+        };
+
+        // Run both a high-resolution local scan [-15, 15] and a wide scan [-150, 150]
+        const fine = scanRange(-15, 15, 3000);
+        const wide = scanRange(-150, 150, 6000);
+
+        const dedupe = (arr) => {
+          const sorted = arr
+            .map((v) => (Math.abs(v) < 1e-7 ? 0 : v))
+            .sort((a, b) => a - b);
+          const unique = [];
+          for (const r of sorted) {
+            if (unique.length === 0 || Math.abs(r - unique[unique.length - 1]) > 1e-4) {
+              unique.push(r);
+            }
+          }
+          return unique;
+        };
+
+        const uniqueRoots = dedupe([...fine.roots, ...wide.roots]);
+        const rootObjects = uniqueRoots.map((r) => ({
+          x: r,
+          y: this.safeEval(fComp, r),
+          xStr: this.formatRoot(r),
+        }));
+
+        if (uniqueRoots.length >= 2) {
+          const validIntervals = [];
+          for (let i = 0; i < uniqueRoots.length - 1; i++) {
+            const r1 = uniqueRoots[i];
+            const r2 = uniqueRoots[i + 1];
+            if (r2 - r1 < 1e-4) continue;
+            const midD = Math.abs(diff(0.5 * (r1 + r2)));
+            if (Number.isNaN(midD) || midD < 1e-5) continue;
+            validIntervals.push({
+              a: r1,
+              b: r2,
+              aStr: this.formatRoot(r1),
+              bStr: this.formatRoot(r2),
+            });
+          }
+
+          if (validIntervals.length > 0) {
+            let bestIdx = 0;
+            let bestScore = Infinity;
+            validIntervals.forEach((iv, idx) => {
+              const mid = 0.5 * (iv.a + iv.b);
+              const score = Math.abs(mid) - (mid >= 0 ? 1e-6 : 0);
+              if (score < bestScore) {
+                bestScore = score;
+                bestIdx = idx;
+              }
+            });
+
+            const chosen = validIntervals[bestIdx];
+            return {
+              found: true,
+              a: chosen.a,
+              b: chosen.b,
+              aStr: chosen.aStr,
+              bStr: chosen.bStr,
+              intervals: validIntervals,
+              defaultIdx: bestIdx,
+              rootObjects,
+              allRoots: rootObjects.map((ro) => ro.xStr),
+              type: 'intersections',
+            };
+          }
+        }
+
+        // Fallback to bounded real-domain endpoints (e.g., sqrt(9 - x^2) and 1)
+        const uniqueEdges = dedupe([...fine.domainEdges, ...wide.domainEdges]);
+        if (uniqueEdges.length >= 2) {
+          const r1 = uniqueEdges[0];
+          const r2 = uniqueEdges[uniqueEdges.length - 1];
+          if (r2 - r1 > 1e-4 && !Number.isNaN(diff(0.5 * (r1 + r2)))) {
+            const aStr = this.formatRoot(r1);
+            const bStr = this.formatRoot(r2);
+            return {
+              found: true,
+              a: r1,
+              b: r2,
+              aStr,
+              bStr,
+              intervals: [{ a: r1, b: r2, aStr, bStr }],
+              defaultIdx: 0,
+              rootObjects,
+              allRoots: [aStr, bStr],
+              type: 'domain',
+            };
+          }
+        }
+
+        return { found: false, intervals: [], rootObjects, allRoots: rootObjects.map((ro) => ro.xStr) };
+      },
+    };
+
+    // =========================================================================
+    // 3. 3D GEOMETRY & MESH BUILDER
+    // =========================================================================
+    const GeometryBuilder = {
+      getProfilePoints(shape, rectRatio) {
+        switch (shape) {
+          case 'square':
+            return [
+              [0, 0],
+              [1, 0],
+              [1, 1],
+              [0, 1],
+            ];
+          case 'rectangle':
+            return [
+              [0, 0],
+              [1, 0],
+              [1, rectRatio],
+              [0, rectRatio],
+            ];
+          case 'equilateral':
+            return [
+              [0, 0],
+              [1, 0],
+              [0.5, Math.sqrt(3) / 2],
+            ];
+          case 'rightLeg':
+            return [
+              [0, 0],
+              [1, 0],
+              [1, 1],
+            ];
+          case 'rightHyp':
+            return [
+              [0, 0],
+              [1, 0],
+              [0.5, 0.5],
+            ];
+          case 'semicircle': {
+            const pts = [];
+            const segs = 32;
+            for (let k = 0; k <= segs; k++) {
+              const theta = (k / segs) * Math.PI;
+              const u = 0.5 + 0.5 * Math.cos(theta);
+              const v = 0.5 * Math.sin(theta);
+              pts.push([u, v]);
+            }
+            return pts;
+          }
+          default:
+            return [
+              [0, 0],
+              [1, 0],
+              [1, 1],
+              [0, 1],
+            ];
+        }
+      },
+
+      mapPoint(x, yTop, yBot, u, v) {
+        const yLow = Math.min(yTop, yBot);
+        const yHigh = Math.max(yTop, yBot);
+        const s = yHigh - yLow;
+        const yMath = yLow + u * s;
+        const heightWorld = v * s;
+        return new THREE.Vector3(x, heightWorld, -yMath);
+      },
+
+      buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride = null) {
+        const lo = Math.min(a, b);
+        const rawHi = Math.max(a, b);
+        const hi = maxXOverride !== null ? Math.max(lo + 1e-4, Math.min(rawHi, maxXOverride)) : rawHi;
+        const steps = 120;
+        const profile = this.getProfilePoints(shape, rectRatio);
+        const M = profile.length;
+
+        const slices = [];
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const x = lo + t * (hi - lo);
+          const evalRes = MathEngine.evaluateAt(x);
+          if (!evalRes.valid) {
+            slices.push(null);
+            continue;
+          }
+          const ring = profile.map(([u, v]) =>
+            this.mapPoint(x, evalRes.yTop, evalRes.yBot, u, v)
+          );
+          slices.push({ ring, s: evalRes.s });
+        }
+
+        const positions = [];
+        const addTri = (p1, p2, p3) => {
+          positions.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z, p3.x, p3.y, p3.z);
+        };
+
+        for (let i = 0; i < steps; i++) {
+          const curr = slices[i];
+          const next = slices[i + 1];
+          if (!curr || !next) continue;
+
+          for (let j = 0; j < M; j++) {
+            const jNext = (j + 1) % M;
+            addTri(curr.ring[j], curr.ring[jNext], next.ring[jNext]);
+            addTri(curr.ring[j], next.ring[jNext], next.ring[j]);
+          }
+        }
+
+        const capSlice = (slice, flip) => {
+          if (!slice || slice.s < 1e-4) return;
+          const ring = slice.ring;
+          for (let j = 1; j < M - 1; j++) {
+            if (flip) {
+              addTri(ring[0], ring[j + 1], ring[j]);
+            } else {
+              addTri(ring[0], ring[j], ring[j + 1]);
+            }
+          }
+        };
+        const firstValid = slices.find((sl) => sl && sl.s >= 1e-4);
+        const lastValid = [...slices].reverse().find((sl) => sl && sl.s >= 1e-4);
+        capSlice(firstValid, true);
+        capSlice(lastValid, false);
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geometry.computeVertexNormals();
+
+        const material = new THREE.MeshPhysicalMaterial({
+          color: 0x0ea5e9,
+          emissive: 0x0284c7,
+          emissiveIntensity: 0.22,
+          roughness: 0.24,
+          metalness: 0.1,
+          clearcoat: 0.35,
+          clearcoatRoughness: 0.25,
+          transparent: opacity < 0.99,
+          opacity: opacity,
+          side: THREE.DoubleSide,
+          depthWrite: opacity >= 0.95,
+        });
+
+        return new THREE.Mesh(geometry, material);
+      },
+
+      buildWireframeRibs(a, b, N, shape, rectRatio, maxXOverride = null) {
+        const lo = Math.min(a, b);
+        const rawHi = Math.max(a, b);
+        const hi = maxXOverride !== null ? Math.max(lo + 1e-4, Math.min(rawHi, maxXOverride)) : rawHi;
+        const profile = this.getProfilePoints(shape, rectRatio);
+        const M = profile.length;
+        const linePositions = [];
+
+        for (let i = 0; i <= N; i++) {
+          const x = lo + (i / N) * (rawHi - lo);
+          if (x > hi + 1e-6) break;
+          const evalRes = MathEngine.evaluateAt(x);
+          if (!evalRes.valid || evalRes.s < 1e-5) continue;
+
+          const ring = profile.map(([u, v]) =>
+            this.mapPoint(x, evalRes.yTop, evalRes.yBot, u, v)
+          );
+          for (let j = 0; j < M; j++) {
+            const p1 = ring[j];
+            const p2 = ring[(j + 1) % M];
+            linePositions.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+          }
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+        const mat = new THREE.LineBasicMaterial({
+          color: 0xbae6fd,
+          transparent: true,
+          opacity: 0.48,
+        });
+        return new THREE.LineSegments(geo, mat);
+      },
+
+      buildRiemannSlabs(a, b, N, shape, rectRatio, opacity, maxXOverride = null) {
+        const group = new THREE.Group();
+        const lo = Math.min(a, b);
+        const rawHi = Math.max(a, b);
+        const hi = maxXOverride !== null ? Math.max(lo + 1e-4, Math.min(rawHi, maxXOverride)) : rawHi;
+        const dx = (rawHi - lo) / N;
+        const profile = this.getProfilePoints(shape, rectRatio);
+        const M = profile.length;
+
+        const positions = [];
+        const edgePositions = [];
+        const addTri = (p1, p2, p3) => {
+          positions.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z, p3.x, p3.y, p3.z);
+        };
+
+        for (let i = 0; i < N; i++) {
+          const x0 = lo + i * dx;
+          if (x0 >= hi - 1e-6) break;
+          const x1 = Math.min(x0 + dx, hi);
+          const xMid = 0.5 * (x0 + x1);
+          const evalRes = MathEngine.evaluateAt(xMid);
+          if (!evalRes.valid || evalRes.s < 1e-5) continue;
+
+          const inset = Math.min(dx * 0.03, (x1 - x0) * 0.25);
+          const leftRing = profile.map(([u, v]) =>
+            this.mapPoint(x0 + inset, evalRes.yTop, evalRes.yBot, u, v)
+          );
+          const rightRing = profile.map(([u, v]) =>
+            this.mapPoint(x1 - inset, evalRes.yTop, evalRes.yBot, u, v)
+          );
+
+          for (let j = 0; j < M; j++) {
+            const jNext = (j + 1) % M;
+            addTri(leftRing[j], rightRing[j], rightRing[jNext]);
+            addTri(leftRing[j], rightRing[jNext], leftRing[jNext]);
+
+            edgePositions.push(
+              leftRing[j].x, leftRing[j].y, leftRing[j].z,
+              leftRing[jNext].x, leftRing[jNext].y, leftRing[jNext].z,
+              rightRing[j].x, rightRing[j].y, rightRing[j].z,
+              rightRing[jNext].x, rightRing[jNext].y, rightRing[jNext].z
+            );
+          }
+
+          for (let j = 1; j < M - 1; j++) {
+            addTri(leftRing[0], leftRing[j + 1], leftRing[j]);
+            addTri(rightRing[0], rightRing[j], rightRing[j + 1]);
+          }
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geo.computeVertexNormals();
+
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: 0x38bdf8,
+          emissive: 0x0284c7,
+          emissiveIntensity: 0.22,
+          roughness: 0.26,
+          metalness: 0.08,
+          transparent: opacity < 0.99,
+          opacity: opacity,
+          side: THREE.DoubleSide,
+        });
+        group.add(new THREE.Mesh(geo, mat));
+
+        const edgeGeo = new THREE.BufferGeometry();
+        edgeGeo.setAttribute('position', new THREE.Float32BufferAttribute(edgePositions, 3));
+        const edgeMat = new THREE.LineBasicMaterial({
+          color: 0xe0f2fe,
+          transparent: true,
+          opacity: 0.58,
+        });
+        group.add(new THREE.LineSegments(edgeGeo, edgeMat));
+
+        return group;
+      },
+
+      /**
+       * Builds the 2D base region footprint plus glowing 3D markers at intersection points
+       */
+      buildBaseRegion(a, b, rootObjects = []) {
+        const group = new THREE.Group();
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        const steps = 130;
+
+        const topPts = [];
+        const botPts = [];
+        const fillPositions = [];
+
+        for (let i = 0; i <= steps; i++) {
+          const x = lo + (i / steps) * (hi - lo);
+          const res = MathEngine.evaluateAt(x);
+          if (!res.valid) continue;
+          topPts.push(new THREE.Vector3(x, 0.005, -res.yTop));
+          botPts.push(new THREE.Vector3(x, 0.005, -res.yBot));
+        }
+
+        if (topPts.length >= 2) {
+          const topGeo = new THREE.BufferGeometry().setFromPoints(topPts);
+          const topMat = new THREE.LineBasicMaterial({ color: 0x34d399 });
+          group.add(new THREE.Line(topGeo, topMat));
+
+          const botGeo = new THREE.BufferGeometry().setFromPoints(botPts);
+          const botMat = new THREE.LineBasicMaterial({ color: 0x22d3ee });
+          group.add(new THREE.Line(botGeo, botMat));
+
+          const startSeg = new THREE.BufferGeometry().setFromPoints([topPts[0], botPts[0]]);
+          const endSeg = new THREE.BufferGeometry().setFromPoints([
+            topPts[topPts.length - 1],
+            botPts[botPts.length - 1],
+          ]);
+          const capMat = new THREE.LineBasicMaterial({ color: 0x6ee7b7, transparent: true, opacity: 0.75 });
+          group.add(new THREE.Line(startSeg, capMat));
+          group.add(new THREE.Line(endSeg, capMat));
+
+          for (let i = 0; i < topPts.length - 1; i++) {
+            const t0 = topPts[i];
+            const b0 = botPts[i];
+            const b1 = botPts[i + 1];
+            const t1 = topPts[i + 1];
+            fillPositions.push(
+              t0.x, 0.002, t0.z,
+              b0.x, 0.002, b0.z,
+              b1.x, 0.002, b1.z,
+              t0.x, 0.002, t0.z,
+              b1.x, 0.002, b1.z,
+              t1.x, 0.002, t1.z
+            );
+          }
+
+          const fillGeo = new THREE.BufferGeometry();
+          fillGeo.setAttribute('position', new THREE.Float32BufferAttribute(fillPositions, 3));
+          const fillMat = new THREE.MeshBasicMaterial({
+            color: 0x10b981,
+            transparent: true,
+            opacity: 0.18,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+          });
+          group.add(new THREE.Mesh(fillGeo, fillMat));
+        }
+
+        // Render glowing intersection spheres at detected root points
+        const pinRadius = Math.max(0.07, Math.min(0.18, (hi - lo) * 0.02));
+        const pinGeo = new THREE.SphereGeometry(pinRadius, 18, 18);
+        const pinMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
+        const haloGeo = new THREE.RingGeometry(pinRadius * 1.4, pinRadius * 2.2, 24);
+        const haloMat = new THREE.MeshBasicMaterial({
+          color: 0x34d399,
+          transparent: true,
+          opacity: 0.45,
+          side: THREE.DoubleSide,
+        });
+
+        rootObjects.forEach((ro) => {
+          if (Number.isNaN(ro.y) || !Number.isFinite(ro.y)) return;
+          const pin = new THREE.Mesh(pinGeo, pinMat);
+          pin.position.set(ro.x, 0.01, -ro.y);
+          group.add(pin);
+
+          const halo = new THREE.Mesh(haloGeo, haloMat);
+          halo.rotation.x = -Math.PI / 2;
+          halo.position.set(ro.x, 0.012, -ro.y);
+          group.add(halo);
+        });
+
+        return group;
+      },
+
+      buildInspectorSlice(x0, shape, rectRatio) {
+        const group = new THREE.Group();
+        const res = MathEngine.evaluateAt(x0);
+        if (!res.valid || res.s < 1e-5) return group;
+
+        const profile = this.getProfilePoints(shape, rectRatio);
+        const ring = profile.map(([u, v]) =>
+          this.mapPoint(x0, res.yTop, res.yBot, u, v)
+        );
+        const M = ring.length;
+
+        const positions = [];
+        for (let j = 1; j < M - 1; j++) {
+          positions.push(
+            ring[0].x, ring[0].y, ring[0].z,
+            ring[j].x, ring[j].y, ring[j].z,
+            ring[j + 1].x, ring[j + 1].y, ring[j + 1].z
+          );
+        }
+        const fillGeo = new THREE.BufferGeometry();
+        fillGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        fillGeo.computeVertexNormals();
+        const fillMat = new THREE.MeshBasicMaterial({
+          color: 0xfbbf24,
+          transparent: true,
+          opacity: 0.65,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        });
+        group.add(new THREE.Mesh(fillGeo, fillMat));
+
+        const loopPts = [...ring, ring[0]];
+        const borderGeo = new THREE.BufferGeometry().setFromPoints(loopPts);
+        const borderMat = new THREE.LineBasicMaterial({ color: 0xfef08a });
+        group.add(new THREE.Line(borderGeo, borderMat));
+
+        const yLow = Math.min(res.yTop, res.yBot);
+        const yHigh = Math.max(res.yTop, res.yBot);
+        const yMid = 0.5 * (yLow + yHigh);
+
+        const chordGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(x0, 0.02, -yLow),
+          new THREE.Vector3(x0, 0.02, -yHigh),
+        ]);
+        group.add(new THREE.Line(chordGeo, new THREE.LineBasicMaterial({ color: 0x34d399 })));
+
+        const heightGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(x0, 0.02, -yMid),
+          new THREE.Vector3(x0, res.h, -yMid),
+        ]);
+        group.add(
+          new THREE.Line(
+            heightGeo,
+            new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 })
+          )
+        );
+
+        return group;
+      },
+
+      makeAxisSprite(text, colorHex) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 128;
+        canvas.height = 64;
+        const ctx = canvas.getContext('2d');
+        ctx.font = 'bold 32px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = colorHex;
+        ctx.fillText(text, 64, 32);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+        const sprite = new THREE.Sprite(mat);
+        sprite.scale.set(1.4, 0.7, 1);
+        return sprite;
+      },
+    };
+
+    // =========================================================================
+    // 4. THREE.JS SCENE MANAGER
+    // =========================================================================
+    const SceneManager = {
+      scene: null,
+      camera: null,
+      renderer: null,
+      controls: null,
+      solidGroup: null,
+      inspectorGroup: null,
+      axesGroup: null,
+      boundingRadius: 5,
+      boundingCenter: new THREE.Vector3(0, 1, 0),
+
+      init() {
+        const container = document.getElementById('canvasContainer');
+        const width = container.clientWidth || 600;
+        const height = container.clientHeight || 500;
+
+        this.scene = new THREE.Scene();
+
+        this.camera = new THREE.PerspectiveCamera(42, width / height, 0.05, 500);
+        this.camera.position.set(8, 7, 10);
+
+        this.renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance',
+        });
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.setSize(width, height);
+        container.appendChild(this.renderer.domElement);
+
+        this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
+        this.controls.enableDamping = true;
+        this.controls.dampingFactor = 0.07;
+        this.controls.maxDistance = 220;
+        this.controls.minDistance = 0.4;
+
+        // Three-point studio lighting
+        const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.9);
+        this.scene.add(hemiLight);
+
+        const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.95);
+        dirLight1.position.set(14, 20, 16);
+        this.scene.add(dirLight1);
+
+        const dirLight2 = new THREE.DirectionalLight(0x38bdf8, 0.5);
+        dirLight2.position.set(-14, 10, -12);
+        this.scene.add(dirLight2);
+
+        const rimLight = new THREE.DirectionalLight(0x34d399, 0.35);
+        rimLight.position.set(0, -10, -14);
+        this.scene.add(rimLight);
+
+        this.solidGroup = new THREE.Group();
+        this.inspectorGroup = new THREE.Group();
+        this.axesGroup = new THREE.Group();
+
+        this.scene.add(this.axesGroup);
+        this.scene.add(this.solidGroup);
+        this.scene.add(this.inspectorGroup);
+
+        this.buildAxes(10);
+
+        window.addEventListener('resize', () => this.onResize());
+        this.animate();
+      },
+
+      buildAxes(extent) {
+        while (this.axesGroup.children.length > 0) {
+          this.axesGroup.remove(this.axesGroup.children[0]);
+        }
+
+        const size = Math.max(8, Math.ceil(extent * 2.2));
+        const divisions = Math.min(44, Math.max(10, size * 2));
+        const grid = new THREE.GridHelper(size, divisions, 0x334155, 0x162033);
+        this.axesGroup.add(grid);
+
+        const half = size / 2;
+        const makeLine = (p1, p2, color) => {
+          const geo = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+          return new THREE.Line(geo, new THREE.LineBasicMaterial({ color }));
+        };
+
+        this.axesGroup.add(makeLine(new THREE.Vector3(-half, 0.002, 0), new THREE.Vector3(half, 0.002, 0), 0xf87171));
+        this.axesGroup.add(makeLine(new THREE.Vector3(0, 0.002, -half), new THREE.Vector3(0, 0.002, half), 0x34d399));
+        this.axesGroup.add(makeLine(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, half * 0.85, 0), 0x38bdf8));
+
+        const xLbl = GeometryBuilder.makeAxisSprite('+x', '#f87171');
+        xLbl.position.set(half + 0.6, 0.2, 0);
+        this.axesGroup.add(xLbl);
+
+        const yLbl = GeometryBuilder.makeAxisSprite('+y', '#34d399');
+        yLbl.position.set(0, 0.2, -(half + 0.6));
+        this.axesGroup.add(yLbl);
+
+        const zLbl = GeometryBuilder.makeAxisSprite('height', '#38bdf8');
+        zLbl.position.set(0, half * 0.85 + 0.5, 0);
+        this.axesGroup.add(zLbl);
+
+        this.axesGroup.visible = AppState.showAxes;
+      },
+
+      clearGroup(group) {
+        while (group.children.length > 0) {
+          const obj = group.children[0];
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
+            else obj.material.dispose();
+          }
+          group.remove(obj);
+        }
+      },
+
+      rebuildSolid(autoFrame = false) {
+        this.clearGroup(this.solidGroup);
+
+        const {
+          a,
+          b,
+          shape,
+          rectRatio,
+          renderMode,
+          sliceCount,
+          opacity,
+          cutaway,
+          showInspector,
+          inspectorT,
+          detectedRoots,
+        } = AppState;
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        const maxXOverride = cutaway && showInspector ? lo + inspectorT * (hi - lo) : null;
+
+        const baseRegion = GeometryBuilder.buildBaseRegion(a, b, detectedRoots);
+        this.solidGroup.add(baseRegion);
+
+        if (renderMode === 'smooth') {
+          const mesh = GeometryBuilder.buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride);
+          this.solidGroup.add(mesh);
+        } else if (renderMode === 'hybrid') {
+          const mesh = GeometryBuilder.buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride);
+          const ribs = GeometryBuilder.buildWireframeRibs(a, b, sliceCount, shape, rectRatio, maxXOverride);
+          this.solidGroup.add(mesh);
+          this.solidGroup.add(ribs);
+        } else if (renderMode === 'riemann') {
+          const slabs = GeometryBuilder.buildRiemannSlabs(a, b, sliceCount, shape, rectRatio, opacity, maxXOverride);
+          this.solidGroup.add(slabs);
+        }
+
+        const prevCenter = this.boundingCenter.clone();
+        const prevRadius = this.boundingRadius;
+
+        const box = new THREE.Box3().setFromObject(this.solidGroup);
+        if (!box.isEmpty()) {
+          const sphere = new THREE.Sphere();
+          box.getBoundingSphere(sphere);
+          this.boundingRadius = Math.max(2.5, sphere.radius);
+          this.boundingCenter.copy(sphere.center);
+          this.buildAxes(Math.max(Math.abs(a), Math.abs(b), this.boundingRadius));
+
+          // Auto-frame if explicitly requested OR if the solid moved/scaled significantly out of frame
+          const centerShift = prevCenter.distanceTo(this.boundingCenter);
+          const scaleRatio = this.boundingRadius / Math.max(0.5, prevRadius);
+          if (autoFrame || centerShift > prevRadius * 0.85 || scaleRatio > 2.2 || scaleRatio < 0.4) {
+            this.setCameraPreset('iso');
+          }
+        }
+
+        this.rebuildInspector();
+      },
+
+      rebuildInspector() {
+        this.clearGroup(this.inspectorGroup);
+        if (!AppState.showInspector) return;
+
+        const lo = Math.min(AppState.a, AppState.b);
+        const hi = Math.max(AppState.a, AppState.b);
+        const x0 = lo + AppState.inspectorT * (hi - lo);
+
+        const sliceMesh = GeometryBuilder.buildInspectorSlice(
+          x0,
+          AppState.shape,
+          AppState.rectRatio
+        );
+        this.inspectorGroup.add(sliceMesh);
+      },
+
+      setCameraPreset(view) {
+        const c = this.boundingCenter;
+        const d = this.boundingRadius * 2.25;
+        this.controls.target.copy(c);
+
+        if (view === 'iso') {
+          this.camera.position.set(c.x + d * 0.85, c.y + d * 0.72, c.z + d * 0.95);
+        } else if (view === 'top') {
+          this.camera.position.set(c.x, c.y + d * 1.45, c.z + 0.01);
+        } else if (view === 'front') {
+          this.camera.position.set(c.x, c.y + d * 0.15, c.z + d * 1.45);
+        }
+        this.controls.update();
+      },
+
+      onResize() {
+        const container = document.getElementById('canvasContainer');
+        if (!container || !this.renderer || !this.camera) return;
+        const w = container.clientWidth || 600;
+        const h = container.clientHeight || 500;
+        this.camera.aspect = w / h;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(w, h);
+      },
+
+      animate() {
+        requestAnimationFrame(() => this.animate());
+
+        // Smooth cross-section sweep animation when active
+        if (AppState.isSweeping && AppState.showInspector) {
+          AppState.inspectorT += 0.0045 * AppState.sweepDir;
+          if (AppState.inspectorT >= 1) {
+            AppState.inspectorT = 1;
+            AppState.sweepDir = -1;
+          } else if (AppState.inspectorT <= 0) {
+            AppState.inspectorT = 0;
+            AppState.sweepDir = 1;
+          }
+          document.getElementById('inspectorSlider').value = AppState.inspectorT;
+          UIController.updateInspectorHUD();
+          if (AppState.cutaway) {
+            this.rebuildSolid(false);
+          } else {
+            this.rebuildInspector();
+          }
+        }
+
+        if (this.controls) this.controls.update();
+        if (this.renderer && this.scene && this.camera) {
+          this.renderer.render(this.scene, this.camera);
+        }
+      },
+    };
+
+    // =========================================================================
+    // 5. UI CONTROLLER & 2D INTERSECTION PLOTTER
+    // =========================================================================
+    const UIController = {
+      debounceTimer: null,
+
+      init() {
+        // Equation Inputs -> always auto-solve intersections when Auto mode is active
+        const onEquationInput = () => {
+          clearTimeout(this.debounceTimer);
+          this.debounceTimer = setTimeout(() => {
+            this.recomputeAndRender(false, AppState.autoBounds);
+          }, 160);
+        };
+
+        document.getElementById('fxInput').addEventListener('input', onEquationInput);
+        document.getElementById('gxInput').addEventListener('input', onEquationInput);
+
+        // Swap f(x) and g(x)
+        document.getElementById('swapCurvesBtn').addEventListener('click', () => {
+          const fxEl = document.getElementById('fxInput');
+          const gxEl = document.getElementById('gxInput');
+          const tmp = fxEl.value;
+          fxEl.value = gxEl.value;
+          gxEl.value = tmp;
+          this.recomputeAndRender(false, AppState.autoBounds);
+        });
+
+        // Manual Bounds Inputs
+        const onBoundManualInput = () => {
+          this.setAutoBoundsMode(false);
+          clearTimeout(this.debounceTimer);
+          this.debounceTimer = setTimeout(() => {
+            this.recomputeAndRender(false, false);
+          }, 160);
+        };
+
+        document.getElementById('boundAInput').addEventListener('input', onBoundManualInput);
+        document.getElementById('boundBInput').addEventListener('input', onBoundManualInput);
+
+        // Auto-Intersect Button -> immediately re-enables auto-mode, solves intersections & frames 3D solid
+        document.getElementById('findIntersectionsBtn').addEventListener('click', () => {
+          this.setAutoBoundsMode(true);
+          this.recomputeAndRender(true, true, true);
+        });
+
+        // Step Navigation Tabs
+        const switchTab = (tabName) => {
+          document.querySelectorAll('.studio-tab').forEach((t) => {
+            const active = t.dataset.tab === tabName;
+            t.className = active
+              ? 'studio-tab py-2 px-3 rounded-lg text-xs font-semibold bg-gradient-to-r from-sky-500/20 to-emerald-500/15 text-white border border-sky-400/35 shadow-sm transition flex items-center justify-center gap-1.5'
+              : 'studio-tab py-2 px-3 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 border border-transparent transition flex items-center justify-center gap-1.5';
+          });
+          document.querySelectorAll('.tab-panel').forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+          });
+        };
+
+        document.querySelectorAll('.studio-tab').forEach((tab) => {
+          tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+        });
+
+        document.querySelectorAll('.goto-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.gotoTab));
+        });
+
+        // Multi-Region Switcher
+        document.getElementById('nextIntervalBtn').addEventListener('click', () => {
+          if (AppState.detectedIntervals.length <= 1) return;
+          AppState.activeIntervalIdx = (AppState.activeIntervalIdx + 1) % AppState.detectedIntervals.length;
+          const iv = AppState.detectedIntervals[AppState.activeIntervalIdx];
+          document.getElementById('boundAInput').value = iv.aStr;
+          document.getElementById('boundBInput').value = iv.bStr;
+          this.updateMultiIntervalUI();
+          this.recomputeAndRender(true, false);
+        });
+
+        // Presets Dropdown
+        const examplesBtn = document.getElementById('examplesMenuBtn');
+        const examplesMenu = document.getElementById('examplesDropdown');
+        examplesBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          examplesMenu.classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => examplesMenu.classList.add('hidden'));
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            examplesMenu.classList.add('hidden');
+            const preset = PRESETS[btn.dataset.preset];
+            if (!preset) return;
+
+            document.getElementById('fxInput').value = preset.fx;
+            document.getElementById('gxInput').value = preset.gx;
+            document.getElementById('boundAInput').value = preset.a;
+            document.getElementById('boundBInput').value = preset.b;
+
+            this.setAutoBoundsMode(true);
+
+            AppState.rectRatio = preset.rectRatio;
+            document.getElementById('rectRatioSlider').value = preset.rectRatio;
+            document.getElementById('rectRatioVal').textContent = `${preset.rectRatio.toFixed(2)}×`;
+
+            this.selectShape(preset.shape, false);
+            this.recomputeAndRender(true, true);
+          });
+        });
+
+        // Expandable Integral Drawer
+        const toggleFormulaBtn = document.getElementById('toggleFormulaBtn');
+        const formulaDrawer = document.getElementById('formulaDetailsDrawer');
+        toggleFormulaBtn.addEventListener('click', () => {
+          const isHidden = formulaDrawer.classList.toggle('hidden');
+          toggleFormulaBtn.textContent = isHidden ? 'Integral ▾' : 'Integral ▴';
+        });
+
+        // Cross-Section Shape Cards
+        document.querySelectorAll('.shape-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            this.selectShape(card.dataset.shape, true);
+          });
+        });
+
+        // Custom Rectangle Ratio Slider
+        document.getElementById('rectRatioSlider').addEventListener('input', (e) => {
+          AppState.rectRatio = parseFloat(e.target.value);
+          document.getElementById('rectRatioVal').textContent = `${AppState.rectRatio.toFixed(2)}×`;
+          this.updateShapeDiagrams();
+          this.updateMathHUD();
+          SceneManager.rebuildSolid(false);
+        });
+
+        // Animated Sweep Button
+        document.getElementById('playSweepBtn').addEventListener('click', (e) => {
+          AppState.isSweeping = !AppState.isSweeping;
+          if (AppState.isSweeping && !AppState.showInspector) {
+            AppState.showInspector = true;
+            document.getElementById('inspectorToggle').checked = true;
+            document.getElementById('inspectorHud').classList.remove('hidden');
+          }
+          e.target.textContent = AppState.isSweeping ? '❚❚ Pause' : '▶ Sweep';
+          e.target.className = AppState.isSweeping
+            ? 'px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-amber-400 text-slate-950 transition shadow'
+            : 'px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition';
+        });
+
+        // Cutaway Toggle
+        document.getElementById('cutawayToggleBtn').addEventListener('click', (e) => {
+          AppState.cutaway = !AppState.cutaway;
+          e.target.textContent = `Cutaway: ${AppState.cutaway ? 'On' : 'Off'}`;
+          e.target.className = AppState.cutaway
+            ? 'px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition'
+            : 'px-2 py-0.5 rounded-lg text-[10px] font-medium bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 border border-white/10 transition';
+          SceneManager.rebuildSolid(false);
+        });
+
+        // Solid Render Mode
+        document.querySelectorAll('.mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            AppState.renderMode = btn.dataset.mode;
+            document.querySelectorAll('.mode-btn').forEach((b) => {
+              const active = b.dataset.mode === AppState.renderMode;
+              b.className = active
+                ? 'mode-btn py-1 px-2.5 rounded-lg text-[11px] font-semibold bg-sky-500 text-slate-950 shadow transition'
+                : 'mode-btn py-1 px-2.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition';
+            });
+            SceneManager.rebuildSolid(false);
+          });
+        });
+
+        // Slice Count N Slider
+        document.getElementById('sliceCountSlider').addEventListener('input', (e) => {
+          AppState.sliceCount = parseInt(e.target.value, 10);
+          document.getElementById('sliceCountVal').textContent = `${AppState.sliceCount}`;
+          document.getElementById('hudSliceN').textContent = AppState.sliceCount;
+          this.updateMathHUD();
+          SceneManager.rebuildSolid(false);
+        });
+
+        // Opacity Slider
+        document.getElementById('opacitySlider').addEventListener('input', (e) => {
+          AppState.opacity = parseFloat(e.target.value);
+          document.getElementById('opacityVal').textContent = `${Math.round(AppState.opacity * 100)}%`;
+          SceneManager.rebuildSolid(false);
+        });
+
+        // Slice Inspector Toggle & Slider
+        document.getElementById('inspectorToggle').addEventListener('change', (e) => {
+          AppState.showInspector = e.target.checked;
+          if (!AppState.showInspector && AppState.isSweeping) {
+            AppState.isSweeping = false;
+            const sweepBtn = document.getElementById('playSweepBtn');
+            sweepBtn.textContent = '▶ Sweep';
+            sweepBtn.className =
+              'px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition';
+          }
+          document.getElementById('inspectorHud').classList.toggle('hidden', !AppState.showInspector);
+          SceneManager.rebuildSolid(false);
+        });
+
+        document.getElementById('inspectorSlider').addEventListener('input', (e) => {
+          AppState.inspectorT = parseFloat(e.target.value);
+          this.updateInspectorHUD();
+          if (AppState.cutaway) {
+            SceneManager.rebuildSolid(false);
+          } else {
+            SceneManager.rebuildInspector();
+          }
+        });
+
+        // Camera Presets & Grid Toggle
+        document.getElementById('camIsoBtn').addEventListener('click', () => SceneManager.setCameraPreset('iso'));
+        document.getElementById('camTopBtn').addEventListener('click', () => SceneManager.setCameraPreset('top'));
+        document.getElementById('camFrontBtn').addEventListener('click', () => SceneManager.setCameraPreset('front'));
+
+        document.getElementById('toggleAxesBtn').addEventListener('click', (e) => {
+          AppState.showAxes = !AppState.showAxes;
+          SceneManager.axesGroup.visible = AppState.showAxes;
+          e.target.textContent = `Grid: ${AppState.showAxes ? 'On' : 'Off'}`;
+        });
+
+        // Initial boot
+        this.selectShape('square', false);
+        this.recomputeAndRender(true, true);
+      },
+
+      setAutoBoundsMode(enabled) {
+        AppState.autoBounds = enabled;
+        const btn = document.getElementById('findIntersectionsBtn');
+        const dot = document.getElementById('autoBoundsDot');
+        const label = document.getElementById('autoBoundsLabel');
+        const tag = document.getElementById('boundsSourceTag');
+
+        if (enabled) {
+          btn.className =
+            'px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 transition flex items-center gap-1.5 shrink-0 shadow-sm';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+          label.textContent = 'Auto: ON';
+          tag.className = 'text-[11px] text-emerald-400 font-mono mt-0.5';
+        } else {
+          btn.className =
+            'px-3 py-1.5 rounded-xl text-[11px] font-medium bg-white/[0.06] hover:bg-white/[0.11] text-slate-300 border border-white/10 transition flex items-center gap-1.5 shrink-0';
+          dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+          label.textContent = 'Auto-Solve';
+          tag.textContent = 'Manual bounds active';
+          tag.className = 'text-[11px] text-slate-400 font-mono mt-0.5';
+          document.getElementById('multiIntervalBar').classList.add('hidden');
+        }
+      },
+
+      renderIntersectionPills(rootObjects) {
+        const container = document.getElementById('intersectionPillsRow');
+        if (!rootObjects || rootObjects.length === 0) {
+          container.innerHTML = '';
+          return;
+        }
+        container.innerHTML = rootObjects
+          .slice(0, 6)
+          .map((ro) => {
+            const yStr = Number.isFinite(ro.y) ? Number(ro.y.toFixed(2)).toString() : '0';
+            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-400/25 font-mono text-[10px] text-emerald-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>(${ro.xStr}, ${yStr})
+            </span>`;
+          })
+          .join('');
+      },
+
+      updateMultiIntervalUI() {
+        const bar = document.getElementById('multiIntervalBar');
+        const info = document.getElementById('multiIntervalInfo');
+        const count = AppState.detectedIntervals.length;
+        if (AppState.autoBounds && count > 1) {
+          const iv = AppState.detectedIntervals[AppState.activeIntervalIdx];
+          bar.classList.remove('hidden');
+          info.textContent = `Region ${AppState.activeIntervalIdx + 1}/${count}: [${iv.aStr}, ${iv.bStr}]`;
+        } else {
+          bar.classList.add('hidden');
+        }
+      },
+
+      /**
+       * Renders a crisp 2D SVG plot of f(x), g(x), the shaded base region [a, b],
+       * and glowing intersection markers so users visually confirm auto-intersections.
+       */
+      render2DBasePlot() {
+        const svg = document.getElementById('baseRegion2DPlot');
+        if (!svg) return;
+
+        const W = 320;
+        const H = 128;
+        const padX = 22;
+        const padY = 14;
+
+        const lo = Math.min(AppState.a, AppState.b);
+        const hi = Math.max(AppState.a, AppState.b);
+        const spanX = Math.max(0.5, hi - lo);
+        const xMin = lo - spanX * 0.22;
+        const xMax = hi + spanX * 0.22;
+
+        const samples = 100;
+        const ptsF = [];
+        const ptsG = [];
+        let yMin = Infinity;
+        let yMax = -Infinity;
+
+        for (let i = 0; i <= samples; i++) {
+          const x = xMin + (i / samples) * (xMax - xMin);
+          const yf = MathEngine.safeEval(AppState.fxCompiled, x);
+          const yg = MathEngine.safeEval(AppState.gxCompiled, x);
+          ptsF.push({ x, y: yf });
+          ptsG.push({ x, y: yg });
+          if (Number.isFinite(yf) && Math.abs(yf) < 1e4) {
+            yMin = Math.min(yMin, yf);
+            yMax = Math.max(yMax, yf);
+          }
+          if (Number.isFinite(yg) && Math.abs(yg) < 1e4) {
+            yMin = Math.min(yMin, yg);
+            yMax = Math.max(yMax, yg);
+          }
+        }
+
+        if (!Number.isFinite(yMin) || !Number.isFinite(yMax)) {
+          svg.innerHTML = '';
+          return;
+        }
+        if (Math.abs(yMax - yMin) < 0.5) {
+          yMin -= 1;
+          yMax += 1;
+        }
+        const spanY = yMax - yMin;
+        yMin -= spanY * 0.16;
+        yMax += spanY * 0.16;
+
+        const mapX = (x) => padX + ((x - xMin) / (xMax - xMin)) * (W - 2 * padX);
+        const mapY = (y) => H - padY - ((y - yMin) / (yMax - yMin)) * (H - 2 * padY);
+
+        let html = '';
+
+        // Subtle axes lines
+        if (xMin <= 0 && xMax >= 0) {
+          const zx = mapX(0).toFixed(1);
+          html += `<line x1="${zx}" y1="0" x2="${zx}" y2="${H}" stroke="rgba(148,163,184,0.18)" stroke-width="1" />`;
+        }
+        if (yMin <= 0 && yMax >= 0) {
+          const zy = mapY(0).toFixed(1);
+          html += `<line x1="0" y1="${zy}" x2="${W}" y2="${zy}" stroke="rgba(148,163,184,0.18)" stroke-width="1" />`;
+        }
+
+        // Shaded enclosed region between [a, b]
+        const shadeTop = [];
+        const shadeBot = [];
+        for (let i = 0; i <= 50; i++) {
+          const x = lo + (i / 50) * (hi - lo);
+          const res = MathEngine.evaluateAt(x);
+          if (res.valid) {
+            shadeTop.push(`${mapX(x).toFixed(1)},${mapY(res.yTop).toFixed(1)}`);
+            shadeBot.unshift(`${mapX(x).toFixed(1)},${mapY(res.yBot).toFixed(1)}`);
+          }
+        }
+        if (shadeTop.length > 1) {
+          html += `<polygon points="${[...shadeTop, ...shadeBot].join(' ')}" fill="rgba(16,185,129,0.16)" />`;
+        }
+
+        // Vertical dashed bound markers at a and b
+        const ax = mapX(lo).toFixed(1);
+        const bx = mapX(hi).toFixed(1);
+        html += `<line x1="${ax}" y1="4" x2="${ax}" y2="${H - 4}" stroke="rgba(56,189,248,0.35)" stroke-width="1" stroke-dasharray="3,3" />`;
+        html += `<line x1="${bx}" y1="4" x2="${bx}" y2="${H - 4}" stroke="rgba(56,189,248,0.35)" stroke-width="1" stroke-dasharray="3,3" />`;
+
+        // Build polyline path helper
+        const buildPath = (pts) => {
+          let d = '';
+          let penDown = false;
+          for (const p of pts) {
+            if (!Number.isFinite(p.y) || Math.abs(p.y) > 1e4) {
+              penDown = false;
+              continue;
+            }
+            const sx = mapX(p.x).toFixed(1);
+            const sy = mapY(p.y).toFixed(1);
+            d += `${penDown ? 'L' : 'M'}${sx},${sy} `;
+            penDown = true;
+          }
+          return d;
+        };
+
+        html += `<path d="${buildPath(ptsF)}" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" />`;
+        html += `<path d="${buildPath(ptsG)}" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />`;
+
+        // Glowing intersection dots
+        (AppState.detectedRoots || []).forEach((ro) => {
+          if (ro.x < xMin || ro.x > xMax || !Number.isFinite(ro.y)) return;
+          const cx = mapX(ro.x).toFixed(1);
+          const cy = mapY(ro.y).toFixed(1);
+          html += `<circle cx="${cx}" cy="${cy}" r="6" fill="rgba(52,211,153,0.28)" />`;
+          html += `<circle cx="${cx}" cy="${cy}" r="3.2" fill="#34d399" stroke="#060913" stroke-width="1.2" />`;
+        });
+
+        svg.innerHTML = html;
+      },
+
+      showStatus(message, type = 'error') {
+        const banner = document.getElementById('statusBanner');
+        const text = document.getElementById('statusText');
+        banner.classList.remove(
+          'hidden',
+          'bg-rose-500/15',
+          'border-rose-500/40',
+          'text-rose-200',
+          'bg-amber-500/15',
+          'border-amber-500/40',
+          'text-amber-200'
+        );
+
+        if (type === 'warning') {
+          banner.classList.add('bg-amber-500/15', 'border-amber-500/40', 'text-amber-200');
+        } else {
+          banner.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-200');
+        }
+        text.textContent = message;
+      },
+
+      hideStatus() {
+        document.getElementById('statusBanner').classList.add('hidden');
+      },
+
+      selectShape(shapeKey, triggerRender = true) {
+        AppState.shape = shapeKey;
+
+        document.querySelectorAll('.shape-card').forEach((card) => {
+          const isSelected = card.dataset.shape === shapeKey;
+          card.className = isSelected
+            ? 'shape-card active p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 bg-sky-500/15 border-sky-400/60 text-white'
+            : 'shape-card p-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 text-left transition flex items-center gap-2.5';
+        });
+
+        document.getElementById('rectRatioContainer').classList.toggle('hidden', shapeKey !== 'rectangle');
+        this.updateShapeDiagrams();
+
+        if (triggerRender) {
+          this.updateMathHUD();
+          SceneManager.rebuildSolid(false);
+        }
+      },
+
+      updateShapeDiagrams() {
+        const meta = SHAPE_META[AppState.shape];
+        document.getElementById('areaFormulaBadge').textContent = meta.formulaBadge;
+
+        const svg = document.getElementById('crossSectionDiagram');
+        const baseLine = `<line x1="12" y1="52" x2="68" y2="52" stroke="#34d399" stroke-width="3" stroke-linecap="round" />
+                          <text x="40" y="62" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono" text-anchor="middle">s(x)</text>`;
+        let shapeSvg = '';
+
+        switch (AppState.shape) {
+          case 'square':
+            shapeSvg = `<rect x="18" y="8" width="44" height="44" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2" />`;
+            break;
+          case 'semicircle':
+            shapeSvg = `<path d="M12 52 A 28 28 0 0 1 68 52 Z" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2" />`;
+            break;
+          case 'equilateral':
+            shapeSvg = `<polygon points="40,6 68,52 12,52" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2" />`;
+            break;
+          case 'rightLeg':
+            shapeSvg = `<polygon points="68,8 68,52 12,52" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2" />
+                        <polyline points="60,52 60,44 68,44" fill="none" stroke="#7dd3fc" stroke-width="1.5" />`;
+            break;
+          case 'rightHyp':
+            shapeSvg = `<polygon points="40,24 68,52 12,52" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2" />`;
+            break;
+          case 'rectangle': {
+            const h = Math.min(44, Math.max(10, 26 * AppState.rectRatio));
+            const y = 52 - h;
+            shapeSvg = `<rect x="12" y="${y}" width="56" height="${h}" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2" />`;
+            break;
+          }
+        }
+        svg.innerHTML = shapeSvg + baseLine;
+      },
+
+      recomputeAndRender(autoFrame = false, detectIntersections = false, explicitClick = false) {
+        const fxStr = document.getElementById('fxInput').value;
+        const gxStr = document.getElementById('gxInput').value;
+
+        try {
+          const { fComp, gComp } = MathEngine.compileEquations(fxStr, gxStr);
+          AppState.fxRaw = fxStr;
+          AppState.gxRaw = gxStr;
+          AppState.fxCompiled = fComp;
+          AppState.gxCompiled = gComp;
+
+          let warnMsg = null;
+
+          if (detectIntersections) {
+            const foundRes = MathEngine.findBounds(fComp, gComp);
+            const tag = document.getElementById('boundsSourceTag');
+            AppState.detectedRoots = foundRes.rootObjects || [];
+            this.renderIntersectionPills(AppState.detectedRoots);
+
+            if (foundRes.found) {
+              AppState.detectedIntervals = foundRes.intervals || [];
+              AppState.activeIntervalIdx = foundRes.defaultIdx || 0;
+              document.getElementById('boundAInput').value = foundRes.aStr;
+              document.getElementById('boundBInput').value = foundRes.bStr;
+              tag.textContent =
+                foundRes.type === 'domain'
+                  ? `Domain interval: [${foundRes.aStr}, ${foundRes.bStr}]`
+                  : `Intersects at x = ${foundRes.allRoots.join(', ')}`;
+              tag.className = 'text-[11px] text-emerald-400 font-mono mt-0.5';
+              this.updateMultiIntervalUI();
+            } else {
+              AppState.detectedIntervals = [];
+              this.updateMultiIntervalUI();
+              tag.textContent = 'No closed intersection loop — using [a, b]';
+              tag.className = 'text-[11px] text-amber-400 font-mono mt-0.5';
+              if (explicitClick) {
+                warnMsg =
+                  'These curves do not enclose a region between two intersection points. Enter custom bounds a and b manually.';
+              }
+            }
+          }
+
+          const aStr = document.getElementById('boundAInput').value;
+          const bStr = document.getElementById('boundBInput').value;
+          const aVal = MathEngine.evalScalar(aStr);
+          const bVal = MathEngine.evalScalar(bStr);
+
+          if (Math.abs(bVal - aVal) < 1e-6) {
+            throw new Error('Lower bound a and upper bound b must be different.');
+          }
+
+          AppState.aRaw = aStr;
+          AppState.bRaw = bStr;
+          AppState.a = aVal;
+          AppState.b = bVal;
+
+          if (warnMsg) {
+            this.showStatus(warnMsg, 'warning');
+          } else {
+            this.hideStatus();
+          }
+
+          this.render2DBasePlot();
+          this.updateMathHUD();
+          SceneManager.rebuildSolid(autoFrame);
+        } catch (err) {
+          this.showStatus(err.message, 'error');
+        }
+      },
+
+      updateMathHUD() {
+        const { a, b, sliceCount, shape, rectRatio, fxRaw, gxRaw } = AppState;
+        const exactVol = MathEngine.computeExactVolume(a, b);
+        const riemannVol = MathEngine.computeRiemannVolume(a, b, sliceCount);
+
+        const exactEl = document.getElementById('exactVolumeDisplay');
+        const riemannEl = document.getElementById('riemannVolumeDisplay');
+        const errEl = document.getElementById('errorPctDisplay');
+
+        if (Number.isNaN(exactVol)) {
+          exactEl.textContent = 'Undefined';
+          riemannEl.textContent = '—';
+          errEl.textContent = '(check real domain)';
+        } else {
+          exactEl.textContent = exactVol.toFixed(4);
+          riemannEl.textContent = riemannVol.toFixed(4);
+          const relErr =
+            Math.abs(exactVol) > 1e-9
+              ? (Math.abs(riemannVol - exactVol) / Math.abs(exactVol)) * 100
+              : 0;
+          errEl.textContent = `(${relErr.toFixed(2)}% diff)`;
+        }
+
+        const meta = SHAPE_META[shape];
+        const coeff =
+          typeof meta.integralFactorTex === 'function'
+            ? meta.integralFactorTex(rectRatio)
+            : meta.integralFactorTex;
+        const gxTrim = gxRaw.trim();
+        const baseExpr =
+          gxTrim === '0' || gxTrim === '0.0'
+            ? `(${fxRaw.trim()})`
+            : `|(${fxRaw.trim()}) - (${gxTrim})|`;
+
+        document.getElementById(
+          'integralFormulaDisplay'
+        ).textContent = `V = ∫[${AppState.aRaw} to ${AppState.bRaw}] ${coeff}[${baseExpr}]² dx`;
+
+        this.updateInspectorHUD();
+      },
+
+      updateInspectorHUD() {
+        const lo = Math.min(AppState.a, AppState.b);
+        const hi = Math.max(AppState.a, AppState.b);
+        const x0 = lo + AppState.inspectorT * (hi - lo);
+        const res = MathEngine.evaluateAt(x0);
+
+        document.getElementById('inspectorXVal').textContent = `x₀ = ${x0.toFixed(2)}`;
+
+        if (res.valid) {
+          document.getElementById('hudSliceBase').textContent = res.s.toFixed(3);
+          document.getElementById('hudSliceHeight').textContent = res.h.toFixed(3);
+          document.getElementById('hudSliceArea').textContent = res.area.toFixed(3);
+        } else {
+          document.getElementById('hudSliceBase').textContent = 'N/A';
+          document.getElementById('hudSliceHeight').textContent = 'N/A';
+          document.getElementById('hudSliceArea').textContent = 'N/A';
+        }
+      },
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      SceneManager.init();
+      UIController.init();
+    });
+  </script>
+</body>
+</html>
