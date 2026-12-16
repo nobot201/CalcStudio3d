@@ -193,7 +193,7 @@
             </div>
             <div class="grid grid-cols-2 gap-1.5">
               <button id="menuToggleSweepBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
-                <span>Slice / x₀ Sweep</span>
+                <span>Interval / Tangent</span>
                 <span id="menuSweepState" class="font-mono text-[10px] text-slate-400">OFF</span>
               </button>
               <button id="menuToggleRevolveBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
@@ -204,12 +204,16 @@
                 <span>Riemann n-Sweep</span>
                 <span id="menuRiemannSweepState" class="font-mono text-[10px] text-slate-400">OFF</span>
               </button>
+              <button id="menuToggleSecantSweepBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
+                <span>Secant h→0</span>
+                <span id="menuSecantSweepState" class="font-mono text-[10px] text-slate-400">OFF</span>
+              </button>
               <button id="menuToggleTaylorDegSweepBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
                 <span>Taylor n-Sweep</span>
                 <span id="menuTaylorDegSweepState" class="font-mono text-[10px] text-slate-400">OFF</span>
               </button>
-              <button id="menuToggleCentroidBtn" type="button" class="col-span-2 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
-                <span>Centroid Pin (x̄, ȳ)</span>
+              <button id="menuToggleCentroidBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
+                <span>Centroid Pin</span>
                 <span id="menuCentroidState" class="font-mono text-[10px] text-emerald-400">ON</span>
               </button>
             </div>
@@ -742,10 +746,10 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <button id="toggleAreaSweepBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
-                    x₀ Sweep: OFF
+                    Interval Sweep: OFF
                   </button>
                   <button id="toggleRiemannSweepBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
-                    n-Sweep: OFF
+                    n-Sweep (2→60): OFF
                   </button>
                 </div>
               </div>
@@ -778,12 +782,15 @@
                 <input id="taylorDegreeSlider" type="range" min="0" max="9" step="1" value="3" class="w-full" />
               </div>
 
-              <div class="grid grid-cols-3 gap-1.5 pt-1">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
                 <button id="toggleTangentBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/35 transition">
                   Tangent: ON
                 </button>
                 <button id="toggleNormalBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition">
                   Normal: ON
+                </button>
+                <button id="toggleSecantBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
+                  Secant: OFF
                 </button>
                 <button id="toggleMvtBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 transition">
                   MVT: ON
@@ -800,12 +807,15 @@
                     <button type="button" data-anim-speed="2" class="anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition">2×</button>
                   </div>
                 </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button id="toggleTaylorX0SweepBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
-                    x₀ Sweep: OFF
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button id="toggleTaylorX0SweepBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
+                    Tangent Glide: OFF
                   </button>
-                  <button id="toggleTaylorDegSweepBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
-                    Degree n Sweep: OFF
+                  <button id="toggleSecantSweepBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
+                    Secant h→0: OFF
+                  </button>
+                  <button id="toggleTaylorDegSweepBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
+                    Degree n: OFF
                   </button>
                 </div>
               </div>
@@ -861,10 +871,13 @@
       <!-- 2D Interactive Calculus Lab Stage (Area/Riemann & Derivatives/Taylor) -->
       <div id="stage2DContainer" class="hidden w-full h-full relative cursor-crosshair">
         <canvas id="main2DCanvas" class="w-full h-full block"></canvas>
-        <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#080d1a]/85 border border-white/10 font-mono text-[10px] text-slate-400 pointer-events-none">
+        <div class="hidden sm:block absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#080d1a]/85 border border-white/10 font-mono text-[10px] text-slate-400 pointer-events-none">
           Drag anywhere on canvas to scrub x₀
         </div>
       </div>
+
+      <!-- Floating Viewport Animation Quick-Bar (Contextual per Lab) -->
+      <div id="viewportAnimDock" class="absolute bottom-14 left-1/2 -translate-x-1/2 flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#080d1a]/92 backdrop-blur-xl border border-white/15 shadow-2xl z-20 max-w-[95vw] overflow-x-auto"></div>
 
       <!-- Bottom Camera Dock Bar (3D Solids Mode) -->
       <div id="cameraDockBar" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 p-1.5 rounded-2xl bg-[#080d1a]/90 backdrop-blur-xl border border-white/12 shadow-2xl z-20 max-w-[95vw] overflow-x-auto">
@@ -1004,6 +1017,11 @@
       taylorDegDir: 1,
       showTangent: true,
       showNormal: true,
+      showSecant: false,
+      isSecantSweeping: false,
+      secantHFrac: 0.36,
+      secantSweepDir: -1,
+      secantHoldTimer: 0,
       showMvt: true,
     };
 
@@ -2429,6 +2447,27 @@
             }
           }
 
+          // 5. Secant-to-Tangent Limit Sweeper (Lab 3: h → 0 difference quotient)
+          if (AppState.isSecantSweeping && AppState.activeTool === 'taylor2d') {
+            if (AppState.secantHoldTimer > 0) {
+              AppState.secantHoldTimer -= dt;
+              if (AppState.secantHoldTimer <= 0) {
+                AppState.secantSweepDir = 1;
+              }
+            } else {
+              AppState.secantHFrac += 0.24 * speed * dt * AppState.secantSweepDir;
+              if (AppState.secantHFrac <= 0.008) {
+                AppState.secantHFrac = 0.008;
+                AppState.secantHoldTimer = 0.7;
+              } else if (AppState.secantHFrac >= 0.4) {
+                AppState.secantHFrac = 0.4;
+                AppState.secantSweepDir = -1;
+              }
+            }
+            needsHudUpdate = true;
+            needs2DRedraw = true;
+          }
+
           if (needsHudUpdate) UIController.updateMathHUD();
           if (needs3DRebuild) this.rebuildSolid(false);
           else if (needsInspectorOnly) this.rebuildInspector();
@@ -2528,12 +2567,15 @@
         const canvas3D = document.getElementById('canvasContainer');
         const stage2D = document.getElementById('stage2DContainer');
         const camDock = document.getElementById('cameraDockBar');
+        const animDock = document.getElementById('viewportAnimDock');
         const legendPill = document.getElementById('viewportLegendPill');
 
         if (tool === 'solids3d') {
           canvas3D.classList.remove('hidden');
           stage2D.classList.add('hidden');
           camDock.classList.remove('hidden');
+          animDock.classList.remove('bottom-3');
+          animDock.classList.add('bottom-14');
           legendPill.innerHTML = `
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>f(x)</span>
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>g(x)</span>
@@ -2549,11 +2591,13 @@
           canvas3D.classList.add('hidden');
           stage2D.classList.remove('hidden');
           camDock.classList.add('hidden');
+          animDock.classList.remove('bottom-14');
+          animDock.classList.add('bottom-3');
           legendPill.innerHTML =
             tool === 'area2d'
               ? `<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>f(x)</span>
                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>g(x)</span>
-                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Riemann</span>`
+                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Active Δx</span>`
               : `<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>f(x)</span>
                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-400"></span>Taylor Pₙ(x)</span>
                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Tangent</span>`;
@@ -2565,6 +2609,7 @@
         if (autoOpenStep2) {
           this.switchSidebarTab('shape');
         }
+        this.syncOverlayButtons();
         this.updateMathHUD();
       },
 
@@ -2664,6 +2709,12 @@
           this.showStudioWorkspace();
           this.switchCalculusTool('area2d', true);
           this.toggleRiemannSweep();
+        });
+
+        document.getElementById('menuToggleSecantSweepBtn').addEventListener('click', () => {
+          this.showStudioWorkspace();
+          this.switchCalculusTool('taylor2d', true);
+          this.toggleSecantSweep();
         });
 
         document.getElementById('menuToggleTaylorDegSweepBtn').addEventListener('click', () => {
@@ -2894,6 +2945,13 @@
           this.renderMain2DStage();
         });
 
+        document.getElementById('toggleSecantBtn').addEventListener('click', () => {
+          AppState.showSecant = !AppState.showSecant;
+          if (!AppState.showSecant) AppState.isSecantSweeping = false;
+          this.syncOverlayButtons();
+          this.renderMain2DStage();
+        });
+
         document.getElementById('toggleMvtBtn').addEventListener('click', () => {
           AppState.showMvt = !AppState.showMvt;
           this.syncOverlayButtons();
@@ -2902,6 +2960,10 @@
 
         document.getElementById('toggleTaylorX0SweepBtn').addEventListener('click', () => {
           this.toggleSliceSweep();
+        });
+
+        document.getElementById('toggleSecantSweepBtn').addEventListener('click', () => {
+          this.toggleSecantSweep();
         });
 
         document.getElementById('toggleTaylorDegSweepBtn').addEventListener('click', () => {
@@ -2960,7 +3022,13 @@
 
       toggleSliceSweep() {
         AppState.isSweeping = !AppState.isSweeping;
-        if (AppState.isSweeping) AppState.showInspector = true;
+        if (AppState.isSweeping) {
+          AppState.showInspector = true;
+          if (AppState.inspectorT >= 0.98) {
+            AppState.inspectorT = 0;
+            AppState.sweepDir = 1;
+          }
+        }
         this.syncOverlayButtons();
         if (AppState.activeTool === 'solids3d') SceneManager.rebuildInspector();
         else this.renderMain2DStage();
@@ -3004,6 +3072,18 @@
         this.syncOverlayButtons();
       },
 
+      toggleSecantSweep() {
+        AppState.isSecantSweeping = !AppState.isSecantSweeping;
+        if (AppState.isSecantSweeping) {
+          AppState.showSecant = true;
+          AppState.secantHFrac = 0.38;
+          AppState.secantSweepDir = -1;
+          AppState.secantHoldTimer = 0;
+        }
+        this.syncOverlayButtons();
+        this.renderMain2DStage();
+      },
+
       syncOverlayButtons() {
         const setToggle = (id, label, state, activeCls) => {
           const el = document.getElementById(id);
@@ -3020,13 +3100,15 @@
         setToggle('toggleRevolveBtn', 'Revolve 360°', AppState.isRevolving, 'bg-violet-500/20 text-violet-300 border border-violet-400/35');
         setToggle('toggleArcChordsBtn', 'Arc Chords', AppState.showArcChords, 'bg-amber-500/20 text-amber-300 border border-amber-400/35');
         setToggle('toggleCentroidBtn', 'Centroid', AppState.showCentroid, 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35');
-        setToggle('toggleAreaSweepBtn', 'x₀ Sweep', AppState.isSweeping, 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35');
-        setToggle('toggleRiemannSweepBtn', 'n-Sweep', AppState.isRiemannSweeping, 'bg-sky-500/20 text-sky-300 border border-sky-400/35');
+        setToggle('toggleAreaSweepBtn', 'Interval Sweep', AppState.isSweeping, 'bg-amber-500/20 text-amber-300 border border-amber-400/35');
+        setToggle('toggleRiemannSweepBtn', 'n-Sweep (2→60)', AppState.isRiemannSweeping, 'bg-sky-500/20 text-sky-300 border border-sky-400/35');
         setToggle('toggleTangentBtn', 'Tangent', AppState.showTangent, 'bg-amber-500/20 text-amber-300 border border-amber-400/35');
         setToggle('toggleNormalBtn', 'Normal', AppState.showNormal, 'bg-sky-500/20 text-sky-300 border border-sky-400/35');
+        setToggle('toggleSecantBtn', 'Secant', AppState.showSecant, 'bg-rose-500/20 text-rose-300 border border-rose-400/35');
         setToggle('toggleMvtBtn', 'MVT', AppState.showMvt, 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35');
-        setToggle('toggleTaylorX0SweepBtn', 'x₀ Sweep', AppState.isSweeping, 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35');
-        setToggle('toggleTaylorDegSweepBtn', 'Degree n Sweep', AppState.isTaylorDegSweeping, 'bg-violet-500/20 text-violet-300 border border-violet-400/35');
+        setToggle('toggleTaylorX0SweepBtn', 'Tangent Glide', AppState.isSweeping, 'bg-amber-500/20 text-amber-300 border border-amber-400/35');
+        setToggle('toggleSecantSweepBtn', 'Secant h→0', AppState.isSecantSweeping, 'bg-rose-500/20 text-rose-300 border border-rose-400/35');
+        setToggle('toggleTaylorDegSweepBtn', 'Degree n', AppState.isTaylorDegSweeping, 'bg-violet-500/20 text-violet-300 border border-violet-400/35');
 
         const syncMenuPill = (id, state, activeColor = 'text-emerald-400') => {
           const el = document.getElementById(id);
@@ -3036,9 +3118,10 @@
         };
 
         syncMenuPill('menuCentroidState', AppState.showCentroid, 'text-emerald-400');
-        syncMenuPill('menuSweepState', AppState.isSweeping, 'text-emerald-400');
+        syncMenuPill('menuSweepState', AppState.isSweeping, 'text-amber-400');
         syncMenuPill('menuRevolveState', AppState.isRevolving, 'text-violet-400');
         syncMenuPill('menuRiemannSweepState', AppState.isRiemannSweeping, 'text-sky-400');
+        syncMenuPill('menuSecantSweepState', AppState.isSecantSweeping, 'text-rose-400');
         syncMenuPill('menuTaylorDegSweepState', AppState.isTaylorDegSweeping, 'text-violet-400');
 
         document.querySelectorAll('.anim-speed-btn').forEach((btn) => {
@@ -3046,6 +3129,69 @@
           btn.className = isMatch
             ? 'anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-sky-500/25 text-sky-300 border border-sky-400/35 transition'
             : 'anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition';
+        });
+
+        this.renderViewportAnimDock();
+      },
+
+      renderViewportAnimDock() {
+        const dock = document.getElementById('viewportAnimDock');
+        if (!dock) return;
+
+        const mkBtn = (action, label, active, activeStyle) => {
+          const icon = active ? '❚❚' : '▶';
+          const cls = active
+            ? `px-2.5 py-1.5 rounded-xl text-[11px] font-semibold ${activeStyle} transition whitespace-nowrap flex items-center gap-1.5 shadow-sm`
+            : 'px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition whitespace-nowrap flex items-center gap-1.5';
+          return `<button type="button" data-dock-action="${action}" class="${cls}"><span class="text-[9px] font-mono">${icon}</span><span>${label}</span></button>`;
+        };
+
+        let buttonsHtml = '';
+        if (AppState.activeTool === 'solids3d') {
+          buttonsHtml += mkBtn('sliceSweep', 'Slice Sweep', AppState.isSweeping, 'bg-amber-500/25 text-amber-200 border border-amber-400/45');
+          buttonsHtml += mkBtn('revolveSweep', 'Revolve 360°', AppState.isRevolving, 'bg-violet-500/25 text-violet-200 border border-violet-400/45');
+        } else if (AppState.activeTool === 'area2d') {
+          buttonsHtml += mkBtn('sliceSweep', 'Interval Sweep', AppState.isSweeping, 'bg-amber-500/25 text-amber-200 border border-amber-400/45');
+          buttonsHtml += mkBtn('riemannSweep', 'n-Sweep (2→60)', AppState.isRiemannSweeping, 'bg-sky-500/25 text-sky-200 border border-sky-400/45');
+        } else if (AppState.activeTool === 'taylor2d') {
+          buttonsHtml += mkBtn('sliceSweep', 'Tangent Glide', AppState.isSweeping, 'bg-amber-500/25 text-amber-200 border border-amber-400/45');
+          buttonsHtml += mkBtn('secantSweep', 'Secant h→0', AppState.isSecantSweeping, 'bg-rose-500/25 text-rose-200 border border-rose-400/45');
+          buttonsHtml += mkBtn('taylorDegSweep', 'Taylor n', AppState.isTaylorDegSweeping, 'bg-violet-500/25 text-violet-200 border border-violet-400/45');
+        }
+
+        const speeds = [0.5, 1, 2];
+        const speedHtml = speeds
+          .map((s) => {
+            const active = Math.abs(AppState.animSpeed - s) < 0.01;
+            const cls = active
+              ? 'px-2 py-1 rounded-lg text-[10px] font-mono font-semibold bg-sky-500/25 text-sky-300 border border-sky-400/40'
+              : 'px-2 py-1 rounded-lg text-[10px] font-mono text-slate-400 hover:text-white';
+            return `<button type="button" data-dock-speed="${s}" class="${cls}">${s}×</button>`;
+          })
+          .join('');
+
+        dock.innerHTML = `
+          ${buttonsHtml}
+          <div class="w-[1px] h-4 bg-white/10 mx-0.5 shrink-0"></div>
+          <div class="flex items-center gap-0.5 shrink-0">${speedHtml}</div>
+        `;
+
+        dock.querySelectorAll('[data-dock-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.dockAction;
+            if (act === 'sliceSweep') this.toggleSliceSweep();
+            else if (act === 'revolveSweep') this.toggleRevolveSweep();
+            else if (act === 'riemannSweep') this.toggleRiemannSweep();
+            else if (act === 'secantSweep') this.toggleSecantSweep();
+            else if (act === 'taylorDegSweep') this.toggleTaylorDegSweep();
+          });
+        });
+
+        dock.querySelectorAll('[data-dock-speed]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            AppState.animSpeed = parseFloat(btn.dataset.dockSpeed) || 1;
+            this.syncOverlayButtons();
+          });
         });
       },
 
@@ -3499,14 +3645,62 @@
         if (AppState.activeTool === 'area2d') {
           const n = AppState.area2dN;
           const dx = (hi - lo) / n;
+          const activeIdx = Math.min(n - 1, Math.max(0, Math.floor(AppState.inspectorT * n)));
+          const isProgressiveSweep = AppState.isSweeping;
 
-          // Riemann Rectangles / Trapezoids
+          let partialSum = 0;
+          let activeRectArea = 0;
+          let activeSamplePt = null;
+
+          // Riemann Rectangles / Trapezoids (Interval-by-Interval Sweeper + Highlight)
           for (let i = 0; i < n; i++) {
             const xL = lo + i * dx;
             const xR = xL + dx;
-            ctx.fillStyle = 'rgba(56, 189, 248, 0.2)';
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
-            ctx.lineWidth = 1.2;
+            const isPast = !isProgressiveSweep || i < activeIdx;
+            const isCurrent = i === activeIdx;
+            const isFuture = isProgressiveSweep && i > activeIdx;
+
+            let rectArea = 0;
+            let sampleX = 0.5 * (xL + xR);
+            if (AppState.riemannRule === 'trapezoid') {
+              const pL = MathEngine.evalBoundedPair(xL);
+              const pR = MathEngine.evalBoundedPair(xR);
+              rectArea = 0.5 * ((pL.top - pL.bot) + (pR.top - pR.bot)) * dx;
+            } else {
+              sampleX =
+                AppState.riemannRule === 'left'
+                  ? xL
+                  : AppState.riemannRule === 'right'
+                  ? xR
+                  : 0.5 * (xL + xR);
+              const p = MathEngine.evalBoundedPair(sampleX);
+              rectArea = (p.top - p.bot) * dx;
+            }
+
+            if (i <= activeIdx) {
+              partialSum += rectArea;
+            }
+            if (isCurrent) {
+              activeRectArea = rectArea;
+              const pSample = MathEngine.evalBoundedPair(sampleX);
+              activeSamplePt = { x: sampleX, top: pSample.top, bot: pSample.bot, xL, xR };
+            }
+
+            ctx.save();
+            if (isCurrent) {
+              ctx.fillStyle = 'rgba(251, 191, 36, 0.36)';
+              ctx.strokeStyle = '#fbbf24';
+              ctx.lineWidth = 2.2;
+            } else if (isPast) {
+              ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+              ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+              ctx.lineWidth = 1.2;
+            } else {
+              ctx.fillStyle = 'rgba(56, 189, 248, 0.03)';
+              ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+              ctx.setLineDash([3, 3]);
+              ctx.lineWidth = 1;
+            }
 
             if (AppState.riemannRule === 'trapezoid') {
               const pL = MathEngine.evalBoundedPair(xL);
@@ -3517,29 +3711,25 @@
               ctx.lineTo(toPx(xR), toPy(pR.bot));
               ctx.lineTo(toPx(xL), toPy(pL.bot));
               ctx.closePath();
-              ctx.fill();
+              if (!isFuture) ctx.fill();
               ctx.stroke();
             } else {
-              const xSample =
-                AppState.riemannRule === 'left'
-                  ? xL
-                  : AppState.riemannRule === 'right'
-                  ? xR
-                  : 0.5 * (xL + xR);
-              const p = MathEngine.evalBoundedPair(xSample);
+              const p = MathEngine.evalBoundedPair(sampleX);
               const rx = toPx(xL);
               const rw = toPx(xR) - rx;
               const ry = toPy(p.top);
               const rh = Math.max(1, toPy(p.bot) - ry);
-              ctx.fillRect(rx, ry, rw, rh);
+              if (!isFuture) ctx.fillRect(rx, ry, rw, rh);
               ctx.strokeRect(rx, ry, rw, rh);
             }
+            ctx.restore();
           }
 
-          // Polygonal Arc Length Chords on f(x)
+          // Polygonal Arc Length Chords on f(x) (progressively highlighted up to activeIdx)
           if (AppState.showArcChords) {
-            ctx.strokeStyle = '#f59e0b';
-            ctx.lineWidth = 2;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+            ctx.lineWidth = 1.6;
             ctx.setLineDash([5, 4]);
             ctx.beginPath();
             for (let i = 0; i <= n; i++) {
@@ -3550,6 +3740,19 @@
             }
             ctx.stroke();
             ctx.setLineDash([]);
+
+            const chordLimit = isProgressiveSweep ? activeIdx + 1 : n;
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            for (let i = 0; i <= chordLimit; i++) {
+              const xc = lo + i * dx;
+              const yc = MathEngine.evalF(xc);
+              if (i === 0) ctx.moveTo(toPx(xc), toPy(yc));
+              else ctx.lineTo(toPx(xc), toPy(yc));
+            }
+            ctx.stroke();
+            ctx.restore();
           }
 
           // Curves f(x) & g(x)
@@ -3573,23 +3776,51 @@
             ctx.fillText(`Centroid (${m.xBar.toFixed(2)}, ${m.yBar.toFixed(2)})`, cx + 10, cy - 8);
           }
 
-          // Live x₀ Sweep Cursor in Area & Arc Length Lab
-          const p0 = MathEngine.evalBoundedPair(x0);
-          ctx.save();
-          ctx.strokeStyle = '#fbbf24';
-          ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          ctx.moveTo(toPx(x0), toPy(p0.top));
-          ctx.lineTo(toPx(x0), toPy(p0.bot));
-          ctx.stroke();
+          // Active Riemann Interval Sample Point & Running Sum Badge
+          if (activeSamplePt) {
+            const sxPx = toPx(activeSamplePt.x);
+            const syTopPx = toPy(activeSamplePt.top);
+            const syBotPx = toPy(activeSamplePt.bot);
 
-          ctx.fillStyle = '#fbbf24';
-          ctx.beginPath();
-          ctx.arc(toPx(x0), toPy(p0.top), 5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.font = '600 11px "JetBrains Mono", monospace';
-          ctx.fillText(`x₀=${x0.toFixed(2)}`, toPx(x0) + 8, toPy(p0.top) - 8);
-          ctx.restore();
+            ctx.save();
+            // Sample height stem inside active bar
+            ctx.strokeStyle = '#fde68a';
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(sxPx, syTopPx);
+            ctx.lineTo(sxPx, syBotPx);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Sample point marker
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.arc(sxPx, syTopPx, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#050811';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            // Floating callout pill
+            const label = `i=${activeIdx + 1}/${n} · ΔA=${activeRectArea.toFixed(3)} · Σ=${partialSum.toFixed(3)}`;
+            ctx.font = '600 11px "JetBrains Mono", monospace';
+            const textW = ctx.measureText(label).width;
+            const boxX = Math.max(padL + 4, Math.min(padL + plotW - textW - 18, sxPx - textW * 0.5 - 7));
+            const boxY = Math.max(padT + 6, syTopPx - 30);
+
+            ctx.fillStyle = 'rgba(8, 13, 26, 0.92)';
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, textW + 14, 22, 7);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#fde68a';
+            ctx.fillText(label, boxX + 7, boxY + 14.5);
+            ctx.restore();
+          }
         }
 
         // ===================================================================
@@ -3638,12 +3869,74 @@
             }
           }
 
+          // Secant Line & Difference Quotient Rise/Run Triangle (h → 0 Animation)
+          if ((AppState.showSecant || AppState.isSecantSweeping) && Number.isFinite(tm.y0)) {
+            const span = hi - lo;
+            const rawH = AppState.secantHFrac * span;
+            const hStep = x0 + rawH <= hi ? rawH : -rawH;
+            const x1 = x0 + hStep;
+            const y1 = MathEngine.evalF(x1);
+
+            if (Number.isFinite(y1) && Math.abs(hStep) > 1e-6) {
+              const secSlope = (y1 - tm.y0) / hStep;
+              const secSpanX = span * 0.42;
+
+              ctx.save();
+              // Rise / Run triangle (Δx and Δy)
+              ctx.strokeStyle = 'rgba(251, 113, 133, 0.75)';
+              ctx.lineWidth = 1.5;
+              ctx.setLineDash([4, 3]);
+              ctx.beginPath();
+              ctx.moveTo(toPx(x0), toPy(tm.y0));
+              ctx.lineTo(toPx(x1), toPy(tm.y0));
+              ctx.lineTo(toPx(x1), toPy(y1));
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              // Extended Secant Line
+              ctx.strokeStyle = '#fb7185';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(toPx(x0 - secSpanX), toPy(tm.y0 - secSlope * secSpanX));
+              ctx.lineTo(toPx(x0 + secSpanX), toPy(tm.y0 + secSlope * secSpanX));
+              ctx.stroke();
+
+              // Moving point Q(x0 + h, f(x0 + h))
+              ctx.fillStyle = '#fb7185';
+              ctx.beginPath();
+              ctx.arc(toPx(x1), toPy(y1), 5.5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = '#050811';
+              ctx.lineWidth = 1.8;
+              ctx.stroke();
+
+              // Live Difference Quotient Badge
+              const secLabel = `h=${hStep.toFixed(3)} · m_sec=${secSlope.toFixed(3)} → f'=${Number.isFinite(tm.d1) ? tm.d1.toFixed(3) : '—'}`;
+              ctx.font = '600 11px "JetBrains Mono", monospace';
+              const tw = ctx.measureText(secLabel).width;
+              const bx = Math.max(padL + 6, Math.min(padL + plotW - tw - 18, toPx(x1) + 10));
+              const by = Math.max(padT + 8, Math.min(padT + plotH - 28, toPy(y1) - 12));
+
+              ctx.fillStyle = 'rgba(8, 13, 26, 0.92)';
+              ctx.strokeStyle = 'rgba(251, 113, 133, 0.55)';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.roundRect(bx, by, tw + 14, 22, 7);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = '#fda4af';
+              ctx.fillText(secLabel, bx + 7, by + 14.5);
+              ctx.restore();
+            }
+          }
+
           // Tangent & Normal Lines at (x0, f(x0))
           if (Number.isFinite(tm.y0) && Number.isFinite(tm.d1)) {
             const spanX = (hi - lo) * 0.38;
             if (AppState.showTangent) {
               ctx.strokeStyle = '#fbbf24';
-              ctx.lineWidth = 2.2;
+              ctx.lineWidth = 2.4;
               ctx.beginPath();
               ctx.moveTo(toPx(x0 - spanX), toPy(tm.y0 - tm.d1 * spanX));
               ctx.lineTo(toPx(x0 + spanX), toPy(tm.y0 + tm.d1 * spanX));
@@ -3661,11 +3954,35 @@
               ctx.stroke();
             }
 
-            // Center point (x0, f(x0))
+            // Center point (x0, f(x0)) & Live Tangent Slope Tag
+            const p0x = toPx(x0);
+            const p0y = toPy(tm.y0);
             ctx.fillStyle = '#fbbf24';
             ctx.beginPath();
-            ctx.arc(toPx(x0), toPy(tm.y0), 6, 0, Math.PI * 2);
+            ctx.arc(p0x, p0y, 6, 0, Math.PI * 2);
             ctx.fill();
+            ctx.strokeStyle = '#050811';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            if (AppState.showTangent) {
+              const tanLabel = `x₀=${x0.toFixed(2)} · f'(x₀)=${tm.d1.toFixed(3)}`;
+              ctx.font = '600 11px "JetBrains Mono", monospace';
+              const tw = ctx.measureText(tanLabel).width;
+              const bx = Math.max(padL + 6, Math.min(padL + plotW - tw - 18, p0x - tw * 0.5 - 7));
+              const by = Math.max(padT + 6, p0y - 32);
+
+              ctx.fillStyle = 'rgba(8, 13, 26, 0.92)';
+              ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.roundRect(bx, by, tw + 14, 22, 7);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = '#fde68a';
+              ctx.fillText(tanLabel, bx + 7, by + 14.5);
+            }
 
             // Osculating circle of curvature when curvature κ is visible
             if (tm.curvature > 0.04 && tm.curvature < 12 && Number.isFinite(tm.d2) && Math.abs(tm.d2) > 1e-4) {
