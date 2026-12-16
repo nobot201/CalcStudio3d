@@ -1117,8 +1117,9 @@
       evalBoundedPair(x) {
         const fRaw = this.evalF(x);
         const gRaw = this.evalG(x);
-        const f = Number.isFinite(fRaw) ? fRaw : 0;
-        const g = Number.isFinite(gRaw) ? gRaw : 0;
+        const clampCoord = (v) => (Number.isFinite(v) ? Math.max(-50, Math.min(50, v)) : 0);
+        const f = clampCoord(fRaw);
+        const g = clampCoord(gRaw);
         const top = Math.max(f, g);
         const bot = Math.min(f, g);
         return { f, g, top, bot, span: Math.max(0, top - bot) };
@@ -1436,7 +1437,33 @@
         return { R: Math.max(dF, dG), r: Math.min(dF, dG) };
       },
 
-      buildBaseRegion(a, b, roots = []) {
+      // Align revolution sweep angle 0° directly with the 2D base region side of y = axisY
+      getRevolutionThetaStart(a, b, axisY) {
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        let sumOffset = 0;
+        for (const t of [0.25, 0.5, 0.75]) {
+          const x = lo + t * (hi - lo);
+          const { top, bot } = MathEngine.evalBoundedPair(x);
+          sumOffset += 0.5 * (top + bot) - axisY;
+        }
+        return sumOffset < -1e-6 ? Math.PI : 0;
+      },
+
+      // Build crisp outline edge lines from any BufferGeometry
+      createEdgeLines(geo, color, opacity = 0.75, thresholdAngle = 20, renderOrder = 3) {
+        const edgesGeo = new THREE.EdgesGeometry(geo, thresholdAngle);
+        const edgesMat = new THREE.LineBasicMaterial({
+          color,
+          transparent: opacity < 0.99,
+          opacity,
+        });
+        const lines = new THREE.LineSegments(edgesGeo, edgesMat);
+        lines.renderOrder = renderOrder;
+        return lines;
+      },
+
+      buildBaseRegion(a, b, roots = [], isVerticalPlane = false) {
         const group = new THREE.Group();
         const lo = Math.min(a, b);
         const hi = Math.max(a, b);
@@ -1450,8 +1477,14 @@
         for (let i = 0; i <= segs; i++) {
           const x = lo + (i / segs) * (hi - lo);
           const { f, g } = MathEngine.evalBoundedPair(x);
-          topPts.push(new THREE.Vector3(x, 0.015, -f));
-          botPts.push(new THREE.Vector3(x, 0.015, -g));
+          if (isVerticalPlane) {
+            // Cylindrical shells generate around vertical axis x = c from the XY plane (z = 0)
+            topPts.push(new THREE.Vector3(x, f, 0));
+            botPts.push(new THREE.Vector3(x, g, 0));
+          } else {
+            topPts.push(new THREE.Vector3(x, 0.02, -f));
+            botPts.push(new THREE.Vector3(x, 0.02, -g));
+          }
           if (i === 0) shape2D.moveTo(x, f);
           else shape2D.lineTo(x, f);
         }
@@ -1462,22 +1495,28 @@
         }
         shape2D.closePath();
 
-        // Filled translucent base footprint on y = 0 (XZ plane)
+        // Filled translucent base footprint
         const baseGeo = new THREE.ShapeGeometry(shape2D);
-        baseGeo.rotateX(-Math.PI / 2);
+        if (!isVerticalPlane) {
+          baseGeo.rotateX(-Math.PI / 2);
+        }
         const baseMat = new THREE.MeshBasicMaterial({
           color: 0x10b981,
           transparent: true,
-          opacity: 0.16,
+          opacity: isVerticalPlane ? 0.2 : 0.16,
+          depthWrite: false,
           side: THREE.DoubleSide,
         });
-        group.add(new THREE.Mesh(baseGeo, baseMat));
+        const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+        baseMesh.renderOrder = 0;
+        group.add(baseMesh);
 
         // Upper curve f(x) line
         const fLine = new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(topPts),
           new THREE.LineBasicMaterial({ color: 0x34d399 })
         );
+        fLine.renderOrder = 2;
         group.add(fLine);
 
         // Lower curve g(x) line
@@ -1485,7 +1524,24 @@
           new THREE.BufferGeometry().setFromPoints(botPts),
           new THREE.LineBasicMaterial({ color: 0x22d3ee })
         );
+        gLine.renderOrder = 2;
         group.add(gLine);
+
+        // Vertical closing bounds at x = a and x = b
+        [lo, hi].forEach((bx) => {
+          const { f, g } = MathEngine.evalBoundedPair(bx);
+          if (Math.abs(f - g) > 1e-4) {
+            const capPts = isVerticalPlane
+              ? [new THREE.Vector3(bx, f, 0), new THREE.Vector3(bx, g, 0)]
+              : [new THREE.Vector3(bx, 0.02, -f), new THREE.Vector3(bx, 0.02, -g)];
+            const capLine = new THREE.Line(
+              new THREE.BufferGeometry().setFromPoints(capPts),
+              new THREE.LineBasicMaterial({ color: 0x6ee7b7, transparent: true, opacity: 0.7 })
+            );
+            capLine.renderOrder = 2;
+            group.add(capLine);
+          }
+        });
 
         // Highlight intersection points in region
         const dotGeo = new THREE.SphereGeometry(0.11, 16, 16);
@@ -1494,7 +1550,9 @@
           if (rx >= lo - 1e-3 && rx <= hi + 1e-3) {
             const { f } = MathEngine.evalBoundedPair(rx);
             const dot = new THREE.Mesh(dotGeo, dotMat);
-            dot.position.set(rx, 0.02, -f);
+            if (isVerticalPlane) dot.position.set(rx, f, 0);
+            else dot.position.set(rx, 0.025, -f);
+            dot.renderOrder = 4;
             group.add(dot);
           }
         });
@@ -1502,14 +1560,17 @@
         return group;
       },
 
-      buildAxisOfRevolution(a, b, axisCoord, isVertical = false) {
+      buildAxisOfRevolution(a, b, axisCoord, isVertical = false, yMin = -2, yMax = 5) {
         const group = new THREE.Group();
         const lo = Math.min(a, b);
         const hi = Math.max(a, b);
         const pad = Math.max(1.2, (hi - lo) * 0.25);
 
+        const vMin = Math.min(-1, yMin - 1.2);
+        const vMax = Math.max(2, yMax + 1.5);
+
         const pts = isVertical
-          ? [new THREE.Vector3(axisCoord, -4, 0), new THREE.Vector3(axisCoord, 6, 0)]
+          ? [new THREE.Vector3(axisCoord, vMin, 0), new THREE.Vector3(axisCoord, vMax, 0)]
           : [new THREE.Vector3(lo - pad, 0, -axisCoord), new THREE.Vector3(hi + pad, 0, -axisCoord)];
 
         const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
@@ -1520,24 +1581,27 @@
         });
         const line = new THREE.Line(lineGeo, lineMat);
         line.computeLineDistances();
+        line.renderOrder = 3;
         group.add(line);
         return group;
       },
 
       getCrossSectionProfile(s, shape, rectRatio) {
-        const half = s * 0.5;
-        if (s <= 1e-4) return [new THREE.Vector2(0, 0), new THREE.Vector2(0, 0)];
+        const safeS = Number.isFinite(s) && s > 1e-4 ? s : 0;
+        const half = safeS * 0.5;
 
+        // Always return the full vertex count for the active shape (even when safeS === 0
+        // at curve intersection points) so buildSmoothSolid's ring indexing stays aligned.
         switch (shape) {
           case 'square':
             return [
               new THREE.Vector2(-half, 0),
-              new THREE.Vector2(-half, s),
-              new THREE.Vector2(half, s),
+              new THREE.Vector2(-half, safeS),
+              new THREE.Vector2(half, safeS),
               new THREE.Vector2(half, 0),
             ];
           case 'rectangle': {
-            const h = s * rectRatio;
+            const h = safeS * rectRatio;
             return [
               new THREE.Vector2(-half, 0),
               new THREE.Vector2(-half, h),
@@ -1546,7 +1610,7 @@
             ];
           }
           case 'equilateral': {
-            const h = (Math.sqrt(3) / 2) * s;
+            const h = (Math.sqrt(3) / 2) * safeS;
             return [
               new THREE.Vector2(-half, 0),
               new THREE.Vector2(0, h),
@@ -1556,34 +1620,59 @@
           case 'rightIsosceles':
             return [
               new THREE.Vector2(-half, 0),
-              new THREE.Vector2(-half, s),
+              new THREE.Vector2(-half, safeS),
               new THREE.Vector2(half, 0),
             ];
           case 'semicircle': {
             const pts = [];
-            const arcSteps = 20;
+            const arcSteps = 22;
             for (let i = 0; i <= arcSteps; i++) {
               const theta = Math.PI - (i / arcSteps) * Math.PI;
-              pts.push(new THREE.Vector2(half * Math.cos(theta), half * Math.sin(theta)));
+              pts.push(
+                safeS === 0
+                  ? new THREE.Vector2(0, 0)
+                  : new THREE.Vector2(half * Math.cos(theta), half * Math.sin(theta))
+              );
             }
             return pts;
           }
           default:
             return [
               new THREE.Vector2(-half, 0),
-              new THREE.Vector2(-half, s),
-              new THREE.Vector2(half, s),
+              new THREE.Vector2(-half, safeS),
+              new THREE.Vector2(half, safeS),
               new THREE.Vector2(half, 0),
             ];
         }
       },
 
-      buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride = null) {
+      createCrossSectionCap(x, shape, rectRatio, mat, renderOrder = 1) {
+        const { top, bot, span } = MathEngine.evalBoundedPair(x);
+        if (span <= 1e-4) return null;
+        const prof = this.getCrossSectionProfile(span, shape, rectRatio);
+        const capShape = new THREE.Shape();
+        prof.forEach((pt, idx) => {
+          if (idx === 0) capShape.moveTo(pt.x, pt.y);
+          else capShape.lineTo(pt.x, pt.y);
+        });
+        capShape.closePath();
+
+        const capGeo = new THREE.ShapeGeometry(capShape);
+        capGeo.rotateY(Math.PI / 2);
+        const mesh = new THREE.Mesh(capGeo, mat);
+        mesh.position.set(x, 0, -0.5 * (top + bot));
+        mesh.renderOrder = renderOrder;
+        return mesh;
+      },
+
+      buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride = null, hideEndCap = false) {
         const lo = Math.min(a, b);
         const hi = maxXOverride !== null ? Math.max(lo, Math.min(Math.max(a, b), maxXOverride)) : Math.max(a, b);
         const group = new THREE.Group();
         if (hi - lo <= 1e-4) return group;
 
+        const isTranslucent = opacity < 0.99;
+        const isPolygonal = shape !== 'semicircle';
         const xSteps = 96;
         const sampleProf = this.getCrossSectionProfile(1, shape, rectRatio);
         const profCount = sampleProf.length;
@@ -1613,29 +1702,74 @@
           }
         }
 
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-        geo.setIndex(indices);
-        geo.computeVertexNormals();
+        const indexedGeo = new THREE.BufferGeometry();
+        indexedGeo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+        indexedGeo.setIndex(indices);
+
+        // Use crisp flat normals for polygonal shapes, smooth normals for semicircular arcs
+        let shellGeo;
+        if (isPolygonal) {
+          shellGeo = indexedGeo.toNonIndexed();
+          indexedGeo.dispose();
+        } else {
+          shellGeo = indexedGeo;
+        }
+        shellGeo.computeVertexNormals();
 
         const mat = new THREE.MeshStandardMaterial({
           color: 0x0ea5e9,
           emissive: 0x0369a1,
           emissiveIntensity: 0.25,
-          roughness: 0.32,
-          metalness: 0.15,
-          transparent: opacity < 0.99,
+          roughness: isPolygonal ? 0.36 : 0.28,
+          metalness: 0.14,
+          transparent: isTranslucent,
           opacity,
+          depthWrite: !isTranslucent,
           side: THREE.DoubleSide,
         });
 
-        group.add(new THREE.Mesh(geo, mat));
+        const shellMesh = new THREE.Mesh(shellGeo, mat);
+        shellMesh.renderOrder = 1;
+        group.add(shellMesh);
+
+        // Flat bottom strip closing the base on y = 0
+        const botVerts = [];
+        const botIdx = [];
+        for (let i = 0; i <= xSteps; i++) {
+          const x = lo + (i / xSteps) * (hi - lo);
+          const { top, bot } = MathEngine.evalBoundedPair(x);
+          botVerts.push(x, 0, -bot);
+          botVerts.push(x, 0, -top);
+        }
+        for (let i = 0; i < xSteps; i++) {
+          const p0 = i * 2;
+          const p1 = i * 2 + 1;
+          const p2 = (i + 1) * 2 + 1;
+          const p3 = (i + 1) * 2;
+          botIdx.push(p0, p3, p1, p1, p3, p2);
+        }
+        const botGeo = new THREE.BufferGeometry();
+        botGeo.setAttribute('position', new THREE.Float32BufferAttribute(botVerts, 3));
+        botGeo.setIndex(botIdx);
+        botGeo.computeVertexNormals();
+        const botMesh = new THREE.Mesh(botGeo, mat);
+        botMesh.renderOrder = 1;
+        group.add(botMesh);
+
+        // Watertight start and end cross-section caps
+        const startCap = this.createCrossSectionCap(lo, shape, rectRatio, mat, 1);
+        if (startCap) group.add(startCap);
+        if (!hideEndCap) {
+          const endCap = this.createCrossSectionCap(hi, shape, rectRatio, mat, 1);
+          if (endCap) group.add(endCap);
+        }
+
         return group;
       },
 
       buildWireframeRibs(a, b, sliceCount, shape, rectRatio, maxXOverride = null) {
         const lo = Math.min(a, b);
-        const hi = maxXOverride !== null ? Math.max(lo, Math.min(Math.max(a, b), maxXOverride)) : Math.max(a, b);
+        const hi = Math.max(a, b);
         const group = new THREE.Group();
         if (hi - lo <= 1e-4) return group;
 
@@ -1645,8 +1779,10 @@
           opacity: 0.45,
         });
 
+        // Keep rib x-positions fixed on [a, b] during cutaway instead of compressing
         for (let i = 0; i <= sliceCount; i++) {
           const x = lo + (i / sliceCount) * (hi - lo);
+          if (maxXOverride !== null && x > maxXOverride + 1e-6) continue;
           const { top, bot, span } = MathEngine.evalBoundedPair(x);
           if (span <= 1e-4) continue;
           const zCenter = -0.5 * (top + bot);
@@ -1654,29 +1790,35 @@
           const pts = prof.map((pt) => new THREE.Vector3(x, pt.y, zCenter - pt.x));
           pts.push(pts[0].clone());
           const geo = new THREE.BufferGeometry().setFromPoints(pts);
-          group.add(new THREE.Line(geo, mat));
+          const line = new THREE.Line(geo, mat);
+          line.renderOrder = 3;
+          group.add(line);
         }
         return group;
       },
 
       buildRiemannSlabs(a, b, sliceCount, shape, rectRatio, opacity, maxXOverride = null) {
         const lo = Math.min(a, b);
-        const hi = maxXOverride !== null ? Math.max(lo, Math.min(Math.max(a, b), maxXOverride)) : Math.max(a, b);
+        const hi = Math.max(a, b);
         const group = new THREE.Group();
         if (hi - lo <= 1e-4) return group;
 
+        const isTranslucent = opacity < 0.99;
         const dx = (hi - lo) / sliceCount;
         const mat = new THREE.MeshStandardMaterial({
           color: 0x38bdf8,
           emissive: 0x0284c7,
           emissiveIntensity: 0.22,
           roughness: 0.35,
-          transparent: opacity < 0.99,
+          transparent: isTranslucent,
           opacity,
+          depthWrite: !isTranslucent,
         });
 
+        // Fixed Riemann partition slabs along [a, b], clipped cleanly at cutaway x0
         for (let i = 0; i < sliceCount; i++) {
           const xMid = lo + (i + 0.5) * dx;
+          if (maxXOverride !== null && xMid > maxXOverride + 1e-6) continue;
           const { top, bot, span } = MathEngine.evalBoundedPair(xMid);
           if (span <= 1e-4) continue;
 
@@ -1696,7 +1838,12 @@
 
           const mesh = new THREE.Mesh(geo, mat);
           mesh.position.set(lo + i * dx + dx * 0.04, 0, -0.5 * (top + bot));
+          mesh.renderOrder = 1;
           group.add(mesh);
+
+          const edgeLines = this.createEdgeLines(geo, 0xbae6fd, 0.45, 22, 2);
+          edgeLines.position.copy(mesh.position);
+          group.add(edgeLines);
         }
         return group;
       },
@@ -1715,7 +1862,7 @@
         shape2D.closePath();
 
         const geo = new THREE.ExtrudeGeometry(shape2D, {
-          depth: 0.06,
+          depth: 0.07,
           bevelEnabled: false,
         });
         geo.rotateY(Math.PI / 2);
@@ -1724,24 +1871,43 @@
           color: 0xfbbf24,
           emissive: 0xd97706,
           emissiveIntensity: 0.45,
-          roughness: 0.25,
+          roughness: 0.22,
           transparent: true,
-          opacity: 0.92,
+          opacity: 0.94,
+          side: THREE.DoubleSide,
         });
 
         const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.set(x0 - 0.03, 0, -0.5 * (top + bot));
+        mesh.position.set(x0 - 0.035, 0, -0.5 * (top + bot));
+        mesh.renderOrder = 4;
         group.add(mesh);
+
+        // Bright golden perimeter outline for unmistakable slice visibility
+        const outline = this.createEdgeLines(geo, 0xfef08a, 0.95, 18, 5);
+        outline.position.copy(mesh.position);
+        group.add(outline);
+
+        // Glowing base chord s = f(x₀) - g(x₀) along the xy-plane
+        const chordPts = [new THREE.Vector3(x0, 0.03, -bot), new THREE.Vector3(x0, 0.03, -top)];
+        const chordLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(chordPts),
+          new THREE.LineBasicMaterial({ color: 0xfef08a })
+        );
+        chordLine.renderOrder = 5;
+        group.add(chordLine);
+
         return group;
       },
 
-      buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride = null, thetaMax = Math.PI * 2) {
+      buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride = null, thetaMax = Math.PI * 2, hideEndCap = false) {
         const lo = Math.min(a, b);
         const hi = maxXOverride !== null ? Math.max(lo, Math.min(Math.max(a, b), maxXOverride)) : Math.max(a, b);
         const group = new THREE.Group();
         if (hi - lo <= 1e-4) return group;
 
+        const isTranslucent = opacity < 0.99;
         const sweepTheta = Math.max(0.06, Math.min(Math.PI * 2, thetaMax));
+        const thetaStart = this.getRevolutionThetaStart(a, b, axisY);
         const xSteps = 90;
         const thetaSteps = Math.max(8, Math.round((sweepTheta / (Math.PI * 2)) * 44));
         const vertices = [];
@@ -1752,7 +1918,7 @@
           const x = lo + (i / xSteps) * (hi - lo);
           const { R } = this.getRevolutionRadii(x, shape, axisY);
           for (let j = 0; j <= thetaSteps; j++) {
-            const th = (j / thetaSteps) * sweepTheta;
+            const th = thetaStart + (j / thetaSteps) * sweepTheta;
             const y3d = R * Math.sin(th);
             const z3d = -(axisY + R * Math.cos(th));
             vertices.push(x, y3d, z3d);
@@ -1778,7 +1944,7 @@
             const x = lo + (i / xSteps) * (hi - lo);
             const { r } = this.getRevolutionRadii(x, shape, axisY);
             for (let j = 0; j <= thetaSteps; j++) {
-              const th = (j / thetaSteps) * sweepTheta;
+              const th = thetaStart + (j / thetaSteps) * sweepTheta;
               const y3d = r * Math.sin(th);
               const z3d = -(axisY + r * Math.cos(th));
               vertices.push(x, y3d, z3d);
@@ -1805,18 +1971,36 @@
           color: shape === 'washer' ? 0xa855f7 : 0x38bdf8,
           emissive: shape === 'washer' ? 0x6b21a8 : 0x0369a1,
           emissiveIntensity: 0.25,
-          roughness: 0.3,
-          metalness: 0.18,
-          transparent: opacity < 0.99,
+          roughness: 0.28,
+          metalness: 0.16,
+          transparent: isTranslucent,
           opacity,
+          depthWrite: !isTranslucent,
           side: THREE.DoubleSide,
         });
 
-        group.add(new THREE.Mesh(geo, mat));
+        const solidMesh = new THREE.Mesh(geo, mat);
+        solidMesh.renderOrder = 1;
+        group.add(solidMesh);
+
+        // End cross-section caps at x = lo and x = hi (critical for hollow Washer cutaways)
+        const addEndCap = (xEnd) => {
+          const { R, r } = this.getRevolutionRadii(xEnd, shape, axisY);
+          if (R <= 1e-4) return;
+          const capShape = this.createAnnularSectorShape(R, r, shape, sweepTheta, thetaStart);
+          const capGeo = new THREE.ShapeGeometry(capShape, 36);
+          capGeo.rotateY(Math.PI / 2);
+          const capMesh = new THREE.Mesh(capGeo, mat);
+          capMesh.position.set(xEnd, 0, -axisY);
+          capMesh.renderOrder = 1;
+          group.add(capMesh);
+        };
+        addEndCap(lo);
+        if (!hideEndCap) addEndCap(hi);
 
         // Cap open longitudinal cut faces when sweepTheta < 2π
         if (sweepTheta < Math.PI * 2 - 0.02) {
-          [0, sweepTheta].forEach((capAngle, capIdx) => {
+          [thetaStart, thetaStart + sweepTheta].forEach((capAngle, capIdx) => {
             const capVerts = [];
             const capIdxList = [];
             for (let i = 0; i <= xSteps; i++) {
@@ -1842,10 +2026,13 @@
               emissive: capIdx === 1 ? 0xd97706 : 0x0284c7,
               emissiveIntensity: capIdx === 1 ? 0.45 : 0.25,
               transparent: true,
-              opacity: Math.min(0.92, opacity + 0.2),
+              opacity: Math.min(0.9, opacity + 0.2),
+              depthWrite: false,
               side: THREE.DoubleSide,
             });
-            group.add(new THREE.Mesh(capGeo, capMat));
+            const capMesh = new THREE.Mesh(capGeo, capMat);
+            capMesh.renderOrder = 2;
+            group.add(capMesh);
           });
         }
 
@@ -1854,11 +2041,12 @@
 
       buildRevolutionRibs(a, b, sliceCount, shape, axisY, maxXOverride = null, thetaMax = Math.PI * 2) {
         const lo = Math.min(a, b);
-        const hi = maxXOverride !== null ? Math.max(lo, Math.min(Math.max(a, b), maxXOverride)) : Math.max(a, b);
+        const hi = Math.max(a, b);
         const group = new THREE.Group();
         if (hi - lo <= 1e-4) return group;
 
         const sweepTheta = Math.max(0.06, Math.min(Math.PI * 2, thetaMax));
+        const thetaStart = this.getRevolutionThetaStart(a, b, axisY);
         const arcSegs = Math.max(6, Math.round((sweepTheta / (Math.PI * 2)) * 36));
         const mat = new THREE.LineBasicMaterial({
           color: 0xe9d5ff,
@@ -1868,31 +2056,36 @@
 
         for (let i = 0; i <= sliceCount; i++) {
           const x = lo + (i / sliceCount) * (hi - lo);
+          if (maxXOverride !== null && x > maxXOverride + 1e-6) continue;
           const { R, r } = this.getRevolutionRadii(x, shape, axisY);
           if (R > 1e-4) {
             const pts = [];
             for (let j = 0; j <= arcSegs; j++) {
-              const th = (j / arcSegs) * sweepTheta;
+              const th = thetaStart + (j / arcSegs) * sweepTheta;
               pts.push(new THREE.Vector3(x, R * Math.sin(th), -(axisY + R * Math.cos(th))));
             }
-            group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+            const lOut = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat);
+            lOut.renderOrder = 3;
+            group.add(lOut);
           }
           if (shape === 'washer' && r > 1e-4) {
             const ptsIn = [];
             for (let j = 0; j <= arcSegs; j++) {
-              const th = (j / arcSegs) * sweepTheta;
+              const th = thetaStart + (j / arcSegs) * sweepTheta;
               ptsIn.push(new THREE.Vector3(x, r * Math.sin(th), -(axisY + r * Math.cos(th))));
             }
-            group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ptsIn), mat));
+            const lIn = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ptsIn), mat);
+            lIn.renderOrder = 3;
+            group.add(lIn);
           }
         }
         return group;
       },
 
-      createAnnularSectorShape(safeR, r, shape, thetaMax) {
+      createAnnularSectorShape(safeR, r, shape, thetaMax, thetaStart = 0) {
         const ringShape = new THREE.Shape();
         const sweepTheta = Math.max(0.06, Math.min(Math.PI * 2, thetaMax));
-        const hasHole = shape === 'washer' && r > 1e-4 && r < safeR - 1e-4;
+        const hasHole = shape === 'washer' && r > 1e-3 && r < safeR - 1e-3;
 
         if (sweepTheta >= Math.PI * 2 - 0.01) {
           ringShape.absarc(0, 0, safeR, 0, Math.PI * 2, false);
@@ -1903,12 +2096,14 @@
           }
         } else {
           const innerR = hasHole ? r : 0;
-          ringShape.moveTo(innerR, 0);
-          ringShape.lineTo(safeR, 0);
-          ringShape.absarc(0, 0, safeR, 0, sweepTheta, false);
+          const t0 = thetaStart;
+          const t1 = thetaStart + sweepTheta;
+          ringShape.moveTo(innerR * Math.cos(t0), innerR * Math.sin(t0));
+          ringShape.lineTo(safeR * Math.cos(t0), safeR * Math.sin(t0));
+          ringShape.absarc(0, 0, safeR, t0, t1, false);
           if (innerR > 0) {
-            ringShape.lineTo(innerR * Math.cos(sweepTheta), innerR * Math.sin(sweepTheta));
-            ringShape.absarc(0, 0, innerR, sweepTheta, 0, true);
+            ringShape.lineTo(innerR * Math.cos(t1), innerR * Math.sin(t1));
+            ringShape.absarc(0, 0, innerR, t1, t0, true);
           } else {
             ringShape.lineTo(0, 0);
           }
@@ -1919,26 +2114,30 @@
 
       buildRevolutionSlabs(a, b, sliceCount, shape, axisY, opacity, maxXOverride = null, thetaMax = Math.PI * 2) {
         const lo = Math.min(a, b);
-        const hi = maxXOverride !== null ? Math.max(lo, Math.min(Math.max(a, b), maxXOverride)) : Math.max(a, b);
+        const hi = Math.max(a, b);
         const group = new THREE.Group();
         if (hi - lo <= 1e-4) return group;
 
+        const isTranslucent = opacity < 0.99;
+        const thetaStart = this.getRevolutionThetaStart(a, b, axisY);
         const dx = (hi - lo) / sliceCount;
         const mat = new THREE.MeshStandardMaterial({
           color: shape === 'washer' ? 0xa855f7 : 0x38bdf8,
           emissive: shape === 'washer' ? 0x6b21a8 : 0x0284c7,
           emissiveIntensity: 0.22,
           roughness: 0.35,
-          transparent: opacity < 0.99,
+          transparent: isTranslucent,
           opacity,
+          depthWrite: !isTranslucent,
         });
 
         for (let i = 0; i < sliceCount; i++) {
           const xMid = lo + (i + 0.5) * dx;
+          if (maxXOverride !== null && xMid > maxXOverride + 1e-6) continue;
           const { R, r } = this.getRevolutionRadii(xMid, shape, axisY);
           if (R <= 1e-4) continue;
 
-          const ringShape = this.createAnnularSectorShape(R, r, shape, thetaMax);
+          const ringShape = this.createAnnularSectorShape(R, r, shape, thetaMax, thetaStart);
 
           const geo = new THREE.ExtrudeGeometry(ringShape, {
             depth: dx * 0.92,
@@ -1949,20 +2148,26 @@
 
           const mesh = new THREE.Mesh(geo, mat);
           mesh.position.set(lo + i * dx + dx * 0.04, 0, -axisY);
+          mesh.renderOrder = 1;
           group.add(mesh);
+
+          const edgeLines = this.createEdgeLines(geo, 0xe9d5ff, 0.38, 25, 2);
+          edgeLines.position.copy(mesh.position);
+          group.add(edgeLines);
         }
         return group;
       },
 
-      buildRevolutionInspectorSlice(x0, shape, axisY, thetaMax = Math.PI * 2) {
+      buildRevolutionInspectorSlice(x0, a, b, shape, axisY, thetaMax = Math.PI * 2) {
         const group = new THREE.Group();
         const { R, r } = this.getRevolutionRadii(x0, shape, axisY);
         const safeR = Math.max(0.03, R);
+        const thetaStart = this.getRevolutionThetaStart(a, b, axisY);
 
-        const ringShape = this.createAnnularSectorShape(safeR, r, shape, thetaMax);
+        const ringShape = this.createAnnularSectorShape(safeR, r, shape, thetaMax, thetaStart);
 
         const geo = new THREE.ExtrudeGeometry(ringShape, {
-          depth: 0.06,
+          depth: 0.07,
           bevelEnabled: false,
           curveSegments: 36,
         });
@@ -1973,25 +2178,58 @@
           emissive: 0xd97706,
           emissiveIntensity: 0.45,
           transparent: true,
-          opacity: 0.9,
+          opacity: 0.92,
+          side: THREE.DoubleSide,
         });
 
         const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.set(x0 - 0.03, 0, -axisY);
+        mesh.position.set(x0 - 0.035, 0, -axisY);
+        mesh.renderOrder = 4;
         group.add(mesh);
+
+        const outline = this.createEdgeLines(geo, 0xfef08a, 0.95, 22, 5);
+        outline.position.copy(mesh.position);
+        group.add(outline);
+
+        // Radius indicator spokes R(x₀) and inner r(x₀) on active revolution face
+        const spokeAngle = thetaMax >= Math.PI * 2 - 0.02 ? thetaStart : thetaStart + thetaMax;
+        const spokeOuterPts = [
+          new THREE.Vector3(x0, 0, -axisY),
+          new THREE.Vector3(x0, safeR * Math.sin(spokeAngle), -(axisY + safeR * Math.cos(spokeAngle))),
+        ];
+        const spokeOuter = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(spokeOuterPts),
+          new THREE.LineBasicMaterial({ color: 0xf43f5e })
+        );
+        spokeOuter.renderOrder = 5;
+        group.add(spokeOuter);
+
+        if (shape === 'washer' && r > 1e-3) {
+          const spokeInnerPts = [
+            new THREE.Vector3(x0, 0, -axisY),
+            new THREE.Vector3(x0, r * Math.sin(spokeAngle), -(axisY + r * Math.cos(spokeAngle))),
+          ];
+          const spokeInner = new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints(spokeInnerPts),
+            new THREE.LineBasicMaterial({ color: 0x38bdf8 })
+          );
+          spokeInner.renderOrder = 5;
+          group.add(spokeInner);
+        }
+
         return group;
       },
 
       /**
-       * Cylindrical Shells around vertical axis x = axisX (revolving in XZ plane, height along Y)
+       * Cylindrical Shells around vertical axis x = axisX (sweeping directly out of XY plane z = 0)
        */
-      buildShellSolid(a, b, sliceCount, axisX, opacity, isRiemann, cutaway, thetaOverride = Math.PI * 2) {
+      buildShellSolid(a, b, sliceCount, axisX, opacity, isRiemann, cutaway, thetaOverride = Math.PI * 2, maxXOverride = null) {
         const lo = Math.min(a, b);
         const hi = Math.max(a, b);
         const group = new THREE.Group();
         if (hi - lo <= 1e-4) return group;
 
-        const n = isRiemann ? sliceCount : Math.max(24, sliceCount);
+        const n = isRiemann ? sliceCount : Math.max(18, Math.min(36, sliceCount));
         const dx = (hi - lo) / n;
         const maxAllowed = cutaway ? Math.PI * 1.45 : Math.PI * 2;
         const thetaMax = Math.max(0.06, Math.min(maxAllowed, thetaOverride));
@@ -1999,34 +2237,61 @@
         const mat = new THREE.MeshStandardMaterial({
           color: 0xf59e0b,
           emissive: 0xb45309,
-          emissiveIntensity: 0.22,
-          roughness: 0.32,
-          metalness: 0.15,
+          emissiveIntensity: 0.2,
+          roughness: 0.3,
+          metalness: 0.14,
           transparent: true,
-          opacity: Math.min(0.75, opacity * 0.72),
+          opacity: Math.min(0.62, opacity * 0.58),
+          depthWrite: false,
           side: THREE.DoubleSide,
+        });
+        const rimMat = new THREE.LineBasicMaterial({
+          color: 0xfde68a,
+          transparent: true,
+          opacity: 0.38,
         });
 
         for (let i = 0; i < n; i++) {
           const xMid = lo + (i + 0.5) * dx;
+          if (maxXOverride !== null && xMid > maxXOverride + 1e-6) continue;
           const radius = Math.abs(xMid - axisX);
           const { top, bot } = MathEngine.evalBoundedPair(xMid);
           const h = Math.max(0, top - bot);
           if (radius <= 1e-4 || h <= 1e-4) continue;
 
+          // Three.js CylinderGeometry uses x = r*sin(theta), z = r*cos(theta)
+          // Offset thetaStart to ±PI/2 so the shell starts right on the generating curve in z = 0
+          const thetaStart = xMid >= axisX ? Math.PI / 2 : -Math.PI / 2;
+          const segs = 36;
+
           const cylGeo = new THREE.CylinderGeometry(
             radius,
             radius,
             h,
-            32,
+            segs,
             1,
             true,
-            0,
+            thetaStart,
             thetaMax
           );
           const mesh = new THREE.Mesh(cylGeo, mat);
           mesh.position.set(axisX, 0.5 * (top + bot), 0);
+          mesh.renderOrder = 1;
           group.add(mesh);
+
+          // Top and bottom rim arcs for crisp concentric shell reading
+          if (isRiemann || i % 2 === 0 || i === n - 1) {
+            [bot, top].forEach((yRim) => {
+              const pts = [];
+              for (let j = 0; j <= segs; j++) {
+                const th = thetaStart + (j / segs) * thetaMax;
+                pts.push(new THREE.Vector3(axisX + radius * Math.sin(th), yRim, radius * Math.cos(th)));
+              }
+              const rim = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), rimMat);
+              rim.renderOrder = 2;
+              group.add(rim);
+            });
+          }
         }
         return group;
       },
@@ -2038,20 +2303,59 @@
         const h = Math.max(0.04, top - bot);
         const maxAllowed = cutaway ? Math.PI * 1.45 : Math.PI * 2;
         const thetaMax = Math.max(0.06, Math.min(maxAllowed, thetaOverride));
+        const thetaStart = x0 >= axisX ? Math.PI / 2 : -Math.PI / 2;
+        const segs = 44;
 
-        const cylGeo = new THREE.CylinderGeometry(radius, radius, h, 40, 1, true, 0, thetaMax);
+        const cylGeo = new THREE.CylinderGeometry(radius, radius, h, segs, 1, true, thetaStart, thetaMax);
         const mat = new THREE.MeshStandardMaterial({
           color: 0x38bdf8,
           emissive: 0x0284c7,
-          emissiveIntensity: 0.5,
+          emissiveIntensity: 0.48,
           transparent: true,
-          opacity: 0.85,
+          opacity: 0.78,
+          depthWrite: false,
           side: THREE.DoubleSide,
         });
 
         const mesh = new THREE.Mesh(cylGeo, mat);
         mesh.position.set(axisX, 0.5 * (top + bot), 0);
+        mesh.renderOrder = 4;
         group.add(mesh);
+
+        // Bright top & bottom circular rims
+        const rimMat = new THREE.LineBasicMaterial({ color: 0xbae6fd });
+        [bot, top].forEach((yRim) => {
+          const pts = [];
+          for (let j = 0; j <= segs; j++) {
+            const th = thetaStart + (j / segs) * thetaMax;
+            pts.push(new THREE.Vector3(axisX + radius * Math.sin(th), yRim, radius * Math.cos(th)));
+          }
+          const rim = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), rimMat);
+          rim.renderOrder = 5;
+          group.add(rim);
+        });
+
+        // Vertical height h(x₀) bar & horizontal radius r(x₀) spoke in XY plane
+        const hLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(x0, bot, 0),
+            new THREE.Vector3(x0, top, 0),
+          ]),
+          new THREE.LineBasicMaterial({ color: 0xfef08a })
+        );
+        hLine.renderOrder = 5;
+        group.add(hLine);
+
+        const rLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(axisX, 0.5 * (top + bot), 0),
+            new THREE.Vector3(x0, 0.5 * (top + bot), 0),
+          ]),
+          new THREE.LineBasicMaterial({ color: 0xf43f5e })
+        );
+        rLine.renderOrder = 5;
+        group.add(rLine);
+
         return group;
       },
     };
@@ -2171,6 +2475,15 @@
           }
         });
 
+        el.addEventListener('pointercancel', (e) => {
+          this.isDragging = false;
+          try {
+            el.releasePointerCapture(e.pointerId);
+          } catch {
+            // Ignore
+          }
+        });
+
         el.addEventListener('contextmenu', (e) => e.preventDefault());
 
         el.addEventListener(
@@ -2229,12 +2542,35 @@
         while (group.children.length > 0) {
           const child = group.children[0];
           group.remove(child);
-          if (child.geometry) child.geometry.dispose();
-          if (child.material) {
-            if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
-            else child.material.dispose();
-          }
+          child.traverse((node) => {
+            if (node.geometry) node.geometry.dispose();
+            if (node.material) {
+              const mats = Array.isArray(node.material) ? node.material : [node.material];
+              mats.forEach((m) => {
+                if (m.map) m.map.dispose();
+                m.dispose();
+              });
+            }
+          });
         }
+      },
+
+      createAxisLabel(text, color) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 128;
+        canvas.height = 64;
+        const ctx = canvas.getContext('2d');
+        ctx.font = '700 32px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = color;
+        ctx.fillText(text, 64, 32);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+        const sprite = new THREE.Sprite(mat);
+        sprite.scale.set(1.15, 0.57, 1);
+        return sprite;
       },
 
       buildAxes(extent = 6) {
@@ -2250,10 +2586,22 @@
           return new THREE.Line(geo, new THREE.LineBasicMaterial({ color }));
         };
 
-        // X axis (red/rose), Y vertical extrusion axis (green/emerald), Z math y-axis (blue/sky)
+        // X axis (rose), vertical height axis z (emerald), math y-axis along -Z (sky)
         this.axesGroup.add(mkAxis(new THREE.Vector3(-size, 0, 0), new THREE.Vector3(size, 0, 0), 0xf43f5e));
         this.axesGroup.add(mkAxis(new THREE.Vector3(0, -size * 0.5, 0), new THREE.Vector3(0, size, 0), 0x10b981));
         this.axesGroup.add(mkAxis(new THREE.Vector3(0, 0, -size), new THREE.Vector3(0, 0, size), 0x38bdf8));
+
+        const lblX = this.createAxisLabel('+x', '#fda4af');
+        lblX.position.set(size + 0.65, 0.15, 0);
+        this.axesGroup.add(lblX);
+
+        const lblY = this.createAxisLabel('+y', '#7dd3fc');
+        lblY.position.set(0, 0.15, -(size + 0.65));
+        this.axesGroup.add(lblY);
+
+        const lblH = this.createAxisLabel(AppState.shape === 'shell' ? '+y (h)' : '+z (h)', '#6ee7b7');
+        lblH.position.set(0, size + 0.55, 0);
+        this.axesGroup.add(lblH);
       },
 
       rebuildSolid(autoFrame = false) {
@@ -2280,51 +2628,60 @@
         const hi = Math.max(a, b);
         const x0 = lo + inspectorT * (hi - lo);
         const maxXOverride = cutaway && showInspector ? x0 : null;
+        const hideEndCap = cutaway && showInspector;
+        const isShell = shape === 'shell';
 
-        this.solidGroup.add(GeometryBuilder.buildBaseRegion(a, b, detectedRoots));
+        // Sample vertical curve range for dynamic shell axis sizing
+        let yMinCurve = 0;
+        let yMaxCurve = 1;
+        for (let i = 0; i <= 40; i++) {
+          const xs = lo + (i / 40) * (hi - lo);
+          const { top, bot } = MathEngine.evalBoundedPair(xs);
+          yMinCurve = Math.min(yMinCurve, bot);
+          yMaxCurve = Math.max(yMaxCurve, top);
+        }
 
-        if (shape === 'shell') {
-          this.solidGroup.add(GeometryBuilder.buildAxisOfRevolution(a, b, axisY, true));
+        this.solidGroup.add(GeometryBuilder.buildBaseRegion(a, b, detectedRoots, isShell));
+
+        if (isShell) {
+          this.solidGroup.add(GeometryBuilder.buildAxisOfRevolution(a, b, axisY, true, yMinCurve, yMaxCurve));
           this.solidGroup.add(
-            GeometryBuilder.buildShellSolid(a, b, sliceCount, axisY, opacity, renderMode === 'riemann', cutaway, revolveAngle)
+            GeometryBuilder.buildShellSolid(a, b, sliceCount, axisY, opacity, renderMode === 'riemann', cutaway, revolveAngle, maxXOverride)
           );
         } else if (GeometryBuilder.isRevolutionShape(shape)) {
           this.solidGroup.add(GeometryBuilder.buildAxisOfRevolution(a, b, axisY, false));
           if (renderMode === 'smooth') {
-            this.solidGroup.add(GeometryBuilder.buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride, revolveAngle));
+            this.solidGroup.add(GeometryBuilder.buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride, revolveAngle, hideEndCap));
           } else if (renderMode === 'hybrid') {
-            this.solidGroup.add(GeometryBuilder.buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride, revolveAngle));
+            this.solidGroup.add(GeometryBuilder.buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride, revolveAngle, hideEndCap));
             this.solidGroup.add(GeometryBuilder.buildRevolutionRibs(a, b, sliceCount, shape, axisY, maxXOverride, revolveAngle));
           } else {
             this.solidGroup.add(GeometryBuilder.buildRevolutionSlabs(a, b, sliceCount, shape, axisY, opacity, maxXOverride, revolveAngle));
           }
         } else {
           if (renderMode === 'smooth') {
-            this.solidGroup.add(GeometryBuilder.buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride));
+            this.solidGroup.add(GeometryBuilder.buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride, hideEndCap));
           } else if (renderMode === 'hybrid') {
-            this.solidGroup.add(GeometryBuilder.buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride));
+            this.solidGroup.add(GeometryBuilder.buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride, hideEndCap));
             this.solidGroup.add(GeometryBuilder.buildWireframeRibs(a, b, sliceCount, shape, rectRatio, maxXOverride));
           } else {
             this.solidGroup.add(GeometryBuilder.buildRiemannSlabs(a, b, sliceCount, shape, rectRatio, opacity, maxXOverride));
           }
         }
 
-        const prevCenter = this.boundingCenter.clone();
-        const prevRadius = this.boundingRadius;
-
-        const box = new THREE.Box3().setFromObject(this.solidGroup);
-        if (!box.isEmpty()) {
-          const sphere = new THREE.Sphere();
-          box.getBoundingSphere(sphere);
-          this.boundingRadius = Math.max(2.5, sphere.radius);
-          this.boundingCenter.copy(sphere.center);
-          this.buildAxes(Math.max(Math.abs(a), Math.abs(b), this.boundingRadius));
-
-          const centerShift = prevCenter.distanceTo(this.boundingCenter);
-          const scaleRatio = this.boundingRadius / Math.max(0.5, prevRadius);
-          if (autoFrame || centerShift > prevRadius * 0.85 || scaleRatio > 2.2 || scaleRatio < 0.4) {
+        // Only recalculate framing & axes when explicitly requested (prevents camera snapping during sweeps/cutaways)
+        if (autoFrame) {
+          const box = new THREE.Box3().setFromObject(this.solidGroup);
+          if (!box.isEmpty()) {
+            const sphere = new THREE.Sphere();
+            box.getBoundingSphere(sphere);
+            this.boundingRadius = Math.max(2.5, sphere.radius);
+            this.boundingCenter.copy(sphere.center);
+            this.buildAxes(Math.max(Math.abs(a), Math.abs(b), this.boundingRadius));
             this.setCameraPreset('iso');
           }
+        } else if (this.axesGroup.children.length === 0 && AppState.showAxes) {
+          this.buildAxes(Math.max(Math.abs(a), Math.abs(b), this.boundingRadius));
         }
 
         this.rebuildInspector();
@@ -2343,7 +2700,7 @@
         if (AppState.shape === 'shell') {
           sliceMesh = GeometryBuilder.buildShellInspectorSlice(x0, AppState.axisY, AppState.cutaway, AppState.revolveAngle);
         } else if (GeometryBuilder.isRevolutionShape(AppState.shape)) {
-          sliceMesh = GeometryBuilder.buildRevolutionInspectorSlice(x0, AppState.shape, AppState.axisY, AppState.revolveAngle);
+          sliceMesh = GeometryBuilder.buildRevolutionInspectorSlice(x0, AppState.a, AppState.b, AppState.shape, AppState.axisY, AppState.revolveAngle);
         } else {
           sliceMesh = GeometryBuilder.buildInspectorSlice(x0, AppState.shape, AppState.rectRatio);
         }
@@ -2845,6 +3202,10 @@
         // Cross-Section Inspector Slider & Buttons
         document.getElementById('inspectorSlider').addEventListener('input', (e) => {
           AppState.inspectorT = parseFloat(e.target.value);
+          if (!AppState.showInspector) {
+            AppState.showInspector = true;
+            this.syncOverlayButtons();
+          }
           document.getElementById('taylorX0Slider').value = AppState.inspectorT;
           this.updateMathHUD();
           this.renderBasePreview();
@@ -3227,7 +3588,7 @@
         const prevShape = AppState.shape;
         AppState.shape = shape;
 
-        // Smart Disc <-> Washer g(x) syncing
+        // Smart Disc <-> Non-Disc g(x) syncing
         const gxInput = document.getElementById('gxInput');
         if (shape === 'disc') {
           const currGx = gxInput.value.trim();
@@ -3235,7 +3596,7 @@
             AppState.savedGxForWasher = currGx;
           }
           gxInput.value = '0';
-        } else if (prevShape === 'disc' && shape === 'washer') {
+        } else if (prevShape === 'disc' && shape !== 'disc') {
           if (gxInput.value.trim() === '0' && AppState.savedGxForWasher && AppState.savedGxForWasher !== '0') {
             gxInput.value = AppState.savedGxForWasher;
           }
@@ -3260,7 +3621,7 @@
         }
 
         if (rebuild) {
-          this.recomputeAndRender(false, false);
+          this.recomputeAndRender(true, false);
         }
       },
 
