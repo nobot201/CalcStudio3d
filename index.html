@@ -163,34 +163,54 @@
             <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0 text-emerald-300 font-mono text-xs font-bold">∫dx</div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-white">Area, Riemann, Arc Length &amp; Centroid</span>
-                <span class="font-mono text-[10px] text-emerald-300">L, S, (x̄,ȳ)</span>
+                <span class="text-xs font-semibold">Area, Riemann &amp; Arc Length</span>
+                <span class="font-mono text-[10px] text-emerald-300">L · S · (x̄,ȳ)</span>
               </div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Left/Right/Mid/Trapezoid sums, arc length chords &amp; center of mass</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Left/Right/Midpoint/Trapezoid sums, arc length &amp; centroid</p>
             </div>
           </button>
 
           <button type="button" data-tool="taylor2d" class="tool-menu-item w-full text-left p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-white/[0.07] text-slate-200 transition flex items-start gap-3">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shrink-0 text-amber-300 font-mono text-xs font-bold">f'(x)</div>
+            <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shrink-0 text-amber-300 font-mono text-xs font-bold">Pₙ</div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-white">Derivatives, Taylor Series &amp; MVT</span>
-                <span class="font-mono text-[10px] text-amber-300">Pₙ(x), c</span>
+                <span class="text-xs font-semibold">Derivatives, Taylor &amp; MVT</span>
+                <span class="font-mono text-[10px] text-amber-300">f'(x) · κ</span>
               </div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Tangent/normal lines, degree-n Taylor polynomials &amp; Mean Value Theorem</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Symbolic derivative, tangent/normal lines, Taylor series &amp; MVT</p>
             </div>
           </button>
 
-          <div class="border-t border-white/10 pt-2 px-2">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Quick Tool Overlays</div>
+          <!-- Studio Animations & Overlays -->
+          <div class="border-t border-white/10 pt-2 px-2 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Studio Animations &amp; Overlays</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-anim-speed="0.5" class="anim-speed-btn px-1.5 py-0.5 rounded text-[9px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition">0.5×</button>
+                <button type="button" data-anim-speed="1" class="anim-speed-btn px-1.5 py-0.5 rounded text-[9px] font-mono bg-sky-500/25 text-sky-300 border border-sky-400/35 transition">1×</button>
+                <button type="button" data-anim-speed="2" class="anim-speed-btn px-1.5 py-0.5 rounded text-[9px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition">2×</button>
+              </div>
+            </div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button id="menuToggleCentroidBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
-                <span>Centroid Pin</span>
-                <span id="menuCentroidState" class="font-mono text-[10px] text-emerald-400">ON</span>
-              </button>
               <button id="menuToggleSweepBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
-                <span>Slice Sweep</span>
+                <span>Slice / x₀ Sweep</span>
                 <span id="menuSweepState" class="font-mono text-[10px] text-slate-400">OFF</span>
+              </button>
+              <button id="menuToggleRevolveBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
+                <span>Revolve 360°</span>
+                <span id="menuRevolveState" class="font-mono text-[10px] text-slate-400">OFF</span>
+              </button>
+              <button id="menuToggleRiemannSweepBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
+                <span>Riemann n-Sweep</span>
+                <span id="menuRiemannSweepState" class="font-mono text-[10px] text-slate-400">OFF</span>
+              </button>
+              <button id="menuToggleTaylorDegSweepBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
+                <span>Taylor n-Sweep</span>
+                <span id="menuTaylorDegSweepState" class="font-mono text-[10px] text-slate-400">OFF</span>
+              </button>
+              <button id="menuToggleCentroidBtn" type="button" class="col-span-2 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 transition flex items-center justify-between">
+                <span>Centroid Pin (x̄, ȳ)</span>
+                <span id="menuCentroidState" class="font-mono text-[10px] text-emerald-400">ON</span>
               </button>
             </div>
           </div>
@@ -223,7 +243,7 @@
             </h2>
 
             <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Enter any bounding curves <span class="font-mono text-emerald-300">f(x)</span> and <span class="font-mono text-cyan-300">g(x)</span> to automatically solve intersections, extrude 3D cross-sections and solids of revolution, partition Riemann sums, measure arc length, and explore Taylor polynomials.
+              Enter any bounding curves <span class="font-mono text-emerald-300">f(x)</span> and <span class="font-mono text-cyan-300">g(x)</span> to automatically solve intersections, extrude 3D cross-sections and solids of revolution, partition Riemann sums, measure arc length, and animate Taylor polynomials.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -290,7 +310,7 @@
               </div>
               <h4 class="text-base font-bold text-white group-hover:text-sky-300 transition">Cross-Sections &amp; Revolution</h4>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Extrude squares, semicircles, triangles, or revolve regions with Disc, Washer, and Cylindrical Shells methods. Includes cutaway view and animated slice sweep.
+                Extrude squares, semicircles, triangles, or revolve regions with Disc, Washer, and Cylindrical Shells methods. Includes cutaway view, 360° revolution sweep, and slice sweep.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-xs font-semibold text-sky-300">
@@ -310,7 +330,7 @@
               </div>
               <h4 class="text-base font-bold text-white group-hover:text-emerald-300 transition">Area, Riemann &amp; Arc Length</h4>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Compare Left, Right, Midpoint, and Trapezoidal Riemann sums against exact area, visualize polygonal arc length chords, surface area of revolution, and region centroid <span class="font-mono">(x̄, ȳ)</span>.
+                Compare Left, Right, Midpoint, and Trapezoidal Riemann sums against exact area, animate partition convergence, measure polygonal arc length chords, and locate centroid <span class="font-mono">(x̄, ȳ)</span>.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-xs font-semibold text-emerald-300">
@@ -330,7 +350,7 @@
               </div>
               <h4 class="text-base font-bold text-white group-hover:text-amber-300 transition">Derivatives, Taylor &amp; MVT</h4>
               <p class="text-xs text-slate-400 leading-relaxed">
-                Inspect symbolic first derivatives, tangent and normal lines, degree-<span class="font-mono">n</span> Taylor polynomial expansions around <span class="font-mono">x₀</span>, curvature <span class="font-mono">κ</span>, and Mean Value Theorem points.
+                Inspect symbolic first derivatives, tangent and normal lines, osculating curvature circle, animated degree-<span class="font-mono">n</span> Taylor polynomial expansions around <span class="font-mono">x₀</span>, and Mean Value Theorem points.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-white/[0.07] flex items-center justify-between text-xs font-semibold text-amber-300">
@@ -409,7 +429,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- MAIN STUDIO WORKSPACE (Note: toggled cleanly between hidden & flex)   -->
+  <!-- MAIN STUDIO WORKSPACE (Toggled cleanly between hidden & flex)         -->
   <!-- ===================================================================== -->
   <main id="studioWorkspaceView" class="hidden flex-1 flex-col-reverse lg:flex-row min-h-0 relative">
 
@@ -602,43 +622,59 @@
                   </div>
                 </div>
                 <input id="axisYInput" type="text" value="0" spellcheck="false" class="w-full px-3 py-1.5 rounded-xl bg-[#0b1121] border border-rose-500/30 focus:border-rose-400 focus:outline-none font-mono text-xs text-white" />
+
+                <!-- Revolution Sweep Angle Slider -->
+                <div class="pt-1.5 space-y-1">
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-violet-300">Revolution Sweep Angle (θ)</span>
+                    <span id="revolveAngleVal" class="font-mono text-violet-300">360°</span>
+                  </div>
+                  <input id="revolveAngleSlider" type="range" min="5" max="360" step="1" value="360" class="w-full" />
+                </div>
               </div>
             </div>
 
-            <!-- 3D Mesh & Slice Inspector Controls -->
+            <!-- Mesh & Cross-Section Inspector -->
             <div class="p-3.5 rounded-2xl bg-[#050811]/90 border border-white/[0.08] space-y-3">
-              <div class="text-xs font-semibold text-white">3D Render &amp; Slice Inspector</div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-white">3D Mesh &amp; Sweeper Controls</span>
+                <span class="text-[10px] font-mono text-slate-400">Live WebGL</span>
+              </div>
 
+              <!-- Render Mode -->
               <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" data-mode="hybrid" class="render-mode-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition">Hybrid</button>
-                <button type="button" data-mode="smooth" class="render-mode-btn py-2 px-2 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">Smooth</button>
-                <button type="button" data-mode="riemann" class="render-mode-btn py-2 px-2 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">Slabs</button>
+                <button type="button" data-mode="smooth" class="render-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">Smooth</button>
+                <button type="button" data-mode="hybrid" class="render-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition">Hybrid</button>
+                <button type="button" data-mode="riemann" class="render-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">Slabs</button>
               </div>
 
-              <div class="space-y-1.5">
-                <div class="flex justify-between text-[11px]">
-                  <span class="text-slate-300">Partition Slices (N)</span>
-                  <span id="sliceCountVal" class="font-mono text-sky-300">24</span>
+              <!-- Slice Count & Opacity -->
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-slate-400">Slices (n)</span>
+                    <span id="sliceCountVal" class="font-mono text-sky-300">24</span>
+                  </div>
+                  <input id="sliceCountSlider" type="range" min="4" max="60" step="1" value="24" class="w-full" />
                 </div>
-                <input id="sliceCountSlider" type="range" min="4" max="72" step="1" value="24" class="w-full" />
-              </div>
-
-              <div class="space-y-1.5">
-                <div class="flex justify-between text-[11px]">
-                  <span class="text-slate-300">Surface Opacity</span>
-                  <span id="opacityVal" class="font-mono text-sky-300">65%</span>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-slate-400">Opacity</span>
+                    <span id="opacityVal" class="font-mono text-sky-300">65%</span>
+                  </div>
+                  <input id="opacitySlider" type="range" min="0.15" max="1" step="0.05" value="0.65" class="w-full" />
                 </div>
-                <input id="opacitySlider" type="range" min="0.15" max="1" step="0.05" value="0.65" class="w-full" />
               </div>
 
+              <!-- Cross-Section Inspector Slider -->
               <div class="pt-2 border-t border-white/[0.07] space-y-2">
-                <div class="flex justify-between text-[11px]">
+                <div class="flex items-center justify-between text-[11px]">
                   <span class="text-amber-300 font-medium">Inspector Slice Position (x₀)</span>
                   <span id="inspectorXVal" class="font-mono text-amber-300">0.00</span>
                 </div>
                 <input id="inspectorSlider" type="range" min="0" max="1" step="0.005" value="0.5" class="w-full" />
 
-                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                <div class="grid grid-cols-2 gap-1.5 pt-1">
                   <button id="toggleInspectorBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/35 transition">
                     Slice: ON
                   </button>
@@ -646,8 +682,21 @@
                     Cutaway: OFF
                   </button>
                   <button id="toggleSweepBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
-                    Sweep: OFF
+                    Slice Sweep: OFF
                   </button>
+                  <button id="toggleRevolveBtn" type="button" class="py-2 px-2 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
+                    Revolve 360°: OFF
+                  </button>
+                </div>
+
+                <!-- Shared Animation Speed Controls -->
+                <div class="flex items-center justify-between pt-1.5 border-t border-white/[0.06]">
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Animation Speed</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-anim-speed="0.5" class="anim-speed-btn px-2 py-0.5 rounded-lg text-[10px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition">0.5×</button>
+                    <button type="button" data-anim-speed="1" class="anim-speed-btn px-2 py-0.5 rounded-lg text-[10px] font-mono bg-sky-500/25 text-sky-300 border border-sky-400/35 transition">1×</button>
+                    <button type="button" data-anim-speed="2" class="anim-speed-btn px-2 py-0.5 rounded-lg text-[10px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition">2×</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -679,6 +728,26 @@
                 <button id="toggleCentroidBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 transition">
                   Centroid: ON
                 </button>
+              </div>
+
+              <!-- Lab 2 Sweep Animations -->
+              <div class="pt-2 border-t border-white/[0.07] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Sweeper Animations</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-anim-speed="0.5" class="anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition">0.5×</button>
+                    <button type="button" data-anim-speed="1" class="anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-sky-500/25 text-sky-300 border border-sky-400/35 transition">1×</button>
+                    <button type="button" data-anim-speed="2" class="anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition">2×</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button id="toggleAreaSweepBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
+                    x₀ Sweep: OFF
+                  </button>
+                  <button id="toggleRiemannSweepBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
+                    n-Sweep: OFF
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -720,19 +789,31 @@
                   MVT: ON
                 </button>
               </div>
+
+              <!-- Lab 3 Sweep Animations -->
+              <div class="pt-2 border-t border-white/[0.07] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Sweeper Animations</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-anim-speed="0.5" class="anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition">0.5×</button>
+                    <button type="button" data-anim-speed="1" class="anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-sky-500/25 text-sky-300 border border-sky-400/35 transition">1×</button>
+                    <button type="button" data-anim-speed="2" class="anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition">2×</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button id="toggleTaylorX0SweepBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
+                    x₀ Sweep: OFF
+                  </button>
+                  <button id="toggleTaylorDegSweepBtn" type="button" class="py-2 px-2.5 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition">
+                    Degree n Sweep: OFF
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-[#050811]/90 border border-white/[0.08] space-y-2.5">
+            <div class="p-3.5 rounded-2xl bg-[#050811]/90 border border-white/[0.08] space-y-2">
               <div class="text-xs font-semibold text-white">Symbolic Derivative &amp; Taylor Series</div>
-              <div id="symbolicDerivBox" class="p-2.5 rounded-xl bg-sky-500/[0.07] border border-sky-400/25 font-mono text-[11px] text-sky-200 break-words">
-                f'(x) = ...
-              </div>
-              <div id="taylorPolyBox" class="p-2.5 rounded-xl bg-violet-500/[0.07] border border-violet-400/25 font-mono text-[11px] text-violet-200 break-words">
-                P₃(x) = ...
-              </div>
-              <div id="mvtReadoutBox" class="p-2.5 rounded-xl bg-emerald-500/[0.07] border border-emerald-400/25 font-mono text-[11px] text-emerald-200">
-                MVT Secant Slope: 0.000 · Point c = 0.000
-              </div>
+              <div id="taylorSummaryBox" class="space-y-1.5 font-mono text-[11px] text-slate-300"></div>
             </div>
           </div>
 
@@ -740,41 +821,30 @@
       </div>
     </aside>
 
-    <!-- RIGHT VIEWPORT STAGE (3D WebGL + Interactive 2D Calculus Lab Stage) -->
-    <section class="relative flex-1 h-[54vh] min-h-[370px] lg:h-auto viewport-backdrop overflow-hidden select-none">
+    <!-- =================================================================== -->
+    <!-- RIGHT INTERACTIVE 3D / 2D VIEWPORT                                  -->
+    <!-- =================================================================== -->
+    <section class="flex-1 relative min-h-0 viewport-backdrop overflow-hidden">
 
-      <!-- Floating Math & Volume Telemetry HUD -->
-      <div id="mathHudCard" class="absolute top-3 left-3 right-3 sm:right-auto sm:w-[410px] rounded-2xl bg-[#080d1a]/88 backdrop-blur-xl border border-white/12 p-3.5 shadow-2xl z-20 pointer-events-auto">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span id="hudBadge" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 truncate">
-              Known Cross-Section · Square
-            </span>
+      <!-- Floating Top-Left Math HUD -->
+      <div id="viewportHUD" class="absolute top-3 left-3 z-20 w-[92vw] sm:w-[390px] rounded-2xl bg-[#080d1a]/88 backdrop-blur-xl border border-white/12 p-3 shadow-2xl space-y-2.5 pointer-events-none">
+        <div class="grid grid-cols-3 gap-2">
+          <div class="p-2 rounded-xl bg-[#050811]/90 border border-white/[0.07]">
+            <div id="hudMetric1Label" class="text-[10px] text-slate-400 truncate">Total Volume V</div>
+            <div id="hudVolumeValue" class="font-mono text-xs sm:text-sm font-bold text-white mt-0.5 truncate">144.000</div>
           </div>
-          <button id="toggleHudBtn" type="button" class="text-[10px] font-mono text-slate-400 hover:text-white px-2 py-0.5 rounded bg-white/[0.05]">
-            Hide
-          </button>
+          <div class="p-2 rounded-xl bg-[#050811]/90 border border-white/[0.07]">
+            <div id="hudMetric2Label" class="text-[10px] text-slate-400 truncate">Slice A(x₀)</div>
+            <div id="hudSliceAreaValue" class="font-mono text-xs sm:text-sm font-bold text-amber-300 mt-0.5 truncate">36.000</div>
+          </div>
+          <div class="p-2 rounded-xl bg-[#050811]/90 border border-white/[0.07]">
+            <div id="hudMetric3Label" class="text-[10px] text-slate-400 truncate">Domain [a, b]</div>
+            <div id="hudBoundsValue" class="font-mono text-xs font-semibold text-emerald-300 mt-1 truncate">[-3, 3]</div>
+          </div>
         </div>
 
-        <div id="hudBody" class="mt-2.5 space-y-2.5">
-          <div class="grid grid-cols-3 gap-2">
-            <div class="p-2 rounded-xl bg-[#050811]/90 border border-white/[0.07]">
-              <div id="hudPrimaryLabel" class="text-[10px] text-slate-400 truncate">Exact Solid Volume</div>
-              <div id="hudPrimaryValue" class="font-mono text-sm font-bold text-white mt-0.5 truncate">144.000</div>
-            </div>
-            <div class="p-2 rounded-xl bg-[#050811]/90 border border-white/[0.07]">
-              <div id="hudSecondaryLabel" class="text-[10px] text-slate-400 truncate">Cross-Section A(x₀)</div>
-              <div id="hudSecondaryValue" class="font-mono text-sm font-bold text-amber-300 mt-0.5 truncate">36.000</div>
-            </div>
-            <div class="p-2 rounded-xl bg-[#050811]/90 border border-white/[0.07]">
-              <div class="text-[10px] text-slate-400 truncate">Domain [a, b]</div>
-              <div id="hudBoundsValue" class="font-mono text-xs font-semibold text-emerald-300 mt-1 truncate">[-3, 3]</div>
-            </div>
-          </div>
-
-          <div id="formulaBox" class="px-2.5 py-1.5 rounded-xl bg-sky-500/[0.07] border border-sky-400/20 font-mono text-[11px] text-sky-200 truncate">
-            V = ∫₋₃³ [f(x) - g(x)]² dx
-          </div>
+        <div id="formulaBox" class="px-2.5 py-1.5 rounded-xl bg-sky-500/[0.07] border border-sky-400/20 font-mono text-[11px] text-sky-200 truncate">
+          V = ∫₋₃³ [f(x) - g(x)]² dx
         </div>
       </div>
 
@@ -912,146 +982,247 @@
       inspectorT: 0.5,
       isSweeping: false,
       sweepDir: 1,
+      animSpeed: 1,
+      // 360° Revolution Sweep state (Lab 1)
+      revolveAngle: Math.PI * 2,
+      isRevolving: false,
+      revolveDir: 1,
+      revolveHoldTimer: 0,
       showAxes: true,
       showCentroid: true,
       // Lab 2 (Area, Riemann, Arc Length) state
       riemannRule: 'midpoint',
       area2dN: 16,
+      riemannNFloat: 16,
+      isRiemannSweeping: false,
+      riemannSweepDir: 1,
       showArcChords: true,
       // Lab 3 (Derivatives, Taylor, MVT) state
       taylorDegree: 3,
+      taylorDegFloat: 3,
+      isTaylorDegSweeping: false,
+      taylorDegDir: 1,
       showTangent: true,
       showNormal: true,
       showMvt: true,
     };
 
     // =========================================================================
-    // 2. SINGLE-VARIABLE MATH, AUTO-INTERSECTOR & NUMERICAL INTEGRATION ENGINE
+    // 2. MATH ENGINE (Evaluation, Root Finding, Integration, Taylor)
     // =========================================================================
     const MathEngine = {
-      compileSingleExpr(rawStr) {
-        const clean = (rawStr || '0').trim();
-        if (!clean) return () => 0;
-
-        if (typeof math !== 'undefined' && math.compile) {
-          const code = math.compile(clean);
-          return (x) => {
-            try {
-              const val = code.evaluate({ x, pi: Math.PI, e: Math.E });
-              return typeof val === 'number' && Number.isFinite(val) ? val : NaN;
-            } catch (_) {
-              return NaN;
-            }
-          };
-        }
-
-        // Fallback safe evaluator if math.js is unavailable
-        const jsExpr = clean
-          .replace(/\^/g, '**')
-          .replace(/\b(sin|cos|tan|sqrt|abs|exp|log)\b/g, 'Math.$1')
-          .replace(/\bpi\b/gi, 'Math.PI')
-          .replace(/\be\b/g, 'Math.E');
-        const fn = new Function('x', `return (${jsExpr});`);
-        return (x) => {
-          try {
-            const val = fn(x);
-            return typeof val === 'number' && Number.isFinite(val) ? val : NaN;
-          } catch (_) {
-            return NaN;
-          }
-        };
-      },
-
-      compileEquations(fxStr, gxStr) {
-        const fComp = this.compileSingleExpr(fxStr);
-        const gComp = this.compileSingleExpr(gxStr);
-        let fDerivStr = '';
-        let fDerivComp = null;
-
+      parseBound(str) {
+        if (str === null || str === undefined) return NaN;
+        const cleaned = String(str).trim();
+        if (!cleaned) return NaN;
         try {
-          if (typeof math !== 'undefined' && math.derivative) {
-            const derivNode = math.derivative((fxStr || '0').trim(), 'x');
-            fDerivStr = derivNode.toString();
-            const dCode = derivNode.compile();
-            fDerivComp = (x) => {
-              try {
-                const v = dCode.evaluate({ x, pi: Math.PI, e: Math.E });
-                return typeof v === 'number' && Number.isFinite(v) ? v : NaN;
-              } catch (_) {
-                return NaN;
-              }
-            };
-          }
-        } catch (_) {
-          fDerivStr = "Numerical f'(x)";
+          const val = math.evaluate(cleaned);
+          return typeof val === 'number' && Number.isFinite(val) ? val : NaN;
+        } catch {
+          return NaN;
         }
-
-        if (!fDerivComp) {
-          fDerivComp = (x) => this.derivativeAt(fComp, x);
-        }
-
-        return { fComp, gComp, fDerivComp, fDerivStr };
       },
 
-      evalConstant(exprStr, fallback = 0) {
-        const clean = (exprStr || '').trim();
-        if (!clean) return fallback;
-        const fn = this.compileSingleExpr(clean);
-        const val = fn(0);
-        return Number.isFinite(val) ? val : fallback;
+      compileExpressions() {
+        try {
+          AppState.fxCompiled = math.compile(AppState.fxRaw || '0');
+          AppState.gxCompiled = math.compile(AppState.gxRaw || '0');
+        } catch (err) {
+          return { ok: false, error: `Expression syntax error: ${err.message}` };
+        }
+
+        // Attempt symbolic first derivative via math.derivative
+        try {
+          const derivNode = math.derivative(AppState.fxRaw || '0', 'x');
+          AppState.fxDerivStr = derivNode.toString();
+          AppState.fxDerivCompiled = derivNode.compile();
+        } catch {
+          AppState.fxDerivStr = "d/dx [f(x)] (numeric)";
+          AppState.fxDerivCompiled = null;
+        }
+
+        // Test evaluation on sample points
+        const testPts = [-1, 0, 0.5, 1, 2];
+        let anyValid = false;
+        for (const x of testPts) {
+          const v1 = this.evalF(x);
+          const v2 = this.evalG(x);
+          if (Number.isFinite(v1) || Number.isFinite(v2)) {
+            anyValid = true;
+            break;
+          }
+        }
+        if (!anyValid) {
+          return { ok: false, error: 'Functions did not evaluate to real numbers on standard domain.' };
+        }
+        return { ok: true, error: '' };
       },
 
       evalF(x) {
-        return AppState.fxCompiled ? AppState.fxCompiled(x) : 0;
+        if (!AppState.fxCompiled) return NaN;
+        try {
+          const res = AppState.fxCompiled.evaluate({ x });
+          if (typeof res === 'object' && res !== null && 're' in res) {
+            return Math.abs(res.im) < 1e-7 ? res.re : NaN;
+          }
+          return typeof res === 'number' && Number.isFinite(res) ? res : NaN;
+        } catch {
+          return NaN;
+        }
       },
 
       evalG(x) {
-        return AppState.gxCompiled ? AppState.gxCompiled(x) : 0;
+        if (!AppState.gxCompiled) return NaN;
+        try {
+          const res = AppState.gxCompiled.evaluate({ x });
+          if (typeof res === 'object' && res !== null && 're' in res) {
+            return Math.abs(res.im) < 1e-7 ? res.re : NaN;
+          }
+          return typeof res === 'number' && Number.isFinite(res) ? res : NaN;
+        } catch {
+          return NaN;
+        }
+      },
+
+      evalFDeriv(x) {
+        if (AppState.fxDerivCompiled) {
+          try {
+            const res = AppState.fxDerivCompiled.evaluate({ x });
+            if (typeof res === 'number' && Number.isFinite(res)) return res;
+          } catch {
+            // Fall through to central difference
+          }
+        }
+        return this.derivativeAt((t) => this.evalF(t), x);
       },
 
       evalBoundedPair(x) {
-        let y1 = this.evalF(x);
-        let y2 = this.evalG(x);
-        if (!Number.isFinite(y1)) y1 = 0;
-        if (!Number.isFinite(y2)) y2 = 0;
-        return { y1, y2, top: Math.max(y1, y2), bot: Math.min(y1, y2) };
+        const fRaw = this.evalF(x);
+        const gRaw = this.evalG(x);
+        const f = Number.isFinite(fRaw) ? fRaw : 0;
+        const g = Number.isFinite(gRaw) ? gRaw : 0;
+        const top = Math.max(f, g);
+        const bot = Math.min(f, g);
+        return { f, g, top, bot, span: Math.max(0, top - bot) };
       },
 
-      derivativeAt(fn, x) {
-        const h = 1e-5;
-        const fPlus = fn(x + h);
-        const fMinus = fn(x - h);
-        if (!Number.isFinite(fPlus) || !Number.isFinite(fMinus)) return NaN;
-        return (fPlus - fMinus) / (2 * h);
-      },
+      /**
+       * Finds real intersection roots of f(x) - g(x) = 0 on [searchMin, searchMax]
+       */
+      findIntersections(searchMin = -12, searchMax = 12) {
+        const diff = (x) => {
+          const fv = this.evalF(x);
+          const gv = this.evalG(x);
+          if (!Number.isFinite(fv) || !Number.isFinite(gv)) return NaN;
+          return fv - gv;
+        };
 
-      nthDerivativeAt(fn, x, order) {
-        if (order === 0) return fn(x);
-        if (order === 1 && AppState.fxDerivCompiled && fn === this.evalF) {
-          const v = AppState.fxDerivCompiled(x);
-          if (Number.isFinite(v)) return v;
+        const steps = 1600;
+        const dx = (searchMax - searchMin) / steps;
+        const rawRoots = [];
+
+        const bisect = (xL, xR) => {
+          let a = xL;
+          let b = xR;
+          let fa = diff(a);
+          let fb = diff(b);
+          if (!Number.isFinite(fa) || !Number.isFinite(fb)) return NaN;
+          if (Math.abs(fa) < 1e-10) return a;
+          if (Math.abs(fb) < 1e-10) return b;
+          if (fa * fb > 0) return NaN;
+
+          for (let iter = 0; iter < 42; iter++) {
+            const m = 0.5 * (a + b);
+            const fm = diff(m);
+            if (!Number.isFinite(fm)) return NaN;
+            if (Math.abs(fm) < 1e-11 || (b - a) < 1e-10) return m;
+            if (fa * fm <= 0) {
+              b = m;
+              fb = fm;
+            } else {
+              a = m;
+              fa = fm;
+            }
+          }
+          return 0.5 * (a + b);
+        };
+
+        let prevX = searchMin;
+        let prevY = diff(prevX);
+
+        for (let i = 1; i <= steps; i++) {
+          const currX = searchMin + i * dx;
+          const currY = diff(currX);
+
+          if (Number.isFinite(prevY) && Number.isFinite(currY)) {
+            if (Math.abs(currY) < 1e-8) {
+              rawRoots.push(currX);
+            } else if (prevY * currY < 0) {
+              const r = bisect(prevX, currX);
+              if (Number.isFinite(r)) rawRoots.push(r);
+            }
+          }
+          prevX = currX;
+          prevY = currY;
         }
-        // Central finite difference coefficients for orders 1..9
-        const h = order <= 3 ? 1e-3 : order <= 6 ? 1.5e-2 : 4e-2;
+
+        // Deduplicate & snap clean numbers
+        rawRoots.sort((a, b) => a - b);
+        const roots = [];
+        for (const r of rawRoots) {
+          const snapped = Math.abs(r - Math.round(r)) < 1e-6 ? Math.round(r) : Number(r.toFixed(6));
+          if (roots.length === 0 || Math.abs(snapped - roots[roots.length - 1]) > 1e-3) {
+            roots.push(snapped);
+          }
+        }
+        return roots;
+      },
+
+      /**
+       * Composite Simpson's Rule Numerical Integrator
+       */
+      integrate(fn, a, b, n = 400) {
+        if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(b - a) < 1e-12) return 0;
+        const sign = b < a ? -1 : 1;
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        const steps = n % 2 === 0 ? n : n + 1;
+        const h = (hi - lo) / steps;
+
+        let sum = 0;
+        for (let i = 0; i <= steps; i++) {
+          const x = lo + i * h;
+          const val = fn(x);
+          const safeVal = Number.isFinite(val) ? val : 0;
+          if (i === 0 || i === steps) sum += safeVal;
+          else if (i % 2 === 1) sum += 4 * safeVal;
+          else sum += 2 * safeVal;
+        }
+        return sign * (h / 3) * sum;
+      },
+
+      derivativeAt(fn, x, h = 1e-5) {
+        const yPlus = fn(x + h);
+        const yMinus = fn(x - h);
+        if (!Number.isFinite(yPlus) || !Number.isFinite(yMinus)) return NaN;
+        return (yPlus - yMinus) / (2 * h);
+      },
+
+      higherDerivativeAt(fn, x, order) {
+        if (order === 0) return fn(x);
+        if (order === 1) return this.derivativeAt(fn, x, 1e-4);
+        const h = 0.025;
+        // Central binomial finite difference for k-th derivative
         let sum = 0;
         for (let k = 0; k <= order; k++) {
-          const sign = (order - k) % 2 === 0 ? 1 : -1;
-          const comb = this.binomial(order, k);
-          const sample = fn(x + (k - order / 2) * h);
-          if (!Number.isFinite(sample)) return NaN;
-          sum += sign * comb * sample;
+          const binom = this.factorial(order) / (this.factorial(k) * this.factorial(order - k));
+          const sign = k % 2 === 0 ? 1 : -1;
+          const xk = x + (order / 2 - k) * h;
+          const yk = fn(xk);
+          if (!Number.isFinite(yk)) return 0;
+          sum += sign * binom * yk;
         }
         return sum / Math.pow(h, order);
-      },
-
-      binomial(n, k) {
-        if (k < 0 || k > n) return 0;
-        if (k === 0 || k === n) return 1;
-        let res = 1;
-        for (let i = 1; i <= k; i++) {
-          res = (res * (n - i + 1)) / i;
-        }
-        return res;
       },
 
       factorial(n) {
@@ -1060,117 +1231,27 @@
         return res;
       },
 
-      /**
-       * Finds intersections where f(x) - g(x) = 0 on [-12, 12]
-       */
-      findIntersections(fComp, gComp) {
-        const minX = -12;
-        const maxX = 12;
-        const steps = 1200;
-        const dx = (maxX - minX) / steps;
-        const diff = (x) => {
-          const a = fComp(x);
-          const b = gComp(x);
-          return Number.isFinite(a) && Number.isFinite(b) ? a - b : NaN;
-        };
-
-        const rawRoots = [];
-        let prevX = minX;
-        let prevY = diff(prevX);
-
-        for (let i = 1; i <= steps; i++) {
-          const currX = minX + i * dx;
-          const currY = diff(currX);
-
-          // Domain boundary root detection (e.g., sqrt(9 - x^2) at x = ±3)
-          if (!Number.isFinite(prevY) && Number.isFinite(currY) && Math.abs(currY) < 0.25) {
-            rawRoots.push(this.refineDomainEdge(diff, prevX, currX, true));
-          } else if (Number.isFinite(prevY) && !Number.isFinite(currY) && Math.abs(prevY) < 0.25) {
-            rawRoots.push(this.refineDomainEdge(diff, prevX, currX, false));
-          } else if (Number.isFinite(prevY) && Number.isFinite(currY)) {
-            if (Math.abs(currY) < 1e-9) {
-              rawRoots.push(currX);
-            } else if (prevY * currY < 0) {
-              // Bisection refinement
-              let lo = prevX;
-              let hi = currX;
-              let fLo = prevY;
-              for (let iter = 0; iter < 36; iter++) {
-                const mid = 0.5 * (lo + hi);
-                const fMid = diff(mid);
-                if (!Number.isFinite(fMid)) break;
-                if (fLo * fMid <= 0) {
-                  hi = mid;
-                } else {
-                  lo = mid;
-                  fLo = fMid;
-                }
-              }
-              rawRoots.push(0.5 * (lo + hi));
-            }
-          }
-
-          prevX = currX;
-          prevY = currY;
+      crossSectionArea(x, shape, rectRatio = 0.5, axisY = 0) {
+        if (shape === 'shell') {
+          const radius = Math.abs(x - axisY);
+          const { top, bot } = this.evalBoundedPair(x);
+          const h = Math.max(0, top - bot);
+          return 2 * Math.PI * radius * h;
         }
 
-        // Deduplicate & snap near-integers
-        const cleaned = [];
-        rawRoots
-          .map((r) => (Math.abs(r - Math.round(r)) < 1e-4 ? Math.round(r) : Number(r.toFixed(4))))
-          .sort((u, v) => u - v)
-          .forEach((r) => {
-            if (cleaned.length === 0 || Math.abs(r - cleaned[cleaned.length - 1]) > 1e-2) {
-              cleaned.push(r);
-            }
-          });
-
-        const intervals = [];
-        for (let i = 0; i < cleaned.length - 1; i++) {
-          const r1 = cleaned[i];
-          const r2 = cleaned[i + 1];
-          const mid = 0.5 * (r1 + r2);
-          if (Number.isFinite(diff(mid)) && r2 - r1 > 1e-3) {
-            intervals.push([r1, r2]);
+        if (shape === 'disc' || shape === 'washer') {
+          const { f, g } = this.evalBoundedPair(x);
+          const dF = Math.abs(f - axisY);
+          const dG = Math.abs(g - axisY);
+          if (shape === 'disc') {
+            return Math.PI * dF * dF;
           }
+          const R = Math.max(dF, dG);
+          const r = Math.min(dF, dG);
+          return Math.PI * Math.max(0, R * R - r * r);
         }
 
-        return { roots: cleaned, intervals };
-      },
-
-      refineDomainEdge(diffFn, badX, goodX, enteringDomain) {
-        let lo = enteringDomain ? badX : goodX;
-        let hi = enteringDomain ? goodX : badX;
-        for (let i = 0; i < 30; i++) {
-          const mid = 0.5 * (lo + hi);
-          const v = diffFn(mid);
-          if (enteringDomain) {
-            if (Number.isFinite(v)) hi = mid;
-            else lo = mid;
-          } else {
-            if (Number.isFinite(v)) lo = mid;
-            else hi = mid;
-          }
-        }
-        return enteringDomain ? hi : lo;
-      },
-
-      formatRoot(val) {
-        if (!Number.isFinite(val)) return '0';
-        if (Math.abs(val - Math.PI) < 1e-3) return 'π';
-        if (Math.abs(val + Math.PI) < 1e-3) return '-π';
-        if (Math.abs(val - Math.PI / 2) < 1e-3) return 'π/2';
-        return Number.isInteger(val) ? String(val) : val.toFixed(2);
-      },
-
-      /**
-       * Cross-section area A(x) for Known Cross-Sections, Disc, Washer, or Cylindrical Shell
-       */
-      crossSectionArea(x) {
-        const { shape, rectRatio, axisY } = AppState;
-        const { y1, y2, top, bot } = this.evalBoundedPair(x);
-        const s = Math.max(0, top - bot);
-
+        const { span: s } = this.evalBoundedPair(x);
         switch (shape) {
           case 'square':
             return s * s;
@@ -1182,52 +1263,16 @@
             return 0.5 * s * s;
           case 'rectangle':
             return rectRatio * s * s;
-          case 'disc': {
-            const R = Math.abs(y1 - axisY);
-            return Math.PI * R * R;
-          }
-          case 'washer': {
-            const d1 = Math.abs(y1 - axisY);
-            const d2 = Math.abs(y2 - axisY);
-            const R = Math.max(d1, d2);
-            const r = Math.min(d1, d2);
-            return Math.PI * (R * R - r * r);
-          }
-          case 'shell': {
-            const radius = Math.abs(x - axisY);
-            return 2 * Math.PI * radius * s;
-          }
           default:
             return s * s;
         }
       },
 
-      /**
-       * Composite Simpson's Rule on [a, b]
-       */
-      integrate(fn, a, b, n = 400) {
-        if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(b - a) < 1e-9) return 0;
-        const steps = n % 2 === 0 ? n : n + 1;
-        const h = (b - a) / steps;
-        let sum = 0;
-
-        for (let i = 0; i <= steps; i++) {
-          const x = a + i * h;
-          const y = fn(x);
-          const safeY = Number.isFinite(y) ? y : 0;
-          const weight = i === 0 || i === steps ? 1 : i % 2 === 1 ? 4 : 2;
-          sum += weight * safeY;
-        }
-        return (h / 3) * sum;
+      computeVolume(a, b, shape, rectRatio = 0.5, axisY = 0) {
+        return this.integrate((x) => this.crossSectionArea(x, shape, rectRatio, axisY), a, b, 480);
       },
 
-      computeSolidVolume(a, b) {
-        const lo = Math.min(a, b);
-        const hi = Math.max(a, b);
-        return this.integrate((x) => this.crossSectionArea(x), lo, hi, 480);
-      },
-
-      computeArea2DMetrics(a, b, n, rule) {
+      computeAreaAndArcMetrics(a, b, rule = 'midpoint', n = 16, axisY = 0) {
         const lo = Math.min(a, b);
         const hi = Math.max(a, b);
         const exactArea = this.integrate((x) => {
@@ -1235,28 +1280,22 @@
           return top - bot;
         }, lo, hi, 400);
 
-        const dx = (hi - lo) / Math.max(1, n);
+        const dx = (hi - lo) / n;
         let riemannArea = 0;
         for (let i = 0; i < n; i++) {
           const xL = lo + i * dx;
           const xR = xL + dx;
-          if (rule === 'left') {
-            const p = this.evalBoundedPair(xL);
-            riemannArea += (p.top - p.bot) * dx;
-          } else if (rule === 'right') {
-            const p = this.evalBoundedPair(xR);
-            riemannArea += (p.top - p.bot) * dx;
-          } else if (rule === 'midpoint') {
-            const p = this.evalBoundedPair(0.5 * (xL + xR));
-            riemannArea += (p.top - p.bot) * dx;
-          } else {
+          if (rule === 'trapezoid') {
             const pL = this.evalBoundedPair(xL);
             const pR = this.evalBoundedPair(xR);
             riemannArea += 0.5 * ((pL.top - pL.bot) + (pR.top - pR.bot)) * dx;
+          } else {
+            const xSample = rule === 'left' ? xL : rule === 'right' ? xR : 0.5 * (xL + xR);
+            const p = this.evalBoundedPair(xSample);
+            riemannArea += (p.top - p.bot) * dx;
           }
         }
 
-        // Arc lengths L(f) and L(g)
         const arcF = this.integrate((x) => {
           const d = this.derivativeAt((t) => this.evalF(t), x);
           return Number.isFinite(d) ? Math.sqrt(1 + d * d) : 1;
@@ -1267,12 +1306,11 @@
           return Number.isFinite(d) ? Math.sqrt(1 + d * d) : 1;
         }, lo, hi, 320);
 
-        // Surface area of revolution of f(x) around axisY
         const surfArea = this.integrate((x) => {
           const y = this.evalF(x);
           const d = this.derivativeAt((t) => this.evalF(t), x);
           if (!Number.isFinite(y) || !Number.isFinite(d)) return 0;
-          return 2 * Math.PI * Math.abs(y - AppState.axisY) * Math.sqrt(1 + d * d);
+          return 2 * Math.PI * Math.abs(y - axisY) * Math.sqrt(1 + d * d);
         }, lo, hi, 320);
 
         // Region Centroid (x̄, ȳ)
@@ -1291,34 +1329,44 @@
           yBar = my / exactArea;
         }
 
-        return { exactArea, riemannArea, arcF, arcG, surfArea, xBar, yBar };
+        // Cumulative Area & Arc Length from a to x0
+        const x0 = lo + AppState.inspectorT * (hi - lo);
+        const cumArea = this.integrate((x) => {
+          const { top, bot } = this.evalBoundedPair(x);
+          return top - bot;
+        }, lo, x0, 200);
+        const cumArcF = this.integrate((x) => {
+          const d = this.derivativeAt((t) => this.evalF(t), x);
+          return Number.isFinite(d) ? Math.sqrt(1 + d * d) : 1;
+        }, lo, x0, 160);
+
+        return { exactArea, riemannArea, arcF, arcG, surfArea, xBar, yBar, x0, cumArea, cumArcF };
       },
 
-      computeTaylorAndMVT(a, b, x0, degree) {
+      computeTaylorAndDerivativeMetrics(a, b, x0, degree = 3) {
         const lo = Math.min(a, b);
         const hi = Math.max(a, b);
-        const fFn = (x) => this.evalF(x);
+        const fn = (t) => this.evalF(t);
+        const y0 = fn(x0);
+        const d1 = this.evalFDeriv(x0);
+        const d2 = this.higherDerivativeAt(fn, x0, 2);
 
-        const y0 = fFn(x0);
-        const d1 = this.nthDerivativeAt(fFn, x0, 1);
-        const d2 = this.nthDerivativeAt(fFn, x0, 2);
-
-        // Curvature κ = |f''(x0)| / (1 + f'(x0)^2)^(3/2)
         const curvature =
           Number.isFinite(d1) && Number.isFinite(d2)
             ? Math.abs(d2) / Math.pow(1 + d1 * d1, 1.5)
             : 0;
 
-        // Taylor coefficients c_k = f^(k)(x0) / k!
+        // Build Taylor coefficients c_k = f^(k)(x0) / k!
         const coeffs = [];
         for (let k = 0; k <= degree; k++) {
-          const dk = this.nthDerivativeAt(fFn, x0, k);
-          coeffs.push(Number.isFinite(dk) ? dk / this.factorial(k) : 0);
+          const dk = k === 0 ? y0 : k === 1 ? d1 : this.higherDerivativeAt(fn, x0, k);
+          const ck = Number.isFinite(dk) ? dk / this.factorial(k) : 0;
+          coeffs.push(ck);
         }
 
         const evalTaylor = (x) => {
-          const dx = x - x0;
           let sum = 0;
+          const dx = x - x0;
           let pow = 1;
           for (let k = 0; k < coeffs.length; k++) {
             sum += coeffs[k] * pow;
@@ -1327,22 +1375,20 @@
           return sum;
         };
 
-        // Mean Value Theorem on [lo, hi]
-        const fa = fFn(lo);
-        const fb = fFn(hi);
-        const secantSlope =
-          Number.isFinite(fa) && Number.isFinite(fb) && Math.abs(hi - lo) > 1e-6
-            ? (fb - fa) / (hi - lo)
-            : 0;
+        // Mean Value Theorem secant slope & candidate c in (lo, hi)
+        const fa = fn(lo);
+        const fb = fn(hi);
+        const mvtSlope = Math.abs(hi - lo) > 1e-8 && Number.isFinite(fa) && Number.isFinite(fb)
+          ? (fb - fa) / (hi - lo)
+          : 0;
 
         let mvtC = 0.5 * (lo + hi);
         let bestErr = Infinity;
-        const samples = 240;
-        for (let i = 1; i < samples; i++) {
-          const xc = lo + (i / samples) * (hi - lo);
-          const slopeC = this.nthDerivativeAt(fFn, xc, 1);
-          if (Number.isFinite(slopeC)) {
-            const err = Math.abs(slopeC - secantSlope);
+        for (let i = 1; i < 300; i++) {
+          const xc = lo + (i / 300) * (hi - lo);
+          const dc = this.evalFDeriv(xc);
+          if (Number.isFinite(dc)) {
+            const err = Math.abs(dc - mvtSlope);
             if (err < bestErr) {
               bestErr = err;
               mvtC = xc;
@@ -1350,198 +1396,168 @@
           }
         }
 
-        return { y0, d1, d2, curvature, coeffs, evalTaylor, secantSlope, mvtC };
+        return { y0, d1, d2, curvature, coeffs, evalTaylor, mvtSlope, mvtC };
       },
     };
 
     // =========================================================================
-    // 3. 3D GEOMETRY BUILDER FOR CROSS-SECTIONS & SOLIDS OF REVOLUTION
+    // 3. THREE.JS GEOMETRY BUILDER (Cross-Sections, Disc, Washer, Shells)
     // =========================================================================
     const GeometryBuilder = {
       isRevolutionShape(shape) {
         return shape === 'disc' || shape === 'washer';
       },
 
-      createCrossSectionShape2D(s, shape, rectRatio) {
-        const s2d = new THREE.Shape();
-        const half = s * 0.5;
-        if (s <= 1e-5) {
-          s2d.moveTo(0, 0);
-          s2d.lineTo(0.0001, 0);
-          return s2d;
+      getRevolutionRadii(x, shape, axisY) {
+        const { f, g } = MathEngine.evalBoundedPair(x);
+        const dF = Math.abs(f - axisY);
+        const dG = Math.abs(g - axisY);
+        if (shape === 'disc') {
+          return { R: dF, r: 0 };
         }
-
-        switch (shape) {
-          case 'square':
-            s2d.moveTo(-half, 0);
-            s2d.lineTo(half, 0);
-            s2d.lineTo(half, s);
-            s2d.lineTo(-half, s);
-            s2d.closePath();
-            break;
-          case 'semicircle':
-            s2d.absarc(0, 0, half, 0, Math.PI, false);
-            s2d.closePath();
-            break;
-          case 'equilateral': {
-            const h = (Math.sqrt(3) / 2) * s;
-            s2d.moveTo(-half, 0);
-            s2d.lineTo(half, 0);
-            s2d.lineTo(0, h);
-            s2d.closePath();
-            break;
-          }
-          case 'rightIsosceles':
-            s2d.moveTo(-half, 0);
-            s2d.lineTo(half, 0);
-            s2d.lineTo(-half, s);
-            s2d.closePath();
-            break;
-          case 'rectangle': {
-            const h = rectRatio * s;
-            s2d.moveTo(-half, 0);
-            s2d.lineTo(half, 0);
-            s2d.lineTo(half, h);
-            s2d.lineTo(-half, h);
-            s2d.closePath();
-            break;
-          }
-          default:
-            s2d.moveTo(-half, 0);
-            s2d.lineTo(half, 0);
-            s2d.lineTo(half, s);
-            s2d.lineTo(-half, s);
-            s2d.closePath();
-        }
-        return s2d;
-      },
-
-      getProfilePoints(s, shape, rectRatio, segs = 28) {
-        const half = s * 0.5;
-        const pts = [];
-        if (shape === 'semicircle') {
-          for (let i = 0; i <= segs; i++) {
-            const theta = (i / segs) * Math.PI;
-            pts.push({ u: half * Math.cos(theta), v: half * Math.sin(theta) });
-          }
-        } else if (shape === 'equilateral') {
-          const h = (Math.sqrt(3) / 2) * s;
-          const corners = [
-            { u: half, v: 0 },
-            { u: 0, v: h },
-            { u: -half, v: 0 },
-            { u: half, v: 0 },
-          ];
-          const perEdge = Math.max(2, Math.floor(segs / 3));
-          for (let e = 0; e < 3; e++) {
-            for (let i = 0; i < perEdge; i++) {
-              const t = i / perEdge;
-              pts.push({
-                u: corners[e].u + t * (corners[e + 1].u - corners[e].u),
-                v: corners[e].v + t * (corners[e + 1].v - corners[e].v),
-              });
-            }
-          }
-          pts.push(corners[0]);
-        } else if (shape === 'rightIsosceles') {
-          const corners = [
-            { u: half, v: 0 },
-            { u: -half, v: s },
-            { u: -half, v: 0 },
-            { u: half, v: 0 },
-          ];
-          const perEdge = Math.max(2, Math.floor(segs / 3));
-          for (let e = 0; e < 3; e++) {
-            for (let i = 0; i < perEdge; i++) {
-              const t = i / perEdge;
-              pts.push({
-                u: corners[e].u + t * (corners[e + 1].u - corners[e].u),
-                v: corners[e].v + t * (corners[e + 1].v - corners[e].v),
-              });
-            }
-          }
-          pts.push(corners[0]);
-        } else {
-          const h = shape === 'rectangle' ? rectRatio * s : s;
-          const corners = [
-            { u: half, v: 0 },
-            { u: half, v: h },
-            { u: -half, v: h },
-            { u: -half, v: 0 },
-            { u: half, v: 0 },
-          ];
-          const perEdge = Math.max(2, Math.floor(segs / 4));
-          for (let e = 0; e < 4; e++) {
-            for (let i = 0; i < perEdge; i++) {
-              const t = i / perEdge;
-              pts.push({
-                u: corners[e].u + t * (corners[e + 1].u - corners[e].u),
-                v: corners[e].v + t * (corners[e + 1].v - corners[e].v),
-              });
-            }
-          }
-          pts.push(corners[0]);
-        }
-        return pts;
+        return { R: Math.max(dF, dG), r: Math.min(dF, dG) };
       },
 
       buildBaseRegion(a, b, roots = []) {
         const group = new THREE.Group();
         const lo = Math.min(a, b);
         const hi = Math.max(a, b);
-        if (hi - lo <= 1e-5) return group;
+        if (hi - lo <= 1e-4) return group;
 
-        const steps = 140;
-        const fPts = [];
-        const gPts = [];
+        const segs = 120;
         const shape2D = new THREE.Shape();
+        const topPts = [];
+        const botPts = [];
 
-        for (let i = 0; i <= steps; i++) {
-          const x = lo + (i / steps) * (hi - lo);
-          const { y1, y2, top, bot } = MathEngine.evalBoundedPair(x);
-          // 3D coordinates: X = x, Y = height (0 on base plane), Z = -y
-          fPts.push(new THREE.Vector3(x, 0.015, -y1));
-          gPts.push(new THREE.Vector3(x, 0.015, -y2));
-          if (i === 0) shape2D.moveTo(x, top);
-          else shape2D.lineTo(x, top);
+        for (let i = 0; i <= segs; i++) {
+          const x = lo + (i / segs) * (hi - lo);
+          const { f, g } = MathEngine.evalBoundedPair(x);
+          topPts.push(new THREE.Vector3(x, 0.015, -f));
+          botPts.push(new THREE.Vector3(x, 0.015, -g));
+          if (i === 0) shape2D.moveTo(x, f);
+          else shape2D.lineTo(x, f);
         }
-        for (let i = steps; i >= 0; i--) {
-          const x = lo + (i / steps) * (hi - lo);
-          const { bot } = MathEngine.evalBoundedPair(x);
-          shape2D.lineTo(x, bot);
+        for (let i = segs; i >= 0; i--) {
+          const x = lo + (i / segs) * (hi - lo);
+          const { g } = MathEngine.evalBoundedPair(x);
+          shape2D.lineTo(x, g);
         }
         shape2D.closePath();
 
-        const regionGeo = new THREE.ShapeGeometry(shape2D);
-        regionGeo.rotateX(-Math.PI / 2);
-        const regionMat = new THREE.MeshBasicMaterial({
-          color: 0x0ea5e9,
+        // Filled translucent base footprint on y = 0 (XZ plane)
+        const baseGeo = new THREE.ShapeGeometry(shape2D);
+        baseGeo.rotateX(-Math.PI / 2);
+        const baseMat = new THREE.MeshBasicMaterial({
+          color: 0x10b981,
           transparent: true,
           opacity: 0.16,
           side: THREE.DoubleSide,
-          depthWrite: false,
         });
-        group.add(new THREE.Mesh(regionGeo, regionMat));
+        group.add(new THREE.Mesh(baseGeo, baseMat));
 
-        const fGeo = new THREE.BufferGeometry().setFromPoints(fPts);
-        group.add(new THREE.Line(fGeo, new THREE.LineBasicMaterial({ color: 0x34d399 })));
+        // Upper curve f(x) line
+        const fLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(topPts),
+          new THREE.LineBasicMaterial({ color: 0x34d399 })
+        );
+        group.add(fLine);
 
-        const gGeo = new THREE.BufferGeometry().setFromPoints(gPts);
-        group.add(new THREE.Line(gGeo, new THREE.LineBasicMaterial({ color: 0x22d3ee })));
+        // Lower curve g(x) line
+        const gLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(botPts),
+          new THREE.LineBasicMaterial({ color: 0x22d3ee })
+        );
+        group.add(gLine);
 
-        // Glowing intersection markers
-        const sphereGeo = new THREE.SphereGeometry(0.11, 16, 16);
-        const sphereMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+        // Highlight intersection points in region
+        const dotGeo = new THREE.SphereGeometry(0.11, 16, 16);
+        const dotMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
         roots.forEach((rx) => {
-          if (rx >= lo - 0.05 && rx <= hi + 0.05) {
-            const { y1 } = MathEngine.evalBoundedPair(rx);
-            const marker = new THREE.Mesh(sphereGeo, sphereMat);
-            marker.position.set(rx, 0.03, -y1);
-            group.add(marker);
+          if (rx >= lo - 1e-3 && rx <= hi + 1e-3) {
+            const { f } = MathEngine.evalBoundedPair(rx);
+            const dot = new THREE.Mesh(dotGeo, dotMat);
+            dot.position.set(rx, 0.02, -f);
+            group.add(dot);
           }
         });
 
         return group;
+      },
+
+      buildAxisOfRevolution(a, b, axisCoord, isVertical = false) {
+        const group = new THREE.Group();
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        const pad = Math.max(1.2, (hi - lo) * 0.25);
+
+        const pts = isVertical
+          ? [new THREE.Vector3(axisCoord, -4, 0), new THREE.Vector3(axisCoord, 6, 0)]
+          : [new THREE.Vector3(lo - pad, 0, -axisCoord), new THREE.Vector3(hi + pad, 0, -axisCoord)];
+
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        const lineMat = new THREE.LineDashedMaterial({
+          color: 0xf43f5e,
+          dashSize: 0.25,
+          gapSize: 0.15,
+        });
+        const line = new THREE.Line(lineGeo, lineMat);
+        line.computeLineDistances();
+        group.add(line);
+        return group;
+      },
+
+      getCrossSectionProfile(s, shape, rectRatio) {
+        const half = s * 0.5;
+        if (s <= 1e-4) return [new THREE.Vector2(0, 0), new THREE.Vector2(0, 0)];
+
+        switch (shape) {
+          case 'square':
+            return [
+              new THREE.Vector2(-half, 0),
+              new THREE.Vector2(-half, s),
+              new THREE.Vector2(half, s),
+              new THREE.Vector2(half, 0),
+            ];
+          case 'rectangle': {
+            const h = s * rectRatio;
+            return [
+              new THREE.Vector2(-half, 0),
+              new THREE.Vector2(-half, h),
+              new THREE.Vector2(half, h),
+              new THREE.Vector2(half, 0),
+            ];
+          }
+          case 'equilateral': {
+            const h = (Math.sqrt(3) / 2) * s;
+            return [
+              new THREE.Vector2(-half, 0),
+              new THREE.Vector2(0, h),
+              new THREE.Vector2(half, 0),
+            ];
+          }
+          case 'rightIsosceles':
+            return [
+              new THREE.Vector2(-half, 0),
+              new THREE.Vector2(-half, s),
+              new THREE.Vector2(half, 0),
+            ];
+          case 'semicircle': {
+            const pts = [];
+            const arcSteps = 20;
+            for (let i = 0; i <= arcSteps; i++) {
+              const theta = Math.PI - (i / arcSteps) * Math.PI;
+              pts.push(new THREE.Vector2(half * Math.cos(theta), half * Math.sin(theta)));
+            }
+            return pts;
+          }
+          default:
+            return [
+              new THREE.Vector2(-half, 0),
+              new THREE.Vector2(-half, s),
+              new THREE.Vector2(half, s),
+              new THREE.Vector2(half, 0),
+            ];
+        }
       },
 
       buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride = null) {
@@ -1551,35 +1567,29 @@
         if (hi - lo <= 1e-4) return group;
 
         const xSteps = 96;
-        const profSegs = 28;
-        const rings = [];
-
-        for (let i = 0; i <= xSteps; i++) {
-          const x = lo + (i / xSteps) * (hi - lo);
-          const { top, bot } = MathEngine.evalBoundedPair(x);
-          const s = Math.max(0, top - bot);
-          const midY = 0.5 * (top + bot);
-          const pts = this.getProfilePoints(s, shape, rectRatio, profSegs);
-          rings.push(pts.map((p) => new THREE.Vector3(x, p.v, -(midY + p.u))));
-        }
-
-        const ringLen = rings[0].length;
+        const sampleProf = this.getCrossSectionProfile(1, shape, rectRatio);
+        const profCount = sampleProf.length;
         const vertices = [];
         const indices = [];
 
         for (let i = 0; i <= xSteps; i++) {
-          for (let j = 0; j < ringLen; j++) {
-            const v = rings[i][j];
-            vertices.push(v.x, v.y, v.z);
+          const x = lo + (i / xSteps) * (hi - lo);
+          const { top, bot, span } = MathEngine.evalBoundedPair(x);
+          const zCenter = -0.5 * (top + bot);
+          const prof = this.getCrossSectionProfile(span, shape, rectRatio);
+
+          for (let j = 0; j < profCount; j++) {
+            const pt = prof[j];
+            vertices.push(x, pt.y, zCenter - pt.x);
           }
         }
 
         for (let i = 0; i < xSteps; i++) {
-          for (let j = 0; j < ringLen - 1; j++) {
-            const aIdx = i * ringLen + j;
-            const bIdx = (i + 1) * ringLen + j;
-            const cIdx = (i + 1) * ringLen + (j + 1);
-            const dIdx = i * ringLen + (j + 1);
+          for (let j = 0; j < profCount - 1; j++) {
+            const aIdx = i * profCount + j;
+            const bIdx = (i + 1) * profCount + j;
+            const cIdx = (i + 1) * profCount + (j + 1);
+            const dIdx = i * profCount + (j + 1);
             indices.push(aIdx, bIdx, dIdx);
             indices.push(bIdx, cIdx, dIdx);
           }
@@ -1591,7 +1601,7 @@
         geo.computeVertexNormals();
 
         const mat = new THREE.MeshStandardMaterial({
-          color: 0x38bdf8,
+          color: 0x0ea5e9,
           emissive: 0x0369a1,
           emissiveIntensity: 0.25,
           roughness: 0.32,
@@ -1612,20 +1622,19 @@
         if (hi - lo <= 1e-4) return group;
 
         const mat = new THREE.LineBasicMaterial({
-          color: 0xbae6fd,
+          color: 0x7dd3fc,
           transparent: true,
-          opacity: 0.55,
+          opacity: 0.45,
         });
 
         for (let i = 0; i <= sliceCount; i++) {
           const x = lo + (i / sliceCount) * (hi - lo);
-          const { top, bot } = MathEngine.evalBoundedPair(x);
-          const s = Math.max(0, top - bot);
-          if (s <= 1e-4) continue;
-          const midY = 0.5 * (top + bot);
-          const pts = this.getProfilePoints(s, shape, rectRatio, 24).map(
-            (p) => new THREE.Vector3(x, p.v, -(midY + p.u))
-          );
+          const { top, bot, span } = MathEngine.evalBoundedPair(x);
+          if (span <= 1e-4) continue;
+          const zCenter = -0.5 * (top + bot);
+          const prof = this.getCrossSectionProfile(span, shape, rectRatio);
+          const pts = prof.map((pt) => new THREE.Vector3(x, pt.y, zCenter - pt.x));
+          pts.push(pts[0].clone());
           const geo = new THREE.BufferGeometry().setFromPoints(pts);
           group.add(new THREE.Line(geo, mat));
         }
@@ -1644,49 +1653,49 @@
           emissive: 0x0284c7,
           emissiveIntensity: 0.22,
           roughness: 0.35,
-          metalness: 0.12,
           transparent: opacity < 0.99,
           opacity,
-        });
-        const edgeMat = new THREE.LineBasicMaterial({
-          color: 0xe0f2fe,
-          transparent: true,
-          opacity: 0.45,
         });
 
         for (let i = 0; i < sliceCount; i++) {
           const xMid = lo + (i + 0.5) * dx;
-          const { top, bot } = MathEngine.evalBoundedPair(xMid);
-          const s = Math.max(0, top - bot);
-          if (s <= 1e-4) continue;
-          const midY = 0.5 * (top + bot);
+          const { top, bot, span } = MathEngine.evalBoundedPair(xMid);
+          if (span <= 1e-4) continue;
 
-          const shape2D = this.createCrossSectionShape2D(s, shape, rectRatio);
-          const extrudeGeo = new THREE.ExtrudeGeometry(shape2D, {
-            depth: dx * 0.94,
+          const prof = this.getCrossSectionProfile(span, shape, rectRatio);
+          const shape2D = new THREE.Shape();
+          prof.forEach((pt, idx) => {
+            if (idx === 0) shape2D.moveTo(pt.x, pt.y);
+            else shape2D.lineTo(pt.x, pt.y);
+          });
+          shape2D.closePath();
+
+          const geo = new THREE.ExtrudeGeometry(shape2D, {
+            depth: dx * 0.92,
             bevelEnabled: false,
           });
-          extrudeGeo.rotateY(Math.PI / 2);
+          geo.rotateY(Math.PI / 2);
 
-          const mesh = new THREE.Mesh(extrudeGeo, mat);
-          mesh.position.set(lo + i * dx + dx * 0.03, 0, -midY);
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(lo + i * dx + dx * 0.04, 0, -0.5 * (top + bot));
           group.add(mesh);
-
-          const edges = new THREE.EdgesGeometry(extrudeGeo);
-          const line = new THREE.LineSegments(edges, edgeMat);
-          line.position.copy(mesh.position);
-          group.add(line);
         }
         return group;
       },
 
       buildInspectorSlice(x0, shape, rectRatio) {
         const group = new THREE.Group();
-        const { top, bot } = MathEngine.evalBoundedPair(x0);
-        const s = Math.max(0.02, top - bot);
-        const midY = 0.5 * (top + bot);
+        const { top, bot, span } = MathEngine.evalBoundedPair(x0);
+        const safeSpan = Math.max(0.02, span);
+        const prof = this.getCrossSectionProfile(safeSpan, shape, rectRatio);
 
-        const shape2D = this.createCrossSectionShape2D(s, shape, rectRatio);
+        const shape2D = new THREE.Shape();
+        prof.forEach((pt, idx) => {
+          if (idx === 0) shape2D.moveTo(pt.x, pt.y);
+          else shape2D.lineTo(pt.x, pt.y);
+        });
+        shape2D.closePath();
+
         const geo = new THREE.ExtrudeGeometry(shape2D, {
           depth: 0.06,
           bevelEnabled: false,
@@ -1699,52 +1708,24 @@
           emissiveIntensity: 0.45,
           roughness: 0.25,
           transparent: true,
-          opacity: 0.9,
+          opacity: 0.92,
         });
 
         const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.set(x0 - 0.03, 0, -midY);
+        mesh.position.set(x0 - 0.03, 0, -0.5 * (top + bot));
         group.add(mesh);
-
-        const edges = new THREE.EdgesGeometry(geo);
-        const border = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0xfef08a }));
-        border.position.copy(mesh.position);
-        group.add(border);
-
         return group;
       },
 
-      buildAxisOfRevolution(a, b, axisVal, isVerticalX = false) {
-        const lo = Math.min(a, b);
-        const hi = Math.max(a, b);
-        const pad = Math.max(1.2, (hi - lo) * 0.25);
-        const pts = isVerticalX
-          ? [new THREE.Vector3(axisVal, 0, -pad * 3), new THREE.Vector3(axisVal, 0, pad * 3)]
-          : [new THREE.Vector3(lo - pad, 0, -axisVal), new THREE.Vector3(hi + pad, 0, -axisVal)];
-
-        const geo = new THREE.BufferGeometry().setFromPoints(pts);
-        const mat = new THREE.LineBasicMaterial({ color: 0xf43f5e });
-        return new THREE.Line(geo, mat);
-      },
-
-      getRevolutionRadii(x, shape, axisY) {
-        const { y1, y2 } = MathEngine.evalBoundedPair(x);
-        if (shape === 'disc') {
-          return { R: Math.abs(y1 - axisY), r: 0 };
-        }
-        const d1 = Math.abs(y1 - axisY);
-        const d2 = Math.abs(y2 - axisY);
-        return { R: Math.max(d1, d2), r: Math.min(d1, d2) };
-      },
-
-      buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride = null) {
+      buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride = null, thetaMax = Math.PI * 2) {
         const lo = Math.min(a, b);
         const hi = maxXOverride !== null ? Math.max(lo, Math.min(Math.max(a, b), maxXOverride)) : Math.max(a, b);
         const group = new THREE.Group();
         if (hi - lo <= 1e-4) return group;
 
+        const sweepTheta = Math.max(0.06, Math.min(Math.PI * 2, thetaMax));
         const xSteps = 90;
-        const thetaSteps = 44;
+        const thetaSteps = Math.max(8, Math.round((sweepTheta / (Math.PI * 2)) * 44));
         const vertices = [];
         const indices = [];
 
@@ -1753,7 +1734,7 @@
           const x = lo + (i / xSteps) * (hi - lo);
           const { R } = this.getRevolutionRadii(x, shape, axisY);
           for (let j = 0; j <= thetaSteps; j++) {
-            const th = (j / thetaSteps) * Math.PI * 2;
+            const th = (j / thetaSteps) * sweepTheta;
             const y3d = R * Math.sin(th);
             const z3d = -(axisY + R * Math.cos(th));
             vertices.push(x, y3d, z3d);
@@ -1779,7 +1760,7 @@
             const x = lo + (i / xSteps) * (hi - lo);
             const { r } = this.getRevolutionRadii(x, shape, axisY);
             for (let j = 0; j <= thetaSteps; j++) {
-              const th = (j / thetaSteps) * Math.PI * 2;
+              const th = (j / thetaSteps) * sweepTheta;
               const y3d = r * Math.sin(th);
               const z3d = -(axisY + r * Math.cos(th));
               vertices.push(x, y3d, z3d);
@@ -1814,15 +1795,53 @@
         });
 
         group.add(new THREE.Mesh(geo, mat));
+
+        // Cap open longitudinal cut faces when sweepTheta < 2π
+        if (sweepTheta < Math.PI * 2 - 0.02) {
+          [0, sweepTheta].forEach((capAngle, capIdx) => {
+            const capVerts = [];
+            const capIdxList = [];
+            for (let i = 0; i <= xSteps; i++) {
+              const x = lo + (i / xSteps) * (hi - lo);
+              const { R, r } = this.getRevolutionRadii(x, shape, axisY);
+              const innerR = shape === 'washer' ? r : 0;
+              capVerts.push(x, innerR * Math.sin(capAngle), -(axisY + innerR * Math.cos(capAngle)));
+              capVerts.push(x, R * Math.sin(capAngle), -(axisY + R * Math.cos(capAngle)));
+            }
+            for (let i = 0; i < xSteps; i++) {
+              const p0 = i * 2;
+              const p1 = i * 2 + 1;
+              const p2 = (i + 1) * 2 + 1;
+              const p3 = (i + 1) * 2;
+              capIdxList.push(p0, p1, p3, p1, p2, p3);
+            }
+            const capGeo = new THREE.BufferGeometry();
+            capGeo.setAttribute('position', new THREE.Float32BufferAttribute(capVerts, 3));
+            capGeo.setIndex(capIdxList);
+            capGeo.computeVertexNormals();
+            const capMat = new THREE.MeshStandardMaterial({
+              color: capIdx === 1 ? 0xfbbf24 : 0x38bdf8,
+              emissive: capIdx === 1 ? 0xd97706 : 0x0284c7,
+              emissiveIntensity: capIdx === 1 ? 0.45 : 0.25,
+              transparent: true,
+              opacity: Math.min(0.92, opacity + 0.2),
+              side: THREE.DoubleSide,
+            });
+            group.add(new THREE.Mesh(capGeo, capMat));
+          });
+        }
+
         return group;
       },
 
-      buildRevolutionRibs(a, b, sliceCount, shape, axisY, maxXOverride = null) {
+      buildRevolutionRibs(a, b, sliceCount, shape, axisY, maxXOverride = null, thetaMax = Math.PI * 2) {
         const lo = Math.min(a, b);
         const hi = maxXOverride !== null ? Math.max(lo, Math.min(Math.max(a, b), maxXOverride)) : Math.max(a, b);
         const group = new THREE.Group();
         if (hi - lo <= 1e-4) return group;
 
+        const sweepTheta = Math.max(0.06, Math.min(Math.PI * 2, thetaMax));
+        const arcSegs = Math.max(6, Math.round((sweepTheta / (Math.PI * 2)) * 36));
         const mat = new THREE.LineBasicMaterial({
           color: 0xe9d5ff,
           transparent: true,
@@ -1834,16 +1853,16 @@
           const { R, r } = this.getRevolutionRadii(x, shape, axisY);
           if (R > 1e-4) {
             const pts = [];
-            for (let j = 0; j <= 36; j++) {
-              const th = (j / 36) * Math.PI * 2;
+            for (let j = 0; j <= arcSegs; j++) {
+              const th = (j / arcSegs) * sweepTheta;
               pts.push(new THREE.Vector3(x, R * Math.sin(th), -(axisY + R * Math.cos(th))));
             }
             group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
           }
           if (shape === 'washer' && r > 1e-4) {
             const ptsIn = [];
-            for (let j = 0; j <= 36; j++) {
-              const th = (j / 36) * Math.PI * 2;
+            for (let j = 0; j <= arcSegs; j++) {
+              const th = (j / arcSegs) * sweepTheta;
               ptsIn.push(new THREE.Vector3(x, r * Math.sin(th), -(axisY + r * Math.cos(th))));
             }
             group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ptsIn), mat));
@@ -1852,7 +1871,35 @@
         return group;
       },
 
-      buildRevolutionSlabs(a, b, sliceCount, shape, axisY, opacity, maxXOverride = null) {
+      createAnnularSectorShape(safeR, r, shape, thetaMax) {
+        const ringShape = new THREE.Shape();
+        const sweepTheta = Math.max(0.06, Math.min(Math.PI * 2, thetaMax));
+        const hasHole = shape === 'washer' && r > 1e-4 && r < safeR - 1e-4;
+
+        if (sweepTheta >= Math.PI * 2 - 0.01) {
+          ringShape.absarc(0, 0, safeR, 0, Math.PI * 2, false);
+          if (hasHole) {
+            const hole = new THREE.Path();
+            hole.absarc(0, 0, r, 0, Math.PI * 2, true);
+            ringShape.holes.push(hole);
+          }
+        } else {
+          const innerR = hasHole ? r : 0;
+          ringShape.moveTo(innerR, 0);
+          ringShape.lineTo(safeR, 0);
+          ringShape.absarc(0, 0, safeR, 0, sweepTheta, false);
+          if (innerR > 0) {
+            ringShape.lineTo(innerR * Math.cos(sweepTheta), innerR * Math.sin(sweepTheta));
+            ringShape.absarc(0, 0, innerR, sweepTheta, 0, true);
+          } else {
+            ringShape.lineTo(0, 0);
+          }
+          ringShape.closePath();
+        }
+        return ringShape;
+      },
+
+      buildRevolutionSlabs(a, b, sliceCount, shape, axisY, opacity, maxXOverride = null, thetaMax = Math.PI * 2) {
         const lo = Math.min(a, b);
         const hi = maxXOverride !== null ? Math.max(lo, Math.min(Math.max(a, b), maxXOverride)) : Math.max(a, b);
         const group = new THREE.Group();
@@ -1873,13 +1920,7 @@
           const { R, r } = this.getRevolutionRadii(xMid, shape, axisY);
           if (R <= 1e-4) continue;
 
-          const ringShape = new THREE.Shape();
-          ringShape.absarc(0, 0, R, 0, Math.PI * 2, false);
-          if (shape === 'washer' && r > 1e-4 && r < R - 1e-4) {
-            const hole = new THREE.Path();
-            hole.absarc(0, 0, r, 0, Math.PI * 2, true);
-            ringShape.holes.push(hole);
-          }
+          const ringShape = this.createAnnularSectorShape(R, r, shape, thetaMax);
 
           const geo = new THREE.ExtrudeGeometry(ringShape, {
             depth: dx * 0.92,
@@ -1895,18 +1936,12 @@
         return group;
       },
 
-      buildRevolutionInspectorSlice(x0, shape, axisY) {
+      buildRevolutionInspectorSlice(x0, shape, axisY, thetaMax = Math.PI * 2) {
         const group = new THREE.Group();
         const { R, r } = this.getRevolutionRadii(x0, shape, axisY);
         const safeR = Math.max(0.03, R);
 
-        const ringShape = new THREE.Shape();
-        ringShape.absarc(0, 0, safeR, 0, Math.PI * 2, false);
-        if (shape === 'washer' && r > 1e-4 && r < safeR - 1e-4) {
-          const hole = new THREE.Path();
-          hole.absarc(0, 0, r, 0, Math.PI * 2, true);
-          ringShape.holes.push(hole);
-        }
+        const ringShape = this.createAnnularSectorShape(safeR, r, shape, thetaMax);
 
         const geo = new THREE.ExtrudeGeometry(ringShape, {
           depth: 0.06,
@@ -1932,7 +1967,7 @@
       /**
        * Cylindrical Shells around vertical axis x = axisX (revolving in XZ plane, height along Y)
        */
-      buildShellSolid(a, b, sliceCount, axisX, opacity, isRiemann, cutaway) {
+      buildShellSolid(a, b, sliceCount, axisX, opacity, isRiemann, cutaway, thetaOverride = Math.PI * 2) {
         const lo = Math.min(a, b);
         const hi = Math.max(a, b);
         const group = new THREE.Group();
@@ -1940,7 +1975,8 @@
 
         const n = isRiemann ? sliceCount : Math.max(24, sliceCount);
         const dx = (hi - lo) / n;
-        const thetaMax = cutaway ? Math.PI * 1.45 : Math.PI * 2;
+        const maxAllowed = cutaway ? Math.PI * 1.45 : Math.PI * 2;
+        const thetaMax = Math.max(0.06, Math.min(maxAllowed, thetaOverride));
 
         const mat = new THREE.MeshStandardMaterial({
           color: 0xf59e0b,
@@ -1977,12 +2013,13 @@
         return group;
       },
 
-      buildShellInspectorSlice(x0, axisX, cutaway) {
+      buildShellInspectorSlice(x0, axisX, cutaway, thetaOverride = Math.PI * 2) {
         const group = new THREE.Group();
         const radius = Math.max(0.04, Math.abs(x0 - axisX));
         const { top, bot } = MathEngine.evalBoundedPair(x0);
         const h = Math.max(0.04, top - bot);
-        const thetaMax = cutaway ? Math.PI * 1.45 : Math.PI * 2;
+        const maxAllowed = cutaway ? Math.PI * 1.45 : Math.PI * 2;
+        const thetaMax = Math.max(0.06, Math.min(maxAllowed, thetaOverride));
 
         const cylGeo = new THREE.CylinderGeometry(radius, radius, h, 40, 1, true, 0, thetaMax);
         const mat = new THREE.MeshStandardMaterial({
@@ -2002,7 +2039,7 @@
     };
 
     // =========================================================================
-    // 4. THREE.JS SCENE MANAGER & SELF-CONTAINED CAMERA ORBIT/PAN/ZOOM
+    // 4. THREE.JS SCENE & INTERACTIVE ORBIT CONTROLLER
     // =========================================================================
     const SceneManager = {
       scene: null,
@@ -2012,97 +2049,118 @@
       inspectorGroup: null,
       axesGroup: null,
       boundingCenter: new THREE.Vector3(0, 1, 0),
-      boundingRadius: 4,
-      // Spherical camera orbit state
-      spherical: { radius: 11, phi: 1.05, theta: 0.72 },
+      boundingRadius: 5,
+      spherical: { radius: 13, theta: 0.65, phi: 1.05 },
       target: new THREE.Vector3(0, 1, 0),
+      isDragging: false,
+      isPanning: false,
+      prevPointer: { x: 0, y: 0 },
+      lastFrameTime: 0,
 
       init() {
         const container = document.getElementById('canvasContainer');
-        if (!container || typeof THREE === 'undefined') return;
+        if (!container) return;
 
         this.scene = new THREE.Scene();
 
-        const w = Math.max(300, container.clientWidth || 640);
-        const h = Math.max(240, container.clientHeight || 480);
+        const width = Math.max(1, container.clientWidth);
+        const height = Math.max(1, container.clientHeight);
+        this.camera = new THREE.PerspectiveCamera(42, width / height, 0.05, 500);
 
-        this.camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 500);
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        this.renderer.setSize(width, height);
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        this.renderer.setSize(w, h);
-        container.innerHTML = '';
         container.appendChild(this.renderer.domElement);
 
         // Lighting
-        const ambient = new THREE.AmbientLight(0xffffff, 0.7);
-        this.scene.add(ambient);
+        const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.85);
+        this.scene.add(hemiLight);
 
-        const dirLight1 = new THREE.DirectionalLight(0xe0f2fe, 0.9);
-        dirLight1.position.set(10, 18, 12);
+        const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.9);
+        dirLight1.position.set(12, 18, 14);
         this.scene.add(dirLight1);
 
-        const dirLight2 = new THREE.DirectionalLight(0x34d399, 0.45);
-        dirLight2.position.set(-12, 8, -10);
+        const dirLight2 = new THREE.DirectionalLight(0x38bdf8, 0.45);
+        dirLight2.position.set(-14, 8, -10);
         this.scene.add(dirLight2);
 
-        this.axesGroup = new THREE.Group();
         this.solidGroup = new THREE.Group();
         this.inspectorGroup = new THREE.Group();
+        this.axesGroup = new THREE.Group();
 
         this.scene.add(this.axesGroup);
         this.scene.add(this.solidGroup);
         this.scene.add(this.inspectorGroup);
 
         this.bindCameraControls(container);
-        window.addEventListener('resize', () => this.onResize());
-        this.updateCameraTransform();
+        this.handleResize();
+
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => this.handleResize());
+          ro.observe(container);
+        } else {
+          window.addEventListener('resize', () => this.handleResize());
+        }
+
+        this.animate();
+      },
+
+      handleResize() {
+        const container = document.getElementById('canvasContainer');
+        if (!container || !this.renderer || !this.camera) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w <= 0 || h <= 0) return;
+        this.camera.aspect = w / h;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(w, h);
       },
 
       bindCameraControls(el) {
-        let isDragging = false;
-        let isPanning = false;
-        let prevX = 0;
-        let prevY = 0;
-
-        el.addEventListener('contextmenu', (e) => e.preventDefault());
-
         el.addEventListener('pointerdown', (e) => {
-          isDragging = true;
-          isPanning = e.button === 2 || e.shiftKey;
-          prevX = e.clientX;
-          prevY = e.clientY;
+          this.isDragging = true;
+          this.isPanning = e.button === 2 || e.shiftKey;
+          this.prevPointer = { x: e.clientX, y: e.clientY };
+          el.setPointerCapture(e.pointerId);
         });
 
-        window.addEventListener('pointermove', (e) => {
-          if (!isDragging) return;
-          const dx = e.clientX - prevX;
-          const dy = e.clientY - prevY;
-          prevX = e.clientX;
-          prevY = e.clientY;
+        el.addEventListener('pointermove', (e) => {
+          if (!this.isDragging) return;
+          const dx = e.clientX - this.prevPointer.x;
+          const dy = e.clientY - this.prevPointer.y;
+          this.prevPointer = { x: e.clientX, y: e.clientY };
 
-          if (isPanning) {
-            const panScale = this.spherical.radius * 0.0018;
-            this.target.x -= dx * panScale * Math.cos(this.spherical.theta);
-            this.target.z += dx * panScale * Math.sin(this.spherical.theta);
-            this.target.y += dy * panScale;
+          if (this.isPanning) {
+            const panScale = this.spherical.radius * 0.0014;
+            const right = new THREE.Vector3();
+            const up = new THREE.Vector3();
+            this.camera.matrix.extractBasis(right, up, new THREE.Vector3());
+            this.target.addScaledVector(right, -dx * panScale);
+            this.target.addScaledVector(up, dy * panScale);
           } else {
-            this.spherical.theta -= dx * 0.0085;
-            this.spherical.phi = Math.max(0.12, Math.min(Math.PI - 0.12, this.spherical.phi - dy * 0.0085));
+            this.spherical.theta -= dx * 0.007;
+            this.spherical.phi = Math.max(0.08, Math.min(Math.PI - 0.08, this.spherical.phi - dy * 0.007));
           }
           this.updateCameraTransform();
         });
 
-        window.addEventListener('pointerup', () => {
-          isDragging = false;
-          isPanning = false;
+        el.addEventListener('pointerup', (e) => {
+          this.isDragging = false;
+          try {
+            el.releasePointerCapture(e.pointerId);
+          } catch {
+            // Ignore
+          }
         });
+
+        el.addEventListener('contextmenu', (e) => e.preventDefault());
 
         el.addEventListener(
           'wheel',
           (e) => {
             e.preventDefault();
-            const zoomFactor = e.deltaY > 0 ? 1.1 : 0.91;
-            this.spherical.radius = Math.max(2, Math.min(80, this.spherical.radius * zoomFactor));
+            const factor = e.deltaY > 0 ? 1.09 : 0.91;
+            this.spherical.radius = Math.max(1.2, Math.min(120, this.spherical.radius * factor));
             this.updateCameraTransform();
           },
           { passive: false }
@@ -2111,7 +2169,7 @@
 
       updateCameraTransform() {
         if (!this.camera) return;
-        const { radius, phi, theta } = this.spherical;
+        const { radius, theta, phi } = this.spherical;
         const sinPhi = Math.sin(phi);
         this.camera.position.set(
           this.target.x + radius * sinPhi * Math.sin(theta),
@@ -2126,104 +2184,58 @@
         const dist = Math.max(6, this.boundingRadius * 2.5);
         this.spherical.radius = dist;
 
-        if (preset === 'top') {
-          this.spherical.phi = 0.08;
-          this.spherical.theta = 0.001;
-        } else if (preset === 'front') {
-          this.spherical.phi = Math.PI / 2 - 0.08;
-          this.spherical.theta = 0;
-        } else if (preset === 'side') {
-          this.spherical.phi = Math.PI / 2 - 0.1;
-          this.spherical.theta = Math.PI / 2;
-        } else {
-          // Isometric default
-          this.spherical.phi = 1.02;
-          this.spherical.theta = 0.68;
+        switch (preset) {
+          case 'top':
+            this.spherical.theta = 0.001;
+            this.spherical.phi = 0.08;
+            break;
+          case 'front':
+            this.spherical.theta = 0;
+            this.spherical.phi = Math.PI * 0.46;
+            break;
+          case 'side':
+            this.spherical.theta = Math.PI * 0.5;
+            this.spherical.phi = Math.PI * 0.46;
+            break;
+          case 'iso':
+          default:
+            this.spherical.theta = 0.65;
+            this.spherical.phi = 1.05;
+            break;
         }
         this.updateCameraTransform();
-      },
-
-      onResize() {
-        const container = document.getElementById('canvasContainer');
-        if (!container || !this.renderer || !this.camera) return;
-        const w = container.clientWidth;
-        const h = container.clientHeight;
-        if (w <= 0 || h <= 0) return;
-
-        this.camera.aspect = w / h;
-        this.camera.updateProjectionMatrix();
-        this.renderer.setSize(w, h);
       },
 
       clearGroup(group) {
         if (!group) return;
         while (group.children.length > 0) {
-          const obj = group.children[0];
-          group.remove(obj);
-          if (obj.geometry) obj.geometry.dispose();
-          if (obj.material) {
-            if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
-            else obj.material.dispose();
+          const child = group.children[0];
+          group.remove(child);
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) {
+            if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
+            else child.material.dispose();
           }
         }
       },
 
-      makeAxisSprite(text, color = '#94a3b8') {
-        const canvas = document.createElement('canvas');
-        canvas.width = 256;
-        canvas.height = 64;
-        const ctx = canvas.getContext('2d');
-        ctx.font = 'bold 26px "JetBrains Mono", monospace';
-        ctx.fillStyle = color;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(text, 128, 32);
-
-        const tex = new THREE.CanvasTexture(canvas);
-        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
-        const sprite = new THREE.Sprite(mat);
-        sprite.scale.set(2.2, 0.55, 1);
-        return sprite;
-      },
-
-      buildAxes(extent = 5) {
+      buildAxes(extent = 6) {
         this.clearGroup(this.axesGroup);
-        this.axesGroup.visible = AppState.showAxes;
-        const len = Math.max(4, Math.ceil(extent * 1.25));
+        if (!AppState.showAxes) return;
 
-        const gridHelper = new THREE.GridHelper(len * 2, len * 2, 0x1e293b, 0x0f172a);
-        this.axesGroup.add(gridHelper);
+        const size = Math.max(6, Math.ceil(extent * 1.4));
+        const grid = new THREE.GridHelper(size * 2, size * 2, 0x1e293b, 0x0f172a);
+        this.axesGroup.add(grid);
 
-        // X-axis (red/slate), Y-height (green), Z-base-y (blue)
-        const xGeo = new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(-len, 0.01, 0),
-          new THREE.Vector3(len, 0.01, 0),
-        ]);
-        this.axesGroup.add(new THREE.Line(xGeo, new THREE.LineBasicMaterial({ color: 0x64748b })));
+        const mkAxis = (p1, p2, color) => {
+          const geo = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+          return new THREE.Line(geo, new THREE.LineBasicMaterial({ color }));
+        };
 
-        const zGeo = new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(0, 0.01, -len),
-          new THREE.Vector3(0, 0.01, len),
-        ]);
-        this.axesGroup.add(new THREE.Line(zGeo, new THREE.LineBasicMaterial({ color: 0x64748b })));
-
-        const yGeo = new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(0, 0, 0),
-          new THREE.Vector3(0, len * 0.85, 0),
-        ]);
-        this.axesGroup.add(new THREE.Line(yGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8 })));
-
-        const xLbl = this.makeAxisSprite('+x', '#cbd5e1');
-        xLbl.position.set(len + 0.5, 0.25, 0);
-        this.axesGroup.add(xLbl);
-
-        const yLbl = this.makeAxisSprite('+y (base)', '#34d399');
-        yLbl.position.set(0, 0.25, -len - 0.5);
-        this.axesGroup.add(yLbl);
-
-        const zLbl = this.makeAxisSprite('Height', '#38bdf8');
-        zLbl.position.set(0, len * 0.85 + 0.4, 0);
-        this.axesGroup.add(zLbl);
+        // X axis (red/rose), Y vertical extrusion axis (green/emerald), Z math y-axis (blue/sky)
+        this.axesGroup.add(mkAxis(new THREE.Vector3(-size, 0, 0), new THREE.Vector3(size, 0, 0), 0xf43f5e));
+        this.axesGroup.add(mkAxis(new THREE.Vector3(0, -size * 0.5, 0), new THREE.Vector3(0, size, 0), 0x10b981));
+        this.axesGroup.add(mkAxis(new THREE.Vector3(0, 0, -size), new THREE.Vector3(0, 0, size), 0x38bdf8));
       },
 
       rebuildSolid(autoFrame = false) {
@@ -2236,6 +2248,7 @@
           shape,
           rectRatio,
           axisY,
+          revolveAngle,
           renderMode,
           sliceCount,
           opacity,
@@ -2255,17 +2268,17 @@
         if (shape === 'shell') {
           this.solidGroup.add(GeometryBuilder.buildAxisOfRevolution(a, b, axisY, true));
           this.solidGroup.add(
-            GeometryBuilder.buildShellSolid(a, b, sliceCount, axisY, opacity, renderMode === 'riemann', cutaway)
+            GeometryBuilder.buildShellSolid(a, b, sliceCount, axisY, opacity, renderMode === 'riemann', cutaway, revolveAngle)
           );
         } else if (GeometryBuilder.isRevolutionShape(shape)) {
           this.solidGroup.add(GeometryBuilder.buildAxisOfRevolution(a, b, axisY, false));
           if (renderMode === 'smooth') {
-            this.solidGroup.add(GeometryBuilder.buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride));
+            this.solidGroup.add(GeometryBuilder.buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride, revolveAngle));
           } else if (renderMode === 'hybrid') {
-            this.solidGroup.add(GeometryBuilder.buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride));
-            this.solidGroup.add(GeometryBuilder.buildRevolutionRibs(a, b, sliceCount, shape, axisY, maxXOverride));
+            this.solidGroup.add(GeometryBuilder.buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride, revolveAngle));
+            this.solidGroup.add(GeometryBuilder.buildRevolutionRibs(a, b, sliceCount, shape, axisY, maxXOverride, revolveAngle));
           } else {
-            this.solidGroup.add(GeometryBuilder.buildRevolutionSlabs(a, b, sliceCount, shape, axisY, opacity, maxXOverride));
+            this.solidGroup.add(GeometryBuilder.buildRevolutionSlabs(a, b, sliceCount, shape, axisY, opacity, maxXOverride, revolveAngle));
           }
         } else {
           if (renderMode === 'smooth') {
@@ -2310,37 +2323,116 @@
 
         let sliceMesh;
         if (AppState.shape === 'shell') {
-          sliceMesh = GeometryBuilder.buildShellInspectorSlice(x0, AppState.axisY, AppState.cutaway);
+          sliceMesh = GeometryBuilder.buildShellInspectorSlice(x0, AppState.axisY, AppState.cutaway, AppState.revolveAngle);
         } else if (GeometryBuilder.isRevolutionShape(AppState.shape)) {
-          sliceMesh = GeometryBuilder.buildRevolutionInspectorSlice(x0, AppState.shape, AppState.axisY);
+          sliceMesh = GeometryBuilder.buildRevolutionInspectorSlice(x0, AppState.shape, AppState.axisY, AppState.revolveAngle);
         } else {
           sliceMesh = GeometryBuilder.buildInspectorSlice(x0, AppState.shape, AppState.rectRatio);
         }
         this.inspectorGroup.add(sliceMesh);
       },
 
-      animate() {
-        requestAnimationFrame(() => this.animate());
+      animate(now = 0) {
+        requestAnimationFrame((t) => this.animate(t));
 
-        if (AppState.isSweeping && AppState.showInspector && AppState.activePage === 'studio') {
-          AppState.inspectorT += 0.0045 * AppState.sweepDir;
-          if (AppState.inspectorT >= 1) {
-            AppState.inspectorT = 1;
-            AppState.sweepDir = -1;
-          } else if (AppState.inspectorT <= 0) {
-            AppState.inspectorT = 0;
-            AppState.sweepDir = 1;
+        const dt = this.lastFrameTime ? Math.min(0.05, (now - this.lastFrameTime) / 1000) : 0.016;
+        this.lastFrameTime = now;
+
+        if (AppState.activePage === 'studio') {
+          const speed = AppState.animSpeed || 1;
+          let needsHudUpdate = false;
+          let needs2DRedraw = false;
+          let needs3DRebuild = false;
+          let needsInspectorOnly = false;
+
+          // 1. Cross-Section / x₀ Sweeper (works across all 3 labs)
+          if (AppState.isSweeping) {
+            AppState.inspectorT += 0.28 * speed * dt * AppState.sweepDir;
+            if (AppState.inspectorT >= 1) {
+              AppState.inspectorT = 1;
+              AppState.sweepDir = -1;
+            } else if (AppState.inspectorT <= 0) {
+              AppState.inspectorT = 0;
+              AppState.sweepDir = 1;
+            }
+            document.getElementById('inspectorSlider').value = AppState.inspectorT;
+            document.getElementById('taylorX0Slider').value = AppState.inspectorT;
+            UIController.renderBasePreview();
+            needsHudUpdate = true;
+
+            if (AppState.activeTool === 'solids3d') {
+              if (AppState.cutaway) needs3DRebuild = true;
+              else if (AppState.showInspector) needsInspectorOnly = true;
+            } else {
+              needs2DRedraw = true;
+            }
           }
-          document.getElementById('inspectorSlider').value = AppState.inspectorT;
-          document.getElementById('taylorX0Slider').value = AppState.inspectorT;
-          UIController.updateMathHUD();
-          if (AppState.activeTool === 'taylor2d') {
-            UIController.renderMain2DStage();
-          } else if (AppState.cutaway) {
-            this.rebuildSolid(false);
-          } else {
-            this.rebuildInspector();
+
+          // 2. 360° Revolution Sweeper (Lab 1: Disc, Washer, Shells)
+          if (AppState.isRevolving && AppState.activeTool === 'solids3d') {
+            if (AppState.revolveHoldTimer > 0) {
+              AppState.revolveHoldTimer -= dt;
+              if (AppState.revolveHoldTimer <= 0) {
+                AppState.revolveAngle = 0.08;
+              }
+            } else {
+              AppState.revolveAngle += 2.35 * speed * dt;
+              if (AppState.revolveAngle >= Math.PI * 2) {
+                AppState.revolveAngle = Math.PI * 2;
+                AppState.revolveHoldTimer = 0.65;
+              }
+            }
+            const deg = Math.round((AppState.revolveAngle * 180) / Math.PI);
+            document.getElementById('revolveAngleSlider').value = deg;
+            document.getElementById('revolveAngleVal').textContent = `${deg}°`;
+            needs3DRebuild = true;
+            needsHudUpdate = true;
           }
+
+          // 3. Riemann Partition n-Sweeper (Lab 2: n = 2 ↔ 60)
+          if (AppState.isRiemannSweeping && AppState.activeTool === 'area2d') {
+            AppState.riemannNFloat += 16 * speed * dt * AppState.riemannSweepDir;
+            if (AppState.riemannNFloat >= 60) {
+              AppState.riemannNFloat = 60;
+              AppState.riemannSweepDir = -1;
+            } else if (AppState.riemannNFloat <= 2) {
+              AppState.riemannNFloat = 2;
+              AppState.riemannSweepDir = 1;
+            }
+            const nextN = Math.round(AppState.riemannNFloat);
+            if (nextN !== AppState.area2dN) {
+              AppState.area2dN = nextN;
+              document.getElementById('area2dNSlider').value = nextN;
+              document.getElementById('area2dNVal').textContent = nextN;
+              needsHudUpdate = true;
+              needs2DRedraw = true;
+            }
+          }
+
+          // 4. Taylor Polynomial Degree n-Sweeper (Lab 3: n = 0 ↔ 9)
+          if (AppState.isTaylorDegSweeping && AppState.activeTool === 'taylor2d') {
+            AppState.taylorDegFloat += 2.4 * speed * dt * AppState.taylorDegDir;
+            if (AppState.taylorDegFloat >= 9) {
+              AppState.taylorDegFloat = 9;
+              AppState.taylorDegDir = -1;
+            } else if (AppState.taylorDegFloat <= 0) {
+              AppState.taylorDegFloat = 0;
+              AppState.taylorDegDir = 1;
+            }
+            const nextDeg = Math.round(AppState.taylorDegFloat);
+            if (nextDeg !== AppState.taylorDegree) {
+              AppState.taylorDegree = nextDeg;
+              document.getElementById('taylorDegreeSlider').value = nextDeg;
+              document.getElementById('taylorDegreeVal').textContent = `n = ${nextDeg}`;
+              needsHudUpdate = true;
+              needs2DRedraw = true;
+            }
+          }
+
+          if (needsHudUpdate) UIController.updateMathHUD();
+          if (needs3DRebuild) this.rebuildSolid(false);
+          else if (needsInspectorOnly) this.rebuildInspector();
+          if (needs2DRedraw) UIController.renderMain2DStage();
         }
 
         if (this.renderer && this.scene && this.camera && AppState.activePage === 'studio' && AppState.activeTool === 'solids3d') {
@@ -2350,15 +2442,155 @@
     };
 
     // =========================================================================
-    // 5. UI CONTROLLER & MULTI-LAB EVENT WIRING
+    // 5. UI CONTROLLER & 2D CANVAS VISUALIZERS
     // =========================================================================
     const UIController = {
-      debounceTimer: null,
-
       init() {
-        // Home Page & Studio View Navigation
+        this.bindNavigationEvents();
+        this.bindStudioEvents();
+        this.syncOverlayButtons();
+        this.loadPreset('circle', false);
+        this.showHomePage();
+      },
+
+      showHomePage() {
+        AppState.activePage = 'home';
+        document.getElementById('homePageView').classList.remove('hidden');
+        const ws = document.getElementById('studioWorkspaceView');
+        ws.classList.add('hidden');
+        ws.classList.remove('flex');
+
+        document.getElementById('navHomeBtn').className =
+          'px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition flex items-center gap-1.5';
+        this.syncHeaderToolPills('');
+      },
+
+      showStudioWorkspace() {
+        AppState.activePage = 'studio';
+        document.getElementById('homePageView').classList.add('hidden');
+        const ws = document.getElementById('studioWorkspaceView');
+        ws.classList.remove('hidden');
+        ws.classList.add('flex');
+
+        document.getElementById('navHomeBtn').className =
+          'px-3 py-1.5 rounded-xl text-xs font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border border-white/10 transition flex items-center gap-1.5';
+        this.syncHeaderToolPills(AppState.activeTool);
+
+        requestAnimationFrame(() => {
+          SceneManager.handleResize();
+          this.renderBasePreview();
+          if (AppState.activeTool === 'solids3d') {
+            SceneManager.rebuildSolid(true);
+          } else {
+            this.renderMain2DStage();
+          }
+        });
+      },
+
+      syncHeaderToolPills(activeTool) {
+        document.querySelectorAll('.header-tool-pill').forEach((pill) => {
+          const isMatch = pill.dataset.tool === activeTool;
+          pill.className = isMatch
+            ? 'header-tool-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition'
+            : 'header-tool-pill px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white border border-transparent transition';
+        });
+      },
+
+      switchCalculusTool(tool, autoOpenStep2 = false) {
+        AppState.activeTool = tool;
+        this.syncHeaderToolPills(AppState.activePage === 'studio' ? tool : '');
+
+        // Highlight active item in dropdown
+        document.querySelectorAll('.tool-menu-item').forEach((item) => {
+          const active = item.dataset.tool === tool;
+          item.className = active
+            ? 'tool-menu-item w-full text-left p-2.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-white transition flex items-start gap-3'
+            : 'tool-menu-item w-full text-left p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-white/[0.07] text-slate-200 transition flex items-start gap-3';
+        });
+
+        // Toggle Step 2 sub-panels
+        document.querySelectorAll('.tool-subpanel').forEach((panel) => panel.classList.add('hidden'));
+        const activePanel = document.getElementById(`toolPanel-${tool}`);
+        if (activePanel) activePanel.classList.remove('hidden');
+
+        // Update labels
+        const labels = {
+          solids3d: { tab: 'Cross-Section & 3D', btn: '3D Solids', cta: 'Configure Cross-Section & 3D Solid' },
+          area2d: { tab: 'Area & Arc Length', btn: 'Area & Arc', cta: 'Configure Riemann Sums & Arc Length' },
+          taylor2d: { tab: 'Derivatives & Taylor', btn: 'Taylor & MVT', cta: 'Configure Derivatives & Taylor Series' },
+        };
+        const cfg = labels[tool] || labels.solids3d;
+        document.getElementById('step2TabLabel').textContent = cfg.tab;
+        document.getElementById('activeToolBtnLabel').textContent = cfg.btn;
+        document.getElementById('gotoStep2Text').textContent = cfg.cta;
+
+        // Switch 3D vs 2D Stage
+        const canvas3D = document.getElementById('canvasContainer');
+        const stage2D = document.getElementById('stage2DContainer');
+        const camDock = document.getElementById('cameraDockBar');
+        const legendPill = document.getElementById('viewportLegendPill');
+
+        if (tool === 'solids3d') {
+          canvas3D.classList.remove('hidden');
+          stage2D.classList.add('hidden');
+          camDock.classList.remove('hidden');
+          legendPill.innerHTML = `
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>f(x)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>g(x)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Slice x₀</span>
+          `;
+          if (AppState.activePage === 'studio') {
+            requestAnimationFrame(() => {
+              SceneManager.handleResize();
+              SceneManager.rebuildSolid(false);
+            });
+          }
+        } else {
+          canvas3D.classList.add('hidden');
+          stage2D.classList.remove('hidden');
+          camDock.classList.add('hidden');
+          legendPill.innerHTML =
+            tool === 'area2d'
+              ? `<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>f(x)</span>
+                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>g(x)</span>
+                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Riemann</span>`
+              : `<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>f(x)</span>
+                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-400"></span>Taylor Pₙ(x)</span>
+                 <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Tangent</span>`;
+          if (AppState.activePage === 'studio') {
+            requestAnimationFrame(() => this.renderMain2DStage());
+          }
+        }
+
+        if (autoOpenStep2) {
+          this.switchSidebarTab('shape');
+        }
+        this.updateMathHUD();
+      },
+
+      switchSidebarTab(tabName) {
+        const regTab = document.getElementById('tab-region');
+        const shpTab = document.getElementById('tab-shape');
+        if (tabName === 'region') {
+          regTab.classList.remove('hidden');
+          shpTab.classList.add('hidden');
+        } else {
+          regTab.classList.add('hidden');
+          shpTab.classList.remove('hidden');
+        }
+
+        document.querySelectorAll('.studio-tab').forEach((btn) => {
+          const active = btn.dataset.tab === tabName;
+          btn.className = active
+            ? 'studio-tab py-2 px-3 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition flex items-center justify-center gap-1.5'
+            : 'studio-tab py-2 px-3 rounded-xl text-xs font-medium bg-white/[0.03] hover:bg-white/[0.07] text-slate-400 border border-white/[0.06] transition flex items-center justify-center gap-1.5';
+        });
+      },
+
+      bindNavigationEvents() {
         document.getElementById('brandHomeBtn').addEventListener('click', () => this.showHomePage());
         document.getElementById('navHomeBtn').addEventListener('click', () => this.showHomePage());
+
         document.getElementById('heroLaunchStudioBtn').addEventListener('click', () => {
           this.showStudioWorkspace();
           this.switchCalculusTool('solids3d', false);
@@ -2366,63 +2598,52 @@
 
         document.querySelectorAll('[data-launch-tool]').forEach((el) => {
           el.addEventListener('click', () => {
+            const tool = el.dataset.launchTool || 'solids3d';
             this.showStudioWorkspace();
-            this.switchCalculusTool(el.dataset.launchTool, true);
+            this.switchCalculusTool(tool, true);
           });
         });
 
-        document.querySelectorAll('[data-launch-preset]').forEach((el) => {
-          el.addEventListener('click', () => {
-            const presetKey = el.dataset.launchPreset;
-            const targetTool = el.dataset.presetTool || 'solids3d';
+        document.querySelectorAll('[data-launch-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const presetKey = btn.dataset.launchPreset;
+            const targetTool = btn.dataset.presetTool || 'solids3d';
+            this.loadPreset(presetKey, false);
             this.showStudioWorkspace();
-            this.loadPreset(presetKey);
-            this.switchCalculusTool(targetTool, false);
+            this.switchCalculusTool(targetTool, true);
           });
         });
 
-        // Step 1 / Step 2 Tab Switching
-        const switchTab = (targetTab) => {
-          document.querySelectorAll('.studio-tab').forEach((btn) => {
-            const isActive = btn.dataset.tab === targetTab;
-            btn.className = isActive
-              ? 'studio-tab py-2 px-3 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition flex items-center justify-center gap-1.5'
-              : 'studio-tab py-2 px-3 rounded-xl text-xs font-medium bg-white/[0.03] hover:bg-white/[0.07] text-slate-400 border border-white/[0.06] transition flex items-center justify-center gap-1.5';
+        // Header quick tool pills
+        document.querySelectorAll('.header-tool-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            this.showStudioWorkspace();
+            this.switchCalculusTool(pill.dataset.tool, true);
           });
-          document.getElementById('tab-region').classList.toggle('hidden', targetTab !== 'region');
-          document.getElementById('tab-shape').classList.toggle('hidden', targetTab !== 'shape');
-        };
-
-        document.querySelectorAll('.studio-tab').forEach((btn) => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        document.querySelectorAll('.goto-tab-btn').forEach((btn) => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.gotoTab));
-        });
-
-        // Calc Tools Dropdown Menu
-        const calcToolsBtn = document.getElementById('calcToolsMenuBtn');
-        const calcToolsMenu = document.getElementById('calcToolsDropdown');
-        calcToolsBtn.addEventListener('click', (e) => {
+        // Dropdown Menu Toggle
+        const menuBtn = document.getElementById('calcToolsMenuBtn');
+        const dropdown = document.getElementById('calcToolsDropdown');
+        menuBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          calcToolsMenu.classList.toggle('hidden');
+          dropdown.classList.toggle('hidden');
         });
         document.addEventListener('click', (e) => {
-          if (!calcToolsMenu.contains(e.target) && !calcToolsBtn.contains(e.target)) {
-            calcToolsMenu.classList.add('hidden');
+          if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) {
+            dropdown.classList.add('hidden');
           }
         });
 
-        document.querySelectorAll('[data-tool]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            calcToolsMenu.classList.add('hidden');
+        document.querySelectorAll('.tool-menu-item').forEach((item) => {
+          item.addEventListener('click', () => {
+            dropdown.classList.add('hidden');
             this.showStudioWorkspace();
-            this.switchCalculusTool(btn.dataset.tool, true);
+            this.switchCalculusTool(item.dataset.tool, true);
           });
         });
 
-        // Quick Overlays in Dropdown
+        // Quick Overlays & Animations in Dropdown
         document.getElementById('menuToggleCentroidBtn').addEventListener('click', () => {
           AppState.showCentroid = !AppState.showCentroid;
           this.syncOverlayButtons();
@@ -2430,76 +2651,91 @@
         });
 
         document.getElementById('menuToggleSweepBtn').addEventListener('click', () => {
-          AppState.isSweeping = !AppState.isSweeping;
-          if (AppState.isSweeping) AppState.showInspector = true;
-          this.syncOverlayButtons();
-          SceneManager.rebuildInspector();
+          this.toggleSliceSweep();
         });
 
-        // Presets in Sidebar
+        document.getElementById('menuToggleRevolveBtn').addEventListener('click', () => {
+          this.showStudioWorkspace();
+          this.switchCalculusTool('solids3d', true);
+          this.toggleRevolveSweep();
+        });
+
+        document.getElementById('menuToggleRiemannSweepBtn').addEventListener('click', () => {
+          this.showStudioWorkspace();
+          this.switchCalculusTool('area2d', true);
+          this.toggleRiemannSweep();
+        });
+
+        document.getElementById('menuToggleTaylorDegSweepBtn').addEventListener('click', () => {
+          this.showStudioWorkspace();
+          this.switchCalculusTool('taylor2d', true);
+          this.toggleTaylorDegSweep();
+        });
+
+        // Animation Speed Controls (synced across dropdown & all 3 labs)
+        document.querySelectorAll('.anim-speed-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            AppState.animSpeed = parseFloat(btn.dataset.animSpeed) || 1;
+            this.syncOverlayButtons();
+          });
+        });
+      },
+
+      bindStudioEvents() {
+        // Sidebar Tabs
+        document.querySelectorAll('.studio-tab').forEach((btn) => {
+          btn.addEventListener('click', () => this.switchSidebarTab(btn.dataset.tab));
+        });
+        document.querySelectorAll('.goto-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => this.switchSidebarTab(btn.dataset.gotoTab));
+        });
+
+        // Quick Presets in Tab 1
         document.querySelectorAll('.preset-btn').forEach((btn) => {
-          btn.addEventListener('click', () => this.loadPreset(btn.dataset.preset));
+          btn.addEventListener('click', () => this.loadPreset(btn.dataset.preset, true));
         });
 
-        // Equations & Bounds Inputs
-        ['fxInput', 'gxInput'].forEach((id) => {
-          document.getElementById(id).addEventListener('input', () => {
-            clearTimeout(this.debounceTimer);
-            this.debounceTimer = setTimeout(() => {
-              this.recomputeAndRender(true, true);
-            }, 180);
-          });
-        });
+        // Curves & Bounds Inputs
+        let debounceTimer = null;
+        const scheduleRecompute = (detectRoots = true) => {
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(() => this.recomputeAndRender(true, detectRoots), 120);
+        };
 
-        ['boundAInput', 'boundBInput'].forEach((id) => {
-          document.getElementById(id).addEventListener('input', () => {
-            this.setAutoBoundsMode(false);
-            clearTimeout(this.debounceTimer);
-            this.debounceTimer = setTimeout(() => {
-              this.recomputeAndRender(true, false);
-            }, 180);
-          });
+        document.getElementById('fxInput').addEventListener('input', () => scheduleRecompute(true));
+        document.getElementById('gxInput').addEventListener('input', () => scheduleRecompute(true));
+        document.getElementById('boundAInput').addEventListener('input', () => {
+          AppState.autoBounds = false;
+          this.updateAutoBoundsButton();
+          scheduleRecompute(false);
         });
-
-        document.getElementById('autoBoundsBtn').addEventListener('click', () => {
-          this.setAutoBoundsMode(!AppState.autoBounds);
-          if (AppState.autoBounds) {
-            this.recomputeAndRender(true, true);
-          }
+        document.getElementById('boundBInput').addEventListener('input', () => {
+          AppState.autoBounds = false;
+          this.updateAutoBoundsButton();
+          scheduleRecompute(false);
         });
 
         document.getElementById('swapCurvesBtn').addEventListener('click', () => {
-          const fxEl = document.getElementById('fxInput');
-          const gxEl = document.getElementById('gxInput');
-          const tmp = fxEl.value;
-          fxEl.value = gxEl.value;
-          gxEl.value = tmp;
-          this.recomputeAndRender(false, false);
+          const fEl = document.getElementById('fxInput');
+          const gEl = document.getElementById('gxInput');
+          const tmp = fEl.value;
+          fEl.value = gEl.value;
+          gEl.value = tmp;
+          this.recomputeAndRender(true, true);
         });
 
-        // Shape & Revolution Buttons
+        document.getElementById('autoBoundsBtn').addEventListener('click', () => {
+          AppState.autoBounds = !AppState.autoBounds;
+          this.updateAutoBoundsButton();
+          this.recomputeAndRender(true, AppState.autoBounds);
+        });
+
+        // Shape Selection Buttons
         document.querySelectorAll('.shape-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            this.selectShape(btn.dataset.shape, true);
-          });
+          btn.addEventListener('click', () => this.selectShape(btn.dataset.shape, true));
         });
 
-        // Axis of Revolution Input & Quick Preset Buttons
-        document.getElementById('axisYInput').addEventListener('input', () => {
-          clearTimeout(this.debounceTimer);
-          this.debounceTimer = setTimeout(() => {
-            this.recomputeAndRender(true, false);
-          }, 150);
-        });
-
-        document.querySelectorAll('.axis-preset-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            document.getElementById('axisYInput').value = btn.dataset.axisPreset;
-            this.recomputeAndRender(true, false);
-          });
-        });
-
-        // Rectangle Ratio Slider
+        // Rectangle Ratio
         document.getElementById('rectRatioSlider').addEventListener('input', (e) => {
           AppState.rectRatio = parseFloat(e.target.value);
           document.getElementById('rectRatioVal').textContent = `${AppState.rectRatio.toFixed(2)}×`;
@@ -2507,21 +2743,42 @@
           this.updateMathHUD();
         });
 
-        // Render Mode Buttons
+        // Axis of Revolution Input & Presets
+        document.getElementById('axisYInput').addEventListener('input', () => {
+          this.recomputeAndRender(true, false);
+        });
+        document.querySelectorAll('.axis-preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('axisYInput').value = btn.dataset.axisPreset;
+            this.recomputeAndRender(true, false);
+          });
+        });
+
+        // Revolution Sweep Angle Slider (5° - 360°)
+        document.getElementById('revolveAngleSlider').addEventListener('input', (e) => {
+          const deg = parseInt(e.target.value, 10);
+          AppState.revolveAngle = (deg * Math.PI) / 180;
+          AppState.revolveHoldTimer = 0;
+          document.getElementById('revolveAngleVal').textContent = `${deg}°`;
+          SceneManager.rebuildSolid(false);
+          this.updateMathHUD();
+        });
+
+        // Render Modes
         document.querySelectorAll('.render-mode-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             AppState.renderMode = btn.dataset.mode;
             document.querySelectorAll('.render-mode-btn').forEach((b) => {
               const active = b.dataset.mode === AppState.renderMode;
               b.className = active
-                ? 'render-mode-btn py-2 px-2 rounded-xl text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition'
-                : 'render-mode-btn py-2 px-2 rounded-xl text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition';
+                ? 'render-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition'
+                : 'render-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/[0.08] transition';
             });
             SceneManager.rebuildSolid(false);
           });
         });
 
-        // Partition Slices & Opacity Sliders
+        // Slice Count & Opacity
         document.getElementById('sliceCountSlider').addEventListener('input', (e) => {
           AppState.sliceCount = parseInt(e.target.value, 10);
           document.getElementById('sliceCountVal').textContent = AppState.sliceCount;
@@ -2534,7 +2791,7 @@
           SceneManager.rebuildSolid(false);
         });
 
-        // Slice Inspector Controls
+        // Cross-Section Inspector Slider & Buttons
         document.getElementById('inspectorSlider').addEventListener('input', (e) => {
           AppState.inspectorT = parseFloat(e.target.value);
           document.getElementById('taylorX0Slider').value = AppState.inspectorT;
@@ -2558,10 +2815,11 @@
         });
 
         document.getElementById('toggleSweepBtn').addEventListener('click', () => {
-          AppState.isSweeping = !AppState.isSweeping;
-          if (AppState.isSweeping) AppState.showInspector = true;
-          this.syncOverlayButtons();
-          SceneManager.rebuildInspector();
+          this.toggleSliceSweep();
+        });
+
+        document.getElementById('toggleRevolveBtn').addEventListener('click', () => {
+          this.toggleRevolveSweep();
         });
 
         // Lab 2 (Area, Riemann, Arc Length) Controls
@@ -2581,6 +2839,7 @@
 
         document.getElementById('area2dNSlider').addEventListener('input', (e) => {
           AppState.area2dN = parseInt(e.target.value, 10);
+          AppState.riemannNFloat = AppState.area2dN;
           document.getElementById('area2dNVal').textContent = AppState.area2dN;
           this.updateMathHUD();
           this.renderMain2DStage();
@@ -2598,6 +2857,14 @@
           this.renderMain2DStage();
         });
 
+        document.getElementById('toggleAreaSweepBtn').addEventListener('click', () => {
+          this.toggleSliceSweep();
+        });
+
+        document.getElementById('toggleRiemannSweepBtn').addEventListener('click', () => {
+          this.toggleRiemannSweep();
+        });
+
         // Lab 3 (Derivatives, Taylor, MVT) Controls
         document.getElementById('taylorX0Slider').addEventListener('input', (e) => {
           AppState.inspectorT = parseFloat(e.target.value);
@@ -2609,6 +2876,7 @@
 
         document.getElementById('taylorDegreeSlider').addEventListener('input', (e) => {
           AppState.taylorDegree = parseInt(e.target.value, 10);
+          AppState.taylorDegFloat = AppState.taylorDegree;
           document.getElementById('taylorDegreeVal').textContent = `n = ${AppState.taylorDegree}`;
           this.updateMathHUD();
           this.renderMain2DStage();
@@ -2632,47 +2900,17 @@
           this.renderMain2DStage();
         });
 
-        // Interactive 2D Stage Scrubbing (drag to move x₀)
-        const main2DCanvas = document.getElementById('main2DCanvas');
-        let isDragging2D = false;
-        const scrub2DFromPointer = (clientX) => {
-          const rect = main2DCanvas.getBoundingClientRect();
-          if (rect.width <= 0) return;
-          const pad = 48;
-          const norm = Math.max(0, Math.min(1, (clientX - rect.left - pad) / Math.max(1, rect.width - 2 * pad)));
-          AppState.inspectorT = norm;
-          document.getElementById('inspectorSlider').value = norm;
-          document.getElementById('taylorX0Slider').value = norm;
-          this.updateMathHUD();
-          this.renderMain2DStage();
-          this.renderBasePreview();
-        };
-
-        main2DCanvas.addEventListener('pointerdown', (e) => {
-          isDragging2D = true;
-          scrub2DFromPointer(e.clientX);
-        });
-        window.addEventListener('pointermove', (e) => {
-          if (isDragging2D && AppState.activePage === 'studio') {
-            scrub2DFromPointer(e.clientX);
-          }
-        });
-        window.addEventListener('pointerup', () => {
-          isDragging2D = false;
+        document.getElementById('toggleTaylorX0SweepBtn').addEventListener('click', () => {
+          this.toggleSliceSweep();
         });
 
-        // HUD Collapse & Camera Controls
-        document.getElementById('toggleHudBtn').addEventListener('click', () => {
-          const body = document.getElementById('hudBody');
-          const btn = document.getElementById('toggleHudBtn');
-          const isHidden = body.classList.toggle('hidden');
-          btn.textContent = isHidden ? 'Show' : 'Hide';
+        document.getElementById('toggleTaylorDegSweepBtn').addEventListener('click', () => {
+          this.toggleTaylorDegSweep();
         });
 
+        // Camera Dock Controls
         document.querySelectorAll('.cam-preset-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            SceneManager.setCameraPreset(btn.dataset.cam);
-          });
+          btn.addEventListener('click', () => SceneManager.setCameraPreset(btn.dataset.cam));
         });
 
         document.getElementById('toggleAxesBtn').addEventListener('click', () => {
@@ -2682,61 +2920,88 @@
           btn.className = AppState.showAxes
             ? 'px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 transition whitespace-nowrap'
             : 'px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-white/[0.05] text-slate-400 border border-white/10 transition whitespace-nowrap';
-          if (SceneManager.axesGroup) SceneManager.axesGroup.visible = AppState.showAxes;
+          SceneManager.buildAxes(SceneManager.boundingRadius);
         });
 
-        window.addEventListener('resize', () => {
+        // Interactive 2D Canvas Drag Scrubbing for x0
+        const main2DCanvas = document.getElementById('main2DCanvas');
+        let scrubbing2D = false;
+        const scrubFromEvent = (e) => {
+          const rect = main2DCanvas.getBoundingClientRect();
+          const padL = 54;
+          const padR = 28;
+          const plotW = Math.max(10, rect.width - padL - padR);
+          const t = Math.max(0, Math.min(1, (e.clientX - rect.left - padL) / plotW));
+          AppState.inspectorT = t;
+          document.getElementById('inspectorSlider').value = t;
+          document.getElementById('taylorX0Slider').value = t;
+          this.updateMathHUD();
+          this.renderMain2DStage();
           this.renderBasePreview();
-          if (AppState.activePage === 'studio' && AppState.activeTool !== 'solids3d') {
-            this.renderMain2DStage();
+        };
+
+        main2DCanvas.addEventListener('pointerdown', (e) => {
+          scrubbing2D = true;
+          main2DCanvas.setPointerCapture(e.pointerId);
+          scrubFromEvent(e);
+        });
+        main2DCanvas.addEventListener('pointermove', (e) => {
+          if (scrubbing2D) scrubFromEvent(e);
+        });
+        main2DCanvas.addEventListener('pointerup', (e) => {
+          scrubbing2D = false;
+          try {
+            main2DCanvas.releasePointerCapture(e.pointerId);
+          } catch {
+            // Ignore
           }
         });
+      },
 
-        // Boot sequence: initialize state & start on Home Page
-        this.selectShape('square', false);
+      toggleSliceSweep() {
+        AppState.isSweeping = !AppState.isSweeping;
+        if (AppState.isSweeping) AppState.showInspector = true;
         this.syncOverlayButtons();
-        this.switchCalculusTool('solids3d', false);
-        this.recomputeAndRender(true, true);
-        this.showHomePage();
+        if (AppState.activeTool === 'solids3d') SceneManager.rebuildInspector();
+        else this.renderMain2DStage();
       },
 
-      showHomePage() {
-        AppState.activePage = 'home';
-        const homeEl = document.getElementById('homePageView');
-        const studioEl = document.getElementById('studioWorkspaceView');
-
-        homeEl.classList.remove('hidden');
-        studioEl.classList.remove('flex');
-        studioEl.classList.add('hidden');
-
-        document.getElementById('navHomeBtn').className =
-          'px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition flex items-center gap-1.5';
-
-        document.querySelectorAll('.header-tool-pill').forEach((pill) => {
-          pill.className =
-            'header-tool-pill px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white border border-transparent transition';
-        });
-      },
-
-      showStudioWorkspace() {
-        AppState.activePage = 'studio';
-        const homeEl = document.getElementById('homePageView');
-        const studioEl = document.getElementById('studioWorkspaceView');
-
-        homeEl.classList.add('hidden');
-        studioEl.classList.remove('hidden');
-        studioEl.classList.add('flex');
-
-        document.getElementById('navHomeBtn').className =
-          'px-3 py-1.5 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 hover:text-white border border-white/10 transition flex items-center gap-1.5';
-
-        requestAnimationFrame(() => {
-          SceneManager.onResize();
-          this.renderBasePreview();
-          if (AppState.activeTool !== 'solids3d') {
-            this.renderMain2DStage();
+      toggleRevolveSweep() {
+        AppState.isRevolving = !AppState.isRevolving;
+        if (AppState.isRevolving) {
+          if (!GeometryBuilder.isRevolutionShape(AppState.shape) && AppState.shape !== 'shell') {
+            const gxClean = (AppState.gxRaw || '').trim();
+            const targetRevShape = gxClean === '0' || gxClean === '' ? 'disc' : 'washer';
+            this.selectShape(targetRevShape, false);
           }
-        });
+          if (AppState.revolveAngle >= Math.PI * 2 - 0.05) {
+            AppState.revolveAngle = 0.08;
+          }
+          AppState.revolveHoldTimer = 0;
+        } else {
+          AppState.revolveAngle = Math.PI * 2;
+          document.getElementById('revolveAngleSlider').value = 360;
+          document.getElementById('revolveAngleVal').textContent = '360°';
+        }
+        this.syncOverlayButtons();
+        SceneManager.rebuildSolid(false);
+        this.updateMathHUD();
+      },
+
+      toggleRiemannSweep() {
+        AppState.isRiemannSweeping = !AppState.isRiemannSweeping;
+        if (AppState.isRiemannSweeping) {
+          AppState.riemannNFloat = AppState.area2dN;
+        }
+        this.syncOverlayButtons();
+      },
+
+      toggleTaylorDegSweep() {
+        AppState.isTaylorDegSweeping = !AppState.isTaylorDegSweeping;
+        if (AppState.isTaylorDegSweeping) {
+          AppState.taylorDegFloat = AppState.taylorDegree;
+        }
+        this.syncOverlayButtons();
       },
 
       syncOverlayButtons() {
@@ -2751,238 +3016,203 @@
 
         setToggle('toggleInspectorBtn', 'Slice', AppState.showInspector, 'bg-amber-500/20 text-amber-300 border border-amber-400/35');
         setToggle('toggleCutawayBtn', 'Cutaway', AppState.cutaway, 'bg-sky-500/20 text-sky-300 border border-sky-400/35');
-        setToggle('toggleSweepBtn', 'Sweep', AppState.isSweeping, 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35');
+        setToggle('toggleSweepBtn', 'Slice Sweep', AppState.isSweeping, 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35');
+        setToggle('toggleRevolveBtn', 'Revolve 360°', AppState.isRevolving, 'bg-violet-500/20 text-violet-300 border border-violet-400/35');
         setToggle('toggleArcChordsBtn', 'Arc Chords', AppState.showArcChords, 'bg-amber-500/20 text-amber-300 border border-amber-400/35');
         setToggle('toggleCentroidBtn', 'Centroid', AppState.showCentroid, 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35');
+        setToggle('toggleAreaSweepBtn', 'x₀ Sweep', AppState.isSweeping, 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35');
+        setToggle('toggleRiemannSweepBtn', 'n-Sweep', AppState.isRiemannSweeping, 'bg-sky-500/20 text-sky-300 border border-sky-400/35');
         setToggle('toggleTangentBtn', 'Tangent', AppState.showTangent, 'bg-amber-500/20 text-amber-300 border border-amber-400/35');
         setToggle('toggleNormalBtn', 'Normal', AppState.showNormal, 'bg-sky-500/20 text-sky-300 border border-sky-400/35');
         setToggle('toggleMvtBtn', 'MVT', AppState.showMvt, 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35');
+        setToggle('toggleTaylorX0SweepBtn', 'x₀ Sweep', AppState.isSweeping, 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35');
+        setToggle('toggleTaylorDegSweepBtn', 'Degree n Sweep', AppState.isTaylorDegSweeping, 'bg-violet-500/20 text-violet-300 border border-violet-400/35');
 
-        document.getElementById('menuCentroidState').textContent = AppState.showCentroid ? 'ON' : 'OFF';
-        document.getElementById('menuCentroidState').className = `font-mono text-[10px] ${AppState.showCentroid ? 'text-emerald-400' : 'text-slate-400'}`;
-        document.getElementById('menuSweepState').textContent = AppState.isSweeping ? 'ON' : 'OFF';
-        document.getElementById('menuSweepState').className = `font-mono text-[10px] ${AppState.isSweeping ? 'text-emerald-400' : 'text-slate-400'}`;
+        const syncMenuPill = (id, state, activeColor = 'text-emerald-400') => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = state ? 'ON' : 'OFF';
+          el.className = `font-mono text-[10px] ${state ? activeColor : 'text-slate-400'}`;
+        };
+
+        syncMenuPill('menuCentroidState', AppState.showCentroid, 'text-emerald-400');
+        syncMenuPill('menuSweepState', AppState.isSweeping, 'text-emerald-400');
+        syncMenuPill('menuRevolveState', AppState.isRevolving, 'text-violet-400');
+        syncMenuPill('menuRiemannSweepState', AppState.isRiemannSweeping, 'text-sky-400');
+        syncMenuPill('menuTaylorDegSweepState', AppState.isTaylorDegSweeping, 'text-violet-400');
+
+        document.querySelectorAll('.anim-speed-btn').forEach((btn) => {
+          const isMatch = Math.abs(parseFloat(btn.dataset.animSpeed) - AppState.animSpeed) < 0.01;
+          btn.className = isMatch
+            ? 'anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-sky-500/25 text-sky-300 border border-sky-400/35 transition'
+            : 'anim-speed-btn px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.05] text-slate-400 hover:text-white transition';
+        });
       },
 
-      setAutoBoundsMode(enabled) {
-        AppState.autoBounds = enabled;
+      updateAutoBoundsButton() {
         const btn = document.getElementById('autoBoundsBtn');
-        btn.textContent = `Auto-Intersections: ${enabled ? 'ON' : 'OFF'}`;
-        btn.className = enabled
+        btn.textContent = `Auto-Intersections: ${AppState.autoBounds ? 'ON' : 'OFF'}`;
+        btn.className = AppState.autoBounds
           ? 'px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 transition'
           : 'px-2.5 py-1 rounded-lg text-[10px] font-mono font-medium bg-white/[0.05] text-slate-400 border border-white/10 transition';
       },
 
-      loadPreset(presetKey) {
-        const preset = PRESETS[presetKey];
-        if (!preset) return;
+      loadPreset(key, rebuild = true) {
+        const p = PRESETS[key];
+        if (!p) return;
+        document.getElementById('fxInput').value = p.fx;
+        document.getElementById('gxInput').value = p.gx;
+        document.getElementById('boundAInput').value = p.a;
+        document.getElementById('boundBInput').value = p.b;
+        document.getElementById('axisYInput').value = p.axisY;
+        AppState.rectRatio = p.rectRatio;
+        document.getElementById('rectRatioSlider').value = p.rectRatio;
+        document.getElementById('rectRatioVal').textContent = `${p.rectRatio.toFixed(2)}×`;
+        AppState.savedGxForWasher = p.gx;
 
-        document.getElementById('fxInput').value = preset.fx;
-        document.getElementById('gxInput').value = preset.gx;
-        AppState.savedGxForWasher = preset.gx;
-        document.getElementById('boundAInput').value = preset.a;
-        document.getElementById('boundBInput').value = preset.b;
-        document.getElementById('axisYInput').value = preset.axisY || '0';
-
-        this.setAutoBoundsMode(true);
-
-        AppState.rectRatio = preset.rectRatio;
-        document.getElementById('rectRatioSlider').value = preset.rectRatio;
-        document.getElementById('rectRatioVal').textContent = `${preset.rectRatio.toFixed(2)}×`;
-
-        this.selectShape(preset.shape, false);
-        this.recomputeAndRender(true, true);
-      },
-
-      switchCalculusTool(toolKey, autoJumpToStep2 = false) {
-        AppState.activeTool = toolKey;
-
-        const toolTitles = {
-          solids3d: '3D Solids Lab',
-          area2d: 'Area & Arc Lab',
-          taylor2d: 'Derivatives Lab',
-        };
-        const step2Labels = {
-          solids3d: 'Cross-Section & 3D',
-          area2d: 'Riemann & Arc Length',
-          taylor2d: 'Taylor & Derivatives',
-        };
-        const legendHtml = {
-          solids3d:
-            '<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>f(x)</span><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>g(x)</span><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Slice x₀</span>',
-          area2d:
-            '<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Riemann</span><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Arc &amp; Centroid</span>',
-          taylor2d:
-            '<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Tangent</span><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-400"></span>Taylor Pₙ</span><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>MVT</span>',
-        };
-
-        document.getElementById('activeToolBtnLabel').textContent = toolTitles[toolKey] || 'Calc Tools';
-        document.getElementById('step2TabLabel').textContent = step2Labels[toolKey] || 'Tools';
-        document.getElementById('gotoStep2Text').textContent = `Configure ${step2Labels[toolKey]}`;
-        document.getElementById('viewportLegendPill').innerHTML = legendHtml[toolKey] || legendHtml.solids3d;
-
-        document.querySelectorAll('.header-tool-pill').forEach((pill) => {
-          const active = AppState.activePage === 'studio' && pill.dataset.tool === toolKey;
-          pill.className = active
-            ? 'header-tool-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/35 transition'
-            : 'header-tool-pill px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white border border-transparent transition';
-        });
-
-        document.querySelectorAll('.tool-menu-item').forEach((item) => {
-          const active = item.dataset.tool === toolKey;
-          item.className = active
-            ? 'tool-menu-item w-full text-left p-2.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-white transition flex items-start gap-3'
-            : 'tool-menu-item w-full text-left p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-white/[0.07] text-slate-200 transition flex items-start gap-3';
-        });
-
-        document.querySelectorAll('.tool-subpanel').forEach((panel) => {
-          panel.classList.toggle('hidden', panel.id !== `toolPanel-${toolKey}`);
-        });
-
-        const is2DStage = toolKey === 'area2d' || toolKey === 'taylor2d';
-        document.getElementById('canvasContainer').classList.toggle('hidden', is2DStage);
-        document.getElementById('stage2DContainer').classList.toggle('hidden', !is2DStage);
-        document.getElementById('cameraDockBar').classList.toggle('hidden', is2DStage);
-
-        if (autoJumpToStep2) {
-          const step2TabBtn = document.querySelector('.studio-tab[data-tab="shape"]');
-          if (step2TabBtn) step2TabBtn.click();
-        }
-
-        this.recomputeAndRender(true, false);
-        if (!is2DStage && AppState.activePage === 'studio') {
-          requestAnimationFrame(() => SceneManager.onResize());
+        this.selectShape(p.shape, false);
+        this.recomputeAndRender(true, AppState.autoBounds);
+        if (rebuild && AppState.activePage === 'studio') {
+          SceneManager.rebuildSolid(true);
         }
       },
 
-      selectShape(shapeKey, triggerRender = true) {
+      selectShape(shape, rebuild = true) {
         const prevShape = AppState.shape;
-        AppState.shape = shapeKey;
+        AppState.shape = shape;
 
-        const gxInputEl = document.getElementById('gxInput');
-        if (shapeKey === 'disc') {
-          if (prevShape !== 'disc') AppState.savedGxForWasher = gxInputEl.value;
-          gxInputEl.value = document.getElementById('axisYInput').value || '0';
-          gxInputEl.disabled = true;
-          gxInputEl.classList.add('opacity-50');
-        } else {
-          if (prevShape === 'disc') gxInputEl.value = AppState.savedGxForWasher;
-          gxInputEl.disabled = false;
-          gxInputEl.classList.remove('opacity-50');
+        // Smart Disc <-> Washer g(x) syncing
+        const gxInput = document.getElementById('gxInput');
+        if (shape === 'disc') {
+          const currGx = gxInput.value.trim();
+          if (currGx !== '0' && currGx !== '') {
+            AppState.savedGxForWasher = currGx;
+          }
+          gxInput.value = '0';
+        } else if (prevShape === 'disc' && shape === 'washer') {
+          if (gxInput.value.trim() === '0' && AppState.savedGxForWasher && AppState.savedGxForWasher !== '0') {
+            gxInput.value = AppState.savedGxForWasher;
+          }
         }
 
         document.querySelectorAll('.shape-btn').forEach((btn) => {
-          const active = btn.dataset.shape === shapeKey;
+          const active = btn.dataset.shape === shape;
           btn.className = active
-            ? `shape-btn ${btn.dataset.shape === 'rectangle' ? 'col-span-2 flex items-center justify-between' : ''} p-2.5 rounded-xl text-left bg-sky-500/20 text-sky-200 border border-sky-400/45 transition`
-            : `shape-btn ${btn.dataset.shape === 'rectangle' ? 'col-span-2 flex items-center justify-between' : ''} p-2.5 rounded-xl text-left bg-white/[0.03] hover:bg-white/[0.07] text-slate-300 border border-white/[0.07] transition`;
+            ? `${btn.dataset.shape === 'rectangle' ? 'col-span-2 flex items-center justify-between ' : ''}shape-btn p-2.5 rounded-xl text-left bg-sky-500/20 text-white border border-sky-400/45 shadow-sm transition`
+            : `${btn.dataset.shape === 'rectangle' ? 'col-span-2 flex items-center justify-between ' : ''}shape-btn p-2.5 rounded-xl text-left bg-white/[0.03] hover:bg-white/[0.07] text-slate-300 border border-white/[0.07] transition`;
         });
 
-        document.getElementById('rectRatioWrap').classList.toggle('hidden', shapeKey !== 'rectangle');
-        const isRevOrShell = GeometryBuilder.isRevolutionShape(shapeKey) || shapeKey === 'shell';
-        document.getElementById('axisYWrap').classList.toggle('hidden', !isRevOrShell);
+        document.getElementById('rectRatioWrap').classList.toggle('hidden', shape !== 'rectangle');
+        const isRev = GeometryBuilder.isRevolutionShape(shape) || shape === 'shell';
+        document.getElementById('axisYWrap').classList.toggle('hidden', !isRev);
 
-        if (shapeKey === 'shell') {
-          document.getElementById('axisYLabel').textContent = 'Vertical Axis x = c';
+        const axisLabel = document.getElementById('axisYLabel');
+        if (shape === 'shell') {
+          axisLabel.textContent = 'Vertical Axis x = c';
         } else {
-          document.getElementById('axisYLabel').textContent = 'Horizontal Axis y = c';
+          axisLabel.textContent = 'Horizontal Axis y = c';
         }
 
-        if (triggerRender) {
-          this.recomputeAndRender(true, false);
+        if (rebuild) {
+          this.recomputeAndRender(false, false);
         }
       },
 
-      recomputeAndRender(autoFrame = false, detectIntersections = false) {
-        try {
-          const fxStr = document.getElementById('fxInput').value;
-          const axisStr = document.getElementById('axisYInput').value;
-          if (AppState.shape === 'disc') {
-            document.getElementById('gxInput').value = axisStr;
-          }
-          const gxStr = document.getElementById('gxInput').value;
+      recomputeAndRender(autoFrame = false, detectRoots = true) {
+        const alertBox = document.getElementById('mathAlertBox');
+        AppState.fxRaw = document.getElementById('fxInput').value.trim();
+        AppState.gxRaw = document.getElementById('gxInput').value.trim();
+        AppState.axisYRaw = document.getElementById('axisYInput').value.trim();
 
-          const { fComp, gComp, fDerivComp, fDerivStr } = MathEngine.compileEquations(fxStr, gxStr);
-          AppState.fxRaw = fxStr;
-          AppState.gxRaw = gxStr;
-          AppState.fxCompiled = fComp;
-          AppState.gxCompiled = gComp;
-          AppState.fxDerivCompiled = fDerivComp;
-          AppState.fxDerivStr = fDerivStr;
+        const compiled = MathEngine.compileExpressions();
+        if (!compiled.ok) {
+          alertBox.textContent = compiled.error;
+          alertBox.classList.remove('hidden');
+          return;
+        }
 
-          AppState.axisYRaw = axisStr;
-          AppState.axisY = MathEngine.evalConstant(axisStr, 0);
+        const axisVal = MathEngine.parseBound(AppState.axisYRaw);
+        AppState.axisY = Number.isFinite(axisVal) ? axisVal : 0;
 
-          // Auto-intersection detection
-          const { roots, intervals } = MathEngine.findIntersections(fComp, gComp);
+        if (detectRoots && AppState.autoBounds) {
+          const roots = MathEngine.findIntersections(-12, 12);
           AppState.detectedRoots = roots;
-          AppState.detectedIntervals = intervals;
 
-          if (AppState.autoBounds && detectIntersections && intervals.length > 0) {
-            AppState.activeIntervalIdx = Math.min(AppState.activeIntervalIdx, intervals.length - 1);
-            const [rA, rB] = intervals[AppState.activeIntervalIdx];
-            document.getElementById('boundAInput').value = MathEngine.formatRoot(rA);
-            document.getElementById('boundBInput').value = MathEngine.formatRoot(rB);
-          }
+          if (roots.length >= 2) {
+            const intervals = [];
+            for (let i = 0; i < roots.length - 1; i++) {
+              const rA = roots[i];
+              const rB = roots[i + 1];
+              if (rB - rA > 1e-3) {
+                const mid = 0.5 * (rA + rB);
+                const { span } = MathEngine.evalBoundedPair(mid);
+                if (span > 1e-4) {
+                  intervals.push([rA, rB]);
+                }
+              }
+            }
+            AppState.detectedIntervals = intervals;
 
-          this.renderIntervalPills();
-
-          const aVal = MathEngine.evalConstant(document.getElementById('boundAInput').value, -3);
-          const bVal = MathEngine.evalConstant(document.getElementById('boundBInput').value, 3);
-          AppState.a = aVal;
-          AppState.b = bVal;
-
-          // Validate domain at midpoint
-          const mid = 0.5 * (aVal + bVal);
-          const testF = fComp(mid);
-          const alertBox = document.getElementById('mathAlertBox');
-          if (!Number.isFinite(testF)) {
-            alertBox.textContent = `Domain Notice: f(x) is undefined at midpoint x = ${mid.toFixed(2)}. Adjust bounds [a, b].`;
-            alertBox.classList.remove('hidden');
+            if (intervals.length > 0) {
+              const idx = Math.min(AppState.activeIntervalIdx, intervals.length - 1);
+              AppState.activeIntervalIdx = idx;
+              const [ia, ib] = intervals[idx];
+              document.getElementById('boundAInput').value = String(ia);
+              document.getElementById('boundBInput').value = String(ib);
+            }
+            this.renderIntervalPills();
           } else {
-            alertBox.classList.add('hidden');
+            AppState.detectedIntervals = [];
+            this.renderIntervalPills();
           }
+        }
 
-          this.updateMathHUD();
-          this.renderBasePreview();
+        const aVal = MathEngine.parseBound(document.getElementById('boundAInput').value);
+        const bVal = MathEngine.parseBound(document.getElementById('boundBInput').value);
+        if (!Number.isFinite(aVal) || !Number.isFinite(bVal)) {
+          alertBox.textContent = 'Invalid integration bounds [a, b]. Enter numeric values or constants like pi.';
+          alertBox.classList.remove('hidden');
+          return;
+        }
 
+        alertBox.classList.add('hidden');
+        AppState.a = aVal;
+        AppState.b = bVal;
+
+        this.updateMathHUD();
+        this.renderBasePreview();
+
+        if (AppState.activePage === 'studio') {
           if (AppState.activeTool === 'solids3d') {
             SceneManager.rebuildSolid(autoFrame);
           } else {
             this.renderMain2DStage();
           }
-        } catch (err) {
-          const alertBox = document.getElementById('mathAlertBox');
-          alertBox.textContent = `Formula Error: ${err.message || 'Check expression syntax'}`;
-          alertBox.classList.remove('hidden');
         }
       },
 
       renderIntervalPills() {
         const wrap = document.getElementById('intervalSelectorWrap');
         const container = document.getElementById('intervalPills');
-        const intervals = AppState.detectedIntervals;
-
-        if (!intervals || intervals.length <= 1) {
+        if (AppState.detectedIntervals.length <= 1) {
           wrap.classList.add('hidden');
           return;
         }
-
         wrap.classList.remove('hidden');
         container.innerHTML = '';
-        intervals.forEach(([r1, r2], idx) => {
+        AppState.detectedIntervals.forEach(([ia, ib], idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           const active = idx === AppState.activeIntervalIdx;
           btn.className = active
-            ? 'px-2 py-1 rounded-lg font-mono text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-            : 'px-2 py-1 rounded-lg font-mono text-[10px] bg-white/[0.05] text-slate-300 border border-white/10 hover:bg-white/[0.1]';
-          btn.textContent = `[${MathEngine.formatRoot(r1)}, ${MathEngine.formatRoot(r2)}]`;
+            ? 'px-2 py-1 rounded-lg text-[10px] font-mono font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40'
+            : 'px-2 py-1 rounded-lg text-[10px] font-mono bg-white/[0.05] text-slate-300 border border-white/10 hover:bg-white/[0.1]';
+          btn.textContent = `[${ia}, ${ib}]`;
           btn.addEventListener('click', () => {
             AppState.activeIntervalIdx = idx;
-            this.setAutoBoundsMode(true);
-            document.getElementById('boundAInput').value = MathEngine.formatRoot(r1);
-            document.getElementById('boundBInput').value = MathEngine.formatRoot(r2);
+            document.getElementById('boundAInput').value = String(ia);
+            document.getElementById('boundBInput').value = String(ib);
+            this.renderIntervalPills();
             this.recomputeAndRender(true, false);
           });
           container.appendChild(btn);
@@ -2990,41 +3220,61 @@
       },
 
       updateMathHUD() {
-        const { a, b, shape, axisY, inspectorT, activeTool } = AppState;
+        const { a, b, shape, rectRatio, axisY, inspectorT, activeTool } = AppState;
         const lo = Math.min(a, b);
         const hi = Math.max(a, b);
         const x0 = lo + inspectorT * (hi - lo);
 
         document.getElementById('inspectorXVal').textContent = x0.toFixed(2);
         document.getElementById('taylorX0Val').textContent = x0.toFixed(2);
-        document.getElementById('hudBoundsValue').textContent = `[${MathEngine.formatRoot(lo)}, ${MathEngine.formatRoot(hi)}]`;
+        document.getElementById('hudBoundsValue').textContent = `[${lo.toFixed(2)}, ${hi.toFixed(2)}]`;
 
-        const badge = document.getElementById('hudBadge');
-        const primaryLbl = document.getElementById('hudPrimaryLabel');
-        const primaryVal = document.getElementById('hudPrimaryValue');
-        const secondaryLbl = document.getElementById('hudSecondaryLabel');
-        const secondaryVal = document.getElementById('hudSecondaryValue');
+        const m1Label = document.getElementById('hudMetric1Label');
+        const m1Val = document.getElementById('hudVolumeValue');
+        const m2Label = document.getElementById('hudMetric2Label');
+        const m2Val = document.getElementById('hudSliceAreaValue');
         const formulaBox = document.getElementById('formulaBox');
 
-        if (activeTool === 'area2d') {
-          const metrics = MathEngine.computeArea2DMetrics(lo, hi, AppState.area2dN, AppState.riemannRule);
-          const relErr =
-            Math.abs(metrics.exactArea) > 1e-6
-              ? ((metrics.riemannArea - metrics.exactArea) / metrics.exactArea) * 100
-              : 0;
+        if (activeTool === 'solids3d') {
+          const fullVol = MathEngine.computeVolume(a, b, shape, rectRatio, axisY);
+          const isRev = GeometryBuilder.isRevolutionShape(shape) || shape === 'shell';
+          const angleFrac = isRev ? AppState.revolveAngle / (Math.PI * 2) : 1;
+          const vol = fullVol * angleFrac;
+          const sliceArea = MathEngine.crossSectionArea(x0, shape, rectRatio, axisY) * angleFrac;
 
-          badge.textContent = `Riemann (${AppState.riemannRule}) · n = ${AppState.area2dN}`;
-          primaryLbl.textContent = 'Exact Bounded Area';
-          primaryVal.textContent = metrics.exactArea.toFixed(4);
-          secondaryLbl.textContent = `Riemann Approx (${relErr >= 0 ? '+' : ''}${relErr.toFixed(1)}%)`;
-          secondaryVal.textContent = metrics.riemannArea.toFixed(4);
-          formulaBox.textContent = `Area = ∫ [f(x) - g(x)] dx · Arc L(f) = ${metrics.arcF.toFixed(3)}`;
+          const deg = Math.round((AppState.revolveAngle * 180) / Math.PI);
+          m1Label.textContent = isRev && deg < 360 ? `Volume (${deg}°)` : 'Total Volume V';
+          m1Val.textContent = Number.isFinite(vol) ? vol.toFixed(4) : '0.0000';
+          m2Label.textContent = shape === 'shell' ? 'Shell 2πrh' : 'Slice A(x₀)';
+          m2Val.textContent = Number.isFinite(sliceArea) ? sliceArea.toFixed(4) : '0.0000';
+
+          const formulas = {
+            square: `V = ∫[${lo.toFixed(2)}, ${hi.toFixed(2)}] [f(x) - g(x)]² dx`,
+            semicircle: `V = (π/8) ∫[${lo.toFixed(2)}, ${hi.toFixed(2)}] [f(x) - g(x)]² dx`,
+            equilateral: `V = (√3/4) ∫[${lo.toFixed(2)}, ${hi.toFixed(2)}] [f(x) - g(x)]² dx`,
+            rightIsosceles: `V = ½ ∫[${lo.toFixed(2)}, ${hi.toFixed(2)}] [f(x) - g(x)]² dx`,
+            rectangle: `V = ${rectRatio.toFixed(2)} ∫[${lo.toFixed(2)}, ${hi.toFixed(2)}] [f(x) - g(x)]² dx`,
+            disc: `V = π ∫[${lo.toFixed(2)}, ${hi.toFixed(2)}] [f(x) - (${axisY})]² dx`,
+            washer: `V = π ∫[${lo.toFixed(2)}, ${hi.toFixed(2)}] (R(x)² - r(x)²) dx  (y = ${axisY})`,
+            shell: `V = 2π ∫[${lo.toFixed(2)}, ${hi.toFixed(2)}] |x - (${axisY})|·[f(x) - g(x)] dx`,
+          };
+          formulaBox.textContent = formulas[shape] || formulas.square;
+          return;
+        }
+
+        if (activeTool === 'area2d') {
+          const metrics = MathEngine.computeAreaAndArcMetrics(a, b, AppState.riemannRule, AppState.area2dN, axisY);
+          m1Label.textContent = 'Exact Area';
+          m1Val.textContent = metrics.exactArea.toFixed(4);
+          m2Label.textContent = `Riemann (n=${AppState.area2dN})`;
+          m2Val.textContent = metrics.riemannArea.toFixed(4);
+          formulaBox.textContent = `Area = ∫[f - g]dx = ${metrics.exactArea.toFixed(4)} · Arc L(f) = ${metrics.arcF.toFixed(4)}`;
 
           document.getElementById('riemannSummaryBox').innerHTML = `
             <div class="flex justify-between"><span>Exact Area ∫[f - g]dx:</span><span class="text-white font-semibold">${metrics.exactArea.toFixed(5)}</span></div>
             <div class="flex justify-between"><span>Riemann Sum (n=${AppState.area2dN}):</span><span class="text-sky-300 font-semibold">${metrics.riemannArea.toFixed(5)}</span></div>
-            <div class="flex justify-between"><span>Arc Length L(f):</span><span class="text-amber-300">${metrics.arcF.toFixed(5)}</span></div>
-            <div class="flex justify-between"><span>Arc Length L(g):</span><span class="text-cyan-300">${metrics.arcG.toFixed(5)}</span></div>
+            <div class="flex justify-between"><span>Sweep Area [a, ${metrics.x0.toFixed(2)}]:</span><span class="text-amber-300 font-semibold">${metrics.cumArea.toFixed(5)}</span></div>
+            <div class="flex justify-between"><span>Sweep Arc L(${metrics.x0.toFixed(2)}):</span><span class="text-amber-300">${metrics.cumArcF.toFixed(5)} / ${metrics.arcF.toFixed(4)}</span></div>
             <div class="flex justify-between"><span>Surface Area (y=${axisY}):</span><span class="text-violet-300">${metrics.surfArea.toFixed(4)}</span></div>
             <div class="flex justify-between"><span>Region Centroid (x̄, ȳ):</span><span class="text-emerald-300">(${metrics.xBar.toFixed(3)}, ${metrics.yBar.toFixed(3)})</span></div>
           `;
@@ -3032,135 +3282,90 @@
         }
 
         if (activeTool === 'taylor2d') {
-          const tm = MathEngine.computeTaylorAndMVT(lo, hi, x0, AppState.taylorDegree);
-          const pVal = tm.evalTaylor(x0);
+          const tm = MathEngine.computeTaylorAndDerivativeMetrics(a, b, x0, AppState.taylorDegree);
+          m1Label.textContent = `f'(${x0.toFixed(2)}) Slope`;
+          m1Val.textContent = Number.isFinite(tm.d1) ? tm.d1.toFixed(4) : 'undef';
+          m2Label.textContent = `P_${AppState.taylorDegree}(x₀)`;
+          m2Val.textContent = Number.isFinite(tm.y0) ? tm.y0.toFixed(4) : 'undef';
+          formulaBox.textContent = `f'(x) = ${AppState.fxDerivStr} · Curvature κ = ${tm.curvature.toFixed(4)}`;
 
-          badge.textContent = `Derivatives & Taylor P_${AppState.taylorDegree}(x)`;
-          primaryLbl.textContent = `Slope f'(${x0.toFixed(2)})`;
-          primaryVal.textContent = Number.isFinite(tm.d1) ? tm.d1.toFixed(4) : 'undef';
-          secondaryLbl.textContent = `Curvature κ(${x0.toFixed(2)})`;
-          secondaryVal.textContent = tm.curvature.toFixed(4);
-
-          formulaBox.textContent =
-            Number.isFinite(tm.y0) && Number.isFinite(tm.d1)
-              ? `Tangent: y = ${tm.y0.toFixed(2)} + (${tm.d1.toFixed(2)})(x - ${x0.toFixed(2)})`
-              : 'Tangent line undefined at x₀';
-
-          document.getElementById('symbolicDerivBox').textContent = `f'(x) = ${AppState.fxDerivStr || 'numerical'}  |  f(${x0.toFixed(2)}) = ${Number.isFinite(tm.y0) ? tm.y0.toFixed(3) : 'undef'}`;
-
-          const terms = tm.coeffs
-            .slice(0, 5)
-            .map((c, k) => {
-              if (Math.abs(c) < 1e-4) return null;
-              const cStr = c.toFixed(2);
-              if (k === 0) return cStr;
-              if (k === 1) return `${cStr}(x - ${x0.toFixed(1)})`;
-              return `${cStr}(x - ${x0.toFixed(1)})^${k}`;
-            })
-            .filter(Boolean);
-          document.getElementById('taylorPolyBox').textContent = `P_${AppState.taylorDegree}(x) ≈ ${terms.length ? terms.join(' + ') : '0'}${tm.coeffs.length > 5 ? ' + ...' : ''}`;
-          document.getElementById('mvtReadoutBox').textContent = `MVT Secant Slope: ${tm.secantSlope.toFixed(3)} · Point c ≈ ${tm.mvtC.toFixed(3)}`;
-          return;
+          document.getElementById('taylorSummaryBox').innerHTML = `
+            <div class="truncate text-emerald-300">f'(x) = ${AppState.fxDerivStr}</div>
+            <div class="flex justify-between"><span>Point (x₀, f(x₀)):</span><span class="text-white">(${x0.toFixed(2)}, ${Number.isFinite(tm.y0) ? tm.y0.toFixed(3) : '—'})</span></div>
+            <div class="flex justify-between"><span>Tangent Slope f'(x₀):</span><span class="text-amber-300">${Number.isFinite(tm.d1) ? tm.d1.toFixed(4) : '—'}</span></div>
+            <div class="flex justify-between"><span>Curvature κ(x₀):</span><span class="text-sky-300">${tm.curvature.toFixed(4)}</span></div>
+            <div class="flex justify-between"><span>MVT Point c ∈ (a,b):</span><span class="text-emerald-300">c ≈ ${tm.mvtC.toFixed(3)}</span></div>
+          `;
         }
-
-        // LAB 1 HUD: 3D Cross-Sections & Solids of Revolution
-        const vol = MathEngine.computeSolidVolume(lo, hi);
-        const areaX0 = MathEngine.crossSectionArea(x0);
-
-        const shapeNames = {
-          square: 'Known Cross-Section · Square',
-          semicircle: 'Known Cross-Section · Semicircle',
-          equilateral: 'Known Cross-Section · Equilateral △',
-          rightIsosceles: 'Known Cross-Section · Right Isosceles',
-          rectangle: `Known Cross-Section · Rectangle (${AppState.rectRatio.toFixed(2)}×)`,
-          disc: `Solid of Revolution · Disc (y = ${axisY})`,
-          washer: `Solid of Revolution · Washer (y = ${axisY})`,
-          shell: `Solid of Revolution · Shells (x = ${axisY})`,
-        };
-
-        const formulas = {
-          square: 'V = ∫ₐᵇ [f(x) - g(x)]² dx',
-          semicircle: 'V = (π/8) ∫ₐᵇ [f(x) - g(x)]² dx',
-          equilateral: 'V = (√3/4) ∫ₐᵇ [f(x) - g(x)]² dx',
-          rightIsosceles: 'V = ½ ∫ₐᵇ [f(x) - g(x)]² dx',
-          rectangle: `V = ${AppState.rectRatio.toFixed(2)} ∫ₐᵇ [f(x) - g(x)]² dx`,
-          disc: `V = π ∫ₐᵇ [f(x) - (${axisY})]² dx`,
-          washer: `V = π ∫ₐᵇ (R(x)² - r(x)²) dx`,
-          shell: `V = 2π ∫ₐᵇ |x - (${axisY})| · [f(x) - g(x)] dx`,
-        };
-
-        badge.textContent = shapeNames[shape] || '3D Solid';
-        primaryLbl.textContent = 'Exact Solid Volume';
-        primaryVal.textContent = vol.toFixed(4);
-        secondaryLbl.textContent = shape === 'shell' ? 'Shell Area 2πrh' : 'Cross-Section A(x₀)';
-        secondaryVal.textContent = areaX0.toFixed(4);
-        formulaBox.textContent = formulas[shape] || 'V = ∫ A(x) dx';
       },
 
       renderBasePreview() {
         const canvas = document.getElementById('basePreviewCanvas');
         if (!canvas) return;
         const rect = canvas.getBoundingClientRect();
-        const w = Math.max(200, Math.floor(rect.width || 300));
-        const h = Math.max(100, Math.floor(rect.height || 128));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (rect.width <= 0 || rect.height <= 0) return;
 
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
         const ctx = canvas.getContext('2d');
         ctx.scale(dpr, dpr);
+
+        const w = rect.width;
+        const h = rect.height;
         ctx.clearRect(0, 0, w, h);
 
         const lo = Math.min(AppState.a, AppState.b);
         const hi = Math.max(AppState.a, AppState.b);
-        const spanX = Math.max(0.5, hi - lo);
-        const xMin = lo - spanX * 0.15;
-        const xMax = hi + spanX * 0.15;
+        if (hi - lo <= 1e-4) return;
 
         let yMin = -1;
         let yMax = 1;
-        for (let i = 0; i <= 80; i++) {
-          const x = xMin + (i / 80) * (xMax - xMin);
-          const { y1, y2 } = MathEngine.evalBoundedPair(x);
-          yMin = Math.min(yMin, y1, y2, AppState.axisY);
-          yMax = Math.max(yMax, y1, y2, AppState.axisY);
+        const samples = 80;
+        for (let i = 0; i <= samples; i++) {
+          const x = lo + (i / samples) * (hi - lo);
+          const { f, g } = MathEngine.evalBoundedPair(x);
+          yMin = Math.min(yMin, f, g);
+          yMax = Math.max(yMax, f, g);
         }
-        const yPad = Math.max(0.5, (yMax - yMin) * 0.18);
+        const yPad = Math.max(0.5, (yMax - yMin) * 0.2);
         yMin -= yPad;
         yMax += yPad;
 
-        const toPx = (x) => ((x - xMin) / (xMax - xMin)) * w;
-        const toPy = (y) => h - ((y - yMin) / (yMax - yMin)) * h;
+        const padX = 16;
+        const padY = 12;
+        const toPx = (x) => padX + ((x - lo) / (hi - lo)) * (w - 2 * padX);
+        const toPy = (y) => h - padY - ((y - yMin) / (yMax - yMin)) * (h - 2 * padY);
 
         // Axes
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
         ctx.lineWidth = 1;
         if (yMin <= 0 && yMax >= 0) {
           ctx.beginPath();
-          ctx.moveTo(0, toPy(0));
-          ctx.lineTo(w, toPy(0));
+          ctx.moveTo(padX, toPy(0));
+          ctx.lineTo(w - padX, toPy(0));
           ctx.stroke();
         }
-        if (xMin <= 0 && xMax >= 0) {
+        if (lo <= 0 && hi >= 0) {
           ctx.beginPath();
-          ctx.moveTo(toPx(0), 0);
-          ctx.lineTo(toPx(0), h);
+          ctx.moveTo(toPx(0), padY);
+          ctx.lineTo(toPx(0), h - padY);
           ctx.stroke();
         }
 
-        // Bounded fill
-        ctx.fillStyle = 'rgba(14, 165, 233, 0.22)';
+        // Shaded enclosed region
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
         ctx.beginPath();
-        for (let i = 0; i <= 80; i++) {
-          const x = lo + (i / 80) * (hi - lo);
-          const { top } = MathEngine.evalBoundedPair(x);
-          if (i === 0) ctx.moveTo(toPx(x), toPy(top));
-          else ctx.lineTo(toPx(x), toPy(top));
+        for (let i = 0; i <= samples; i++) {
+          const x = lo + (i / samples) * (hi - lo);
+          const { f } = MathEngine.evalBoundedPair(x);
+          if (i === 0) ctx.moveTo(toPx(x), toPy(f));
+          else ctx.lineTo(toPx(x), toPy(f));
         }
-        for (let i = 80; i >= 0; i--) {
-          const x = lo + (i / 80) * (hi - lo);
-          const { bot } = MathEngine.evalBoundedPair(x);
-          ctx.lineTo(toPx(x), toPy(bot));
+        for (let i = samples; i >= 0; i--) {
+          const x = lo + (i / samples) * (hi - lo);
+          const { g } = MathEngine.evalBoundedPair(x);
+          ctx.lineTo(toPx(x), toPy(g));
         }
         ctx.closePath();
         ctx.fill();
@@ -3169,105 +3374,138 @@
         ctx.strokeStyle = '#34d399';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        for (let i = 0; i <= 100; i++) {
-          const x = xMin + (i / 100) * (xMax - xMin);
-          const y = MathEngine.evalF(x);
-          if (Number.isFinite(y)) {
-            if (i === 0) ctx.moveTo(toPx(x), toPy(y));
-            else ctx.lineTo(toPx(x), toPy(y));
-          }
+        for (let i = 0; i <= samples; i++) {
+          const x = lo + (i / samples) * (hi - lo);
+          const { f } = MathEngine.evalBoundedPair(x);
+          if (i === 0) ctx.moveTo(toPx(x), toPy(f));
+          else ctx.lineTo(toPx(x), toPy(f));
         }
         ctx.stroke();
 
         // g(x) curve
         ctx.strokeStyle = '#22d3ee';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        for (let i = 0; i <= 100; i++) {
-          const x = xMin + (i / 100) * (xMax - xMin);
-          const y = MathEngine.evalG(x);
-          if (Number.isFinite(y)) {
-            if (i === 0) ctx.moveTo(toPx(x), toPy(y));
-            else ctx.lineTo(toPx(x), toPy(y));
-          }
+        for (let i = 0; i <= samples; i++) {
+          const x = lo + (i / samples) * (hi - lo);
+          const { g } = MathEngine.evalBoundedPair(x);
+          if (i === 0) ctx.moveTo(toPx(x), toPy(g));
+          else ctx.lineTo(toPx(x), toPy(g));
         }
         ctx.stroke();
 
-        // Slice x0 indicator
+        // Inspector slice chord x0
         const x0 = lo + AppState.inspectorT * (hi - lo);
-        const { top, bot } = MathEngine.evalBoundedPair(x0);
+        const { f: f0, g: g0 } = MathEngine.evalBoundedPair(x0);
         ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(toPx(x0), toPy(top));
-        ctx.lineTo(toPx(x0), toPy(bot));
+        ctx.moveTo(toPx(x0), toPy(f0));
+        ctx.lineTo(toPx(x0), toPy(g0));
         ctx.stroke();
       },
 
       renderMain2DStage() {
         const canvas = document.getElementById('main2DCanvas');
-        if (!canvas) return;
-        const container = document.getElementById('stage2DContainer');
-        const w = Math.max(300, container.clientWidth || 640);
-        const h = Math.max(240, container.clientHeight || 480);
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (!canvas || AppState.activeTool === 'solids3d') return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
 
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
         const ctx = canvas.getContext('2d');
         ctx.scale(dpr, dpr);
+
+        const w = rect.width;
+        const h = rect.height;
         ctx.clearRect(0, 0, w, h);
 
         const lo = Math.min(AppState.a, AppState.b);
         const hi = Math.max(AppState.a, AppState.b);
-        const spanX = Math.max(0.5, hi - lo);
-        const xMin = lo - spanX * 0.25;
-        const xMax = hi + spanX * 0.25;
+        if (hi - lo <= 1e-4) return;
 
-        let yMin = -1.5;
-        let yMax = 1.5;
-        for (let i = 0; i <= 120; i++) {
-          const x = xMin + (i / 120) * (xMax - xMin);
-          const { y1, y2 } = MathEngine.evalBoundedPair(x);
-          yMin = Math.min(yMin, y1, y2);
-          yMax = Math.max(yMax, y1, y2);
+        const padL = 54;
+        const padR = 28;
+        const padT = 108;
+        const padB = 42;
+        const plotW = Math.max(20, w - padL - padR);
+        const plotH = Math.max(20, h - padT - padB);
+
+        const x0 = lo + AppState.inspectorT * (hi - lo);
+        const tm =
+          AppState.activeTool === 'taylor2d'
+            ? MathEngine.computeTaylorAndDerivativeMetrics(lo, hi, x0, AppState.taylorDegree)
+            : null;
+
+        let yMin = -1;
+        let yMax = 1;
+        const samples = 140;
+        for (let i = 0; i <= samples; i++) {
+          const x = lo + (i / samples) * (hi - lo);
+          const { f, g } = MathEngine.evalBoundedPair(x);
+          yMin = Math.min(yMin, f, g);
+          yMax = Math.max(yMax, f, g);
         }
-        const yPad = Math.max(0.8, (yMax - yMin) * 0.22);
-        yMin -= yPad;
-        yMax += yPad;
+        const ySpan = Math.max(1.5, yMax - yMin);
+        yMin -= ySpan * 0.22;
+        yMax += ySpan * 0.22;
 
-        const pad = 48;
-        const plotW = w - 2 * pad;
-        const plotH = h - 2 * pad;
-        const toPx = (x) => pad + ((x - xMin) / (xMax - xMin)) * plotW;
-        const toPy = (y) => pad + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+        const toPx = (x) => padL + ((x - lo) / (hi - lo)) * plotW;
+        const toPy = (y) => padT + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
 
-        // Coordinate Axes
+        // Coordinate Grid & Axes
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 8; i++) {
+          const gx = padL + (i / 8) * plotW;
+          ctx.beginPath();
+          ctx.moveTo(gx, padT);
+          ctx.lineTo(gx, padT + plotH);
+          ctx.stroke();
+        }
+        for (let j = 0; j <= 6; j++) {
+          const gy = padT + (j / 6) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padL, gy);
+          ctx.lineTo(padL + plotW, gy);
+          ctx.stroke();
+        }
+
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.4;
         if (yMin <= 0 && yMax >= 0) {
           ctx.beginPath();
-          ctx.moveTo(pad, toPy(0));
-          ctx.lineTo(w - pad, toPy(0));
+          ctx.moveTo(padL, toPy(0));
+          ctx.lineTo(padL + plotW, toPy(0));
           ctx.stroke();
         }
-        if (xMin <= 0 && xMax >= 0) {
+        if (lo <= 0 && hi >= 0) {
           ctx.beginPath();
-          ctx.moveTo(toPx(0), pad);
-          ctx.lineTo(toPx(0), h - pad);
+          ctx.moveTo(toPx(0), padT);
+          ctx.lineTo(toPx(0), padT + plotH);
           ctx.stroke();
         }
 
-        // LAB 2: AREA, RIEMANN SUMS, ARC LENGTH & CENTROID
+        // Axis tick labels
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.fillText(`a=${lo.toFixed(2)}`, padL, padT + plotH + 18);
+        ctx.fillText(`b=${hi.toFixed(2)}`, padL + plotW - 56, padT + plotH + 18);
+
+        // ===================================================================
+        // MODE A: AREA, RIEMANN SUMS, ARC LENGTH & CENTROID
+        // ===================================================================
         if (AppState.activeTool === 'area2d') {
           const n = AppState.area2dN;
           const dx = (hi - lo) / n;
 
+          // Riemann Rectangles / Trapezoids
           for (let i = 0; i < n; i++) {
             const xL = lo + i * dx;
             const xR = xL + dx;
-            ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.2)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
             ctx.lineWidth = 1.2;
 
             if (AppState.riemannRule === 'trapezoid') {
@@ -3282,101 +3520,145 @@
               ctx.fill();
               ctx.stroke();
             } else {
-              const sampleX =
+              const xSample =
                 AppState.riemannRule === 'left'
                   ? xL
                   : AppState.riemannRule === 'right'
                   ? xR
                   : 0.5 * (xL + xR);
-              const p = MathEngine.evalBoundedPair(sampleX);
+              const p = MathEngine.evalBoundedPair(xSample);
               const rx = toPx(xL);
               const rw = toPx(xR) - rx;
               const ry = toPy(p.top);
-              const rh = toPy(p.bot) - ry;
+              const rh = Math.max(1, toPy(p.bot) - ry);
               ctx.fillRect(rx, ry, rw, rh);
               ctx.strokeRect(rx, ry, rw, rh);
             }
           }
 
-          // Arc Length Polygonal Chords
+          // Polygonal Arc Length Chords on f(x)
           if (AppState.showArcChords) {
-            ctx.strokeStyle = '#fbbf24';
-            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 4]);
             ctx.beginPath();
             for (let i = 0; i <= n; i++) {
-              const x = lo + i * dx;
-              const y = MathEngine.evalF(x);
-              if (i === 0) ctx.moveTo(toPx(x), toPy(y));
-              else ctx.lineTo(toPx(x), toPy(y));
+              const xc = lo + i * dx;
+              const yc = MathEngine.evalF(xc);
+              if (i === 0) ctx.moveTo(toPx(xc), toPy(yc));
+              else ctx.lineTo(toPx(xc), toPy(yc));
             }
             ctx.stroke();
+            ctx.setLineDash([]);
           }
+
+          // Curves f(x) & g(x)
+          this.drawCurve2D(ctx, (x) => MathEngine.evalF(x), lo, hi, toPx, toPy, '#34d399', 2.5);
+          this.drawCurve2D(ctx, (x) => MathEngine.evalG(x), lo, hi, toPx, toPy, '#22d3ee', 2.5);
 
           // Centroid Pin (x̄, ȳ)
           if (AppState.showCentroid) {
-            const m = MathEngine.computeArea2DMetrics(lo, hi, n, AppState.riemannRule);
+            const m = MathEngine.computeAreaAndArcMetrics(lo, hi, AppState.riemannRule, n, AppState.axisY);
             const cx = toPx(m.xBar);
             const cy = toPy(m.yBar);
-            ctx.fillStyle = '#34d399';
+            ctx.fillStyle = '#10b981';
             ctx.beginPath();
             ctx.arc(cx, cy, 6, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = '#050811';
             ctx.lineWidth = 2;
             ctx.stroke();
-
             ctx.fillStyle = '#a7f3d0';
             ctx.font = '600 11px "JetBrains Mono", monospace';
             ctx.fillText(`Centroid (${m.xBar.toFixed(2)}, ${m.yBar.toFixed(2)})`, cx + 10, cy - 8);
           }
-        }
 
-        // Draw smooth f(x) and g(x) curves
-        const drawCurve = (evalFn, color, width = 2.5) => {
-          ctx.strokeStyle = color;
-          ctx.lineWidth = width;
+          // Live x₀ Sweep Cursor in Area & Arc Length Lab
+          const p0 = MathEngine.evalBoundedPair(x0);
+          ctx.save();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
-          let started = false;
-          for (let i = 0; i <= 240; i++) {
-            const x = xMin + (i / 240) * (xMax - xMin);
-            const y = evalFn(x);
-            if (Number.isFinite(y) && y >= yMin - 5 && y <= yMax + 5) {
-              if (!started) {
-                ctx.moveTo(toPx(x), toPy(y));
-                started = true;
-              } else {
-                ctx.lineTo(toPx(x), toPy(y));
-              }
-            } else {
-              started = false;
-            }
-          }
+          ctx.moveTo(toPx(x0), toPy(p0.top));
+          ctx.lineTo(toPx(x0), toPy(p0.bot));
           ctx.stroke();
-        };
 
-        drawCurve((x) => MathEngine.evalF(x), '#34d399', 2.8);
-        if (AppState.activeTool === 'area2d') {
-          drawCurve((x) => MathEngine.evalG(x), '#22d3ee', 2.2);
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath();
+          ctx.arc(toPx(x0), toPy(p0.top), 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.fillText(`x₀=${x0.toFixed(2)}`, toPx(x0) + 8, toPy(p0.top) - 8);
+          ctx.restore();
         }
 
-        // LAB 3: DERIVATIVES, TAYLOR POLYNOMIAL & MVT
-        if (AppState.activeTool === 'taylor2d') {
-          const x0 = lo + AppState.inspectorT * (hi - lo);
-          const tm = MathEngine.computeTaylorAndMVT(lo, hi, x0, AppState.taylorDegree);
+        // ===================================================================
+        // MODE B: DERIVATIVES, TAYLOR POLYNOMIALS & MVT
+        // ===================================================================
+        if (AppState.activeTool === 'taylor2d' && tm) {
+          // Base function f(x)
+          this.drawCurve2D(ctx, (x) => MathEngine.evalF(x), lo, hi, toPx, toPy, '#34d399', 2.8);
 
           // Taylor Polynomial P_n(x)
-          ctx.save();
-          ctx.setLineDash([6, 4]);
-          drawCurve((x) => tm.evalTaylor(x), '#c084fc', 2.4);
-          ctx.restore();
+          this.drawCurve2D(
+            ctx,
+            (x) => {
+              const v = tm.evalTaylor(x);
+              return Math.max(yMin - ySpan, Math.min(yMax + ySpan, v));
+            },
+            lo,
+            hi,
+            toPx,
+            toPy,
+            '#a855f7',
+            2.4
+          );
 
-          // Tangent & Normal Lines at x0
-          if (Number.isFinite(tm.y0) && Number.isFinite(tm.d1)) {
-            if (AppState.showTangent) {
-              drawCurve((x) => tm.y0 + tm.d1 * (x - x0), '#fbbf24', 2);
+          // Mean Value Theorem Secant & Parallel Tangent
+          if (AppState.showMvt) {
+            const fa = MathEngine.evalF(lo);
+            const fb = MathEngine.evalF(hi);
+            if (Number.isFinite(fa) && Number.isFinite(fb)) {
+              ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+              ctx.lineWidth = 1.6;
+              ctx.setLineDash([6, 4]);
+              ctx.beginPath();
+              ctx.moveTo(toPx(lo), toPy(fa));
+              ctx.lineTo(toPx(hi), toPy(fb));
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              const fc = MathEngine.evalF(tm.mvtC);
+              if (Number.isFinite(fc)) {
+                ctx.fillStyle = '#34d399';
+                ctx.beginPath();
+                ctx.arc(toPx(tm.mvtC), toPy(fc), 5, 0, Math.PI * 2);
+                ctx.fill();
+              }
             }
+          }
+
+          // Tangent & Normal Lines at (x0, f(x0))
+          if (Number.isFinite(tm.y0) && Number.isFinite(tm.d1)) {
+            const spanX = (hi - lo) * 0.38;
+            if (AppState.showTangent) {
+              ctx.strokeStyle = '#fbbf24';
+              ctx.lineWidth = 2.2;
+              ctx.beginPath();
+              ctx.moveTo(toPx(x0 - spanX), toPy(tm.y0 - tm.d1 * spanX));
+              ctx.lineTo(toPx(x0 + spanX), toPy(tm.y0 + tm.d1 * spanX));
+              ctx.stroke();
+            }
+
             if (AppState.showNormal && Math.abs(tm.d1) > 1e-4) {
-              drawCurve((x) => tm.y0 - (1 / tm.d1) * (x - x0), '#38bdf8', 1.6);
+              const normSlope = -1 / tm.d1;
+              const nSpan = Math.min(spanX, Math.abs(ySpan * 0.35 / normSlope));
+              ctx.strokeStyle = '#38bdf8';
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              ctx.moveTo(toPx(x0 - nSpan), toPy(tm.y0 - normSlope * nSpan));
+              ctx.lineTo(toPx(x0 + nSpan), toPy(tm.y0 + normSlope * nSpan));
+              ctx.stroke();
             }
 
             // Center point (x0, f(x0))
@@ -3384,41 +3666,63 @@
             ctx.beginPath();
             ctx.arc(toPx(x0), toPy(tm.y0), 6, 0, Math.PI * 2);
             ctx.fill();
-          }
 
-          // Mean Value Theorem Secant & Point c
-          if (AppState.showMvt) {
-            const fa = MathEngine.evalF(lo);
-            const fb = MathEngine.evalF(hi);
-            if (Number.isFinite(fa) && Number.isFinite(fb)) {
-              ctx.strokeStyle = 'rgba(52, 211, 153, 0.7)';
-              ctx.lineWidth = 1.6;
-              ctx.beginPath();
-              ctx.moveTo(toPx(lo), toPy(fa));
-              ctx.lineTo(toPx(hi), toPy(fb));
-              ctx.stroke();
-
-              const fc = MathEngine.evalF(tm.mvtC);
-              if (Number.isFinite(fc)) {
-                ctx.fillStyle = '#10b981';
+            // Osculating circle of curvature when curvature κ is visible
+            if (tm.curvature > 0.04 && tm.curvature < 12 && Number.isFinite(tm.d2) && Math.abs(tm.d2) > 1e-4) {
+              const rCurv = 1 / tm.curvature;
+              const normLen = Math.hypot(-tm.d1, 1);
+              const sign = tm.d2 > 0 ? 1 : -1;
+              const cxMath = x0 + sign * (-tm.d1 / normLen) * rCurv;
+              const cyMath = tm.y0 + sign * (1 / normLen) * rCurv;
+              const rxPx = Math.abs(toPx(cxMath + rCurv) - toPx(cxMath));
+              const ryPx = Math.abs(toPy(cyMath + rCurv) - toPy(cyMath));
+              if (rxPx < plotW * 1.2 && ryPx < plotH * 1.2) {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
+                ctx.setLineDash([4, 4]);
+                ctx.lineWidth = 1.4;
                 ctx.beginPath();
-                ctx.arc(toPx(tm.mvtC), toPy(fc), 5.5, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#6ee7b7';
-                ctx.font = '600 11px "JetBrains Mono", monospace';
-                ctx.fillText(`MVT c=${tm.mvtC.toFixed(2)}`, toPx(tm.mvtC) + 8, toPy(fc) - 8);
+                ctx.ellipse(toPx(cxMath), toPy(cyMath), rxPx, ryPx, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
               }
             }
           }
         }
       },
+
+      drawCurve2D(ctx, fn, lo, hi, toPx, toPy, color, width = 2.5) {
+        const steps = 160;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= steps; i++) {
+          const x = lo + (i / steps) * (hi - lo);
+          const y = fn(x);
+          if (!Number.isFinite(y)) {
+            started = false;
+            continue;
+          }
+          const px = toPx(x);
+          const py = toPy(y);
+          if (!started) {
+            ctx.moveTo(px, py);
+            started = true;
+          } else {
+            ctx.lineTo(px, py);
+          }
+        }
+        ctx.stroke();
+      },
     };
 
-    // Start Application on Window Load
+    // =========================================================================
+    // 6. BOOTSTRAP ON WINDOW LOAD
+    // =========================================================================
     window.addEventListener('load', () => {
       SceneManager.init();
       UIController.init();
-      SceneManager.animate();
     });
   </script>
 </body>
