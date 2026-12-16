@@ -141,42 +141,73 @@
         </button>
 
         <!-- Presets Dropdown -->
-        <div id="examplesDropdown" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-[#0d1426]/95 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50">
-          <div class="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Classic Calculus Solids</div>
-          <button type="button" data-preset="circle" class="preset-btn w-full text-left px-3 py-2.5 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+        <div id="examplesDropdown" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-[#0d1426]/95 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50 max-h-[80vh] overflow-y-auto">
+          <div class="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Known Cross-Sections</div>
+          <button type="button" data-preset="circle" class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
             <div>
               <div class="font-semibold text-white">Circular Base Dome</div>
               <div class="font-mono text-[10px] text-slate-400">±√(9 - x²) · [-3, 3]</div>
             </div>
             <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-400/20">Square</span>
           </button>
-          <button type="button" data-preset="parabola" class="preset-btn w-full text-left px-3 py-2.5 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+          <button type="button" data-preset="parabola" class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
             <div>
               <div class="font-semibold text-white">Parabolic Lens</div>
               <div class="font-mono text-[10px] text-slate-400">4 - x² &amp; x² - 4</div>
             </div>
             <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/20">Semicircle</span>
           </button>
-          <button type="button" data-preset="sine" class="preset-btn w-full text-left px-3 py-2.5 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+          <button type="button" data-preset="sine" class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
             <div>
               <div class="font-semibold text-white">Sine Wave Arch</div>
               <div class="font-mono text-[10px] text-slate-400">3·sin(x) &amp; 0 · [0, π]</div>
             </div>
             <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-400/20">Equilateral</span>
           </button>
-          <button type="button" data-preset="intersectParabolaLine" class="preset-btn w-full text-left px-3 py-2.5 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+          <button type="button" data-preset="intersectParabolaLine" class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
             <div>
               <div class="font-semibold text-white">Line &amp; Parabola</div>
               <div class="font-mono text-[10px] text-slate-400">x + 2 &amp; x² · [-1, 2]</div>
             </div>
             <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-300 border border-purple-400/20">Right △</span>
           </button>
-          <button type="button" data-preset="diamond" class="preset-btn w-full text-left px-3 py-2.5 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+          <button type="button" data-preset="diamond" class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
             <div>
               <div class="font-semibold text-white">Diamond Octahedron</div>
               <div class="font-mono text-[10px] text-slate-400">3 - |x| &amp; |x| - 3</div>
             </div>
             <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-400/20">Rectangle</span>
+          </button>
+
+          <div class="my-1.5 border-t border-white/10"></div>
+          <div class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-rose-300">Solids of Revolution</div>
+          <button type="button" data-preset="sphereDisc" class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-white">Sphere (r = 3)</div>
+              <div class="font-mono text-[10px] text-slate-400">√(9 - x²) around y = 0</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-400/20">Disc</span>
+          </button>
+          <button type="button" data-preset="parabolaDisc" class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-white">Paraboloid Horn</div>
+              <div class="font-mono text-[10px] text-slate-400">x² around y = 0 · [0, 2]</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-400/20">Disc</span>
+          </button>
+          <button type="button" data-preset="washerHorn" class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-white">Hollow Bowl</div>
+              <div class="font-mono text-[10px] text-slate-400">√x &amp; x² around y = 0</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-400/20">Washer</span>
+          </button>
+          <button type="button" data-preset="washerShifted" class="preset-btn w-full text-left px-3 py-2 rounded-xl text-xs text-slate-200 hover:bg-white/[0.08] transition flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-white">Shifted Axis Torus</div>
+              <div class="font-mono text-[10px] text-slate-400">4 - x² &amp; 2 around y = 0</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-400/20">Washer</span>
           </button>
         </div>
       </div>
@@ -242,14 +273,17 @@
             </div>
 
             <!-- Curve 2: g(x) -->
-            <div class="space-y-1">
+            <div id="gxInputWrapper" class="space-y-1 transition-opacity">
               <div class="relative flex items-center">
                 <span class="absolute left-3.5 flex items-center gap-1.5 font-mono text-xs font-semibold text-cyan-400 select-none">
                   <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
                   g(x) =
                 </span>
                 <input id="gxInput" type="text" value="-sqrt(9 - x^2)" spellcheck="false" autocomplete="off"
-                  class="w-full bg-[#0b1224] border border-white/10 focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-500/20 rounded-xl pl-[4.5rem] pr-3 py-2.5 font-mono text-sm text-white outline-none transition" />
+                  class="w-full bg-[#0b1224] border border-white/10 focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-500/20 rounded-xl pl-[4.5rem] pr-3 py-2.5 font-mono text-sm text-white outline-none transition disabled:opacity-55 disabled:cursor-not-allowed" />
+                <span id="discAxisLockBadge" class="hidden absolute right-2.5 px-2 py-0.5 rounded-md text-[10px] font-mono bg-rose-500/15 text-rose-300 border border-rose-400/30 pointer-events-none">
+                  Axis y = c
+                </span>
               </div>
             </div>
           </div>
@@ -396,6 +430,53 @@
               </button>
             </div>
 
+            <!-- Solids of Revolution Group (Disc & Washer Methods) -->
+            <div class="pt-2 border-t border-white/[0.07]">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-rose-300/90 mb-2">Solids of Revolution</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-shape="disc" class="shape-card p-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 text-left transition flex items-center gap-2.5">
+                  <svg class="w-6 h-6 text-rose-400 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="16" cy="16" r="11" fill="currentColor" fill-opacity="0.2" />
+                    <circle cx="16" cy="16" r="1.6" fill="#34d399" stroke="none" />
+                    <line x1="16" y1="16" x2="27" y2="16" stroke="#34d399" stroke-width="2" />
+                  </svg>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold truncate">Disc Method</div>
+                    <div class="text-[10px] font-mono text-slate-400">A = πR²</div>
+                  </div>
+                </button>
+
+                <button type="button" data-shape="washer" class="shape-card p-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 text-left transition flex items-center gap-2.5">
+                  <svg class="w-6 h-6 text-violet-400 shrink-0" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M16 5A11 11 0 1 1 16 27A11 11 0 1 1 16 5ZM16 11A5 5 0 1 0 16 21A5 5 0 1 0 16 11Z" fill="currentColor" fill-opacity="0.22" />
+                    <line x1="16" y1="16" x2="27" y2="16" stroke="#34d399" stroke-width="1.8" />
+                  </svg>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold truncate">Washer Method</div>
+                    <div class="text-[10px] font-mono text-slate-400">A = π(R²-r²)</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Axis of Revolution Control (Visible for Disc & Washer) -->
+            <div id="revolutionAxisContainer" class="hidden p-3 rounded-xl bg-rose-500/[0.08] border border-rose-400/25 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="axisYInput" class="text-xs font-medium text-rose-200">Axis of Revolution</label>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-axis="0" class="axis-preset-btn px-2 py-0.5 rounded-md text-[10px] font-mono bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 transition">y=0</button>
+                  <button type="button" data-axis="-1" class="axis-preset-btn px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/[0.05] hover:bg-white/[0.12] text-slate-300 border border-white/10 transition">y=-1</button>
+                  <button type="button" data-axis="2" class="axis-preset-btn px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/[0.05] hover:bg-white/[0.12] text-slate-300 border border-white/10 transition">y=2</button>
+                  <button type="button" data-axis="4" class="axis-preset-btn px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/[0.05] hover:bg-white/[0.12] text-slate-300 border border-white/10 transition">y=4</button>
+                </div>
+              </div>
+              <div class="relative flex items-center">
+                <span class="absolute left-3 font-mono text-xs font-semibold text-rose-400 select-none">y =</span>
+                <input id="axisYInput" type="text" value="0" spellcheck="false" autocomplete="off"
+                  class="w-full bg-[#0b1224] border border-rose-400/30 focus:border-rose-400 focus:ring-2 focus:ring-rose-500/20 rounded-xl pl-10 pr-3 py-1.5 font-mono text-sm text-white outline-none transition" />
+              </div>
+            </div>
+
             <!-- Custom Height Ratio Slider (Visible for Rectangle) -->
             <div id="rectRatioContainer" class="hidden p-3 rounded-xl bg-sky-500/[0.08] border border-sky-400/25 space-y-2">
               <div class="flex justify-between items-center text-xs">
@@ -433,15 +514,15 @@
               </div>
               <div class="grid grid-cols-3 gap-2 flex-1 font-mono text-xs">
                 <div class="p-2 rounded-xl bg-[#0b1224] border border-white/[0.05]">
-                  <div class="text-[10px] text-slate-400 font-sans">Base s(x₀)</div>
+                  <div id="hudMetric1Label" class="text-[10px] text-slate-400 font-sans">Base s(x₀)</div>
                   <div id="hudSliceBase" class="text-emerald-400 font-semibold mt-0.5">6.000</div>
                 </div>
                 <div class="p-2 rounded-xl bg-[#0b1224] border border-white/[0.05]">
-                  <div class="text-[10px] text-slate-400 font-sans">Height h(x₀)</div>
+                  <div id="hudMetric2Label" class="text-[10px] text-slate-400 font-sans">Height h(x₀)</div>
                   <div id="hudSliceHeight" class="text-sky-300 font-semibold mt-0.5">6.000</div>
                 </div>
                 <div class="p-2 rounded-xl bg-[#0b1224] border border-white/[0.05]">
-                  <div class="text-[10px] text-slate-400 font-sans">Area A(x₀)</div>
+                  <div id="hudMetric3Label" class="text-[10px] text-slate-400 font-sans">Area A(x₀)</div>
                   <div id="hudSliceArea" class="text-amber-300 font-semibold mt-0.5">36.000</div>
                 </div>
               </div>
@@ -615,6 +696,46 @@
         shape: 'rectangle',
         rectRatio: 0.75,
       },
+      sphereDisc: {
+        name: 'Sphere (r = 3)',
+        fx: 'sqrt(9 - x^2)',
+        gx: '0',
+        a: '-3',
+        b: '3',
+        shape: 'disc',
+        axisY: '0',
+        rectRatio: 0.5,
+      },
+      parabolaDisc: {
+        name: 'Paraboloid Horn',
+        fx: 'x^2',
+        gx: '0',
+        a: '0',
+        b: '2',
+        shape: 'disc',
+        axisY: '0',
+        rectRatio: 0.5,
+      },
+      washerHorn: {
+        name: 'Hollow Bowl',
+        fx: 'sqrt(x)',
+        gx: 'x^2',
+        a: '0',
+        b: '1',
+        shape: 'washer',
+        axisY: '0',
+        rectRatio: 0.5,
+      },
+      washerShifted: {
+        name: 'Shifted Axis Torus',
+        fx: '4 - x^2',
+        gx: '2',
+        a: '-sqrt(2)',
+        b: 'sqrt(2)',
+        shape: 'washer',
+        axisY: '0',
+        rectRatio: 0.5,
+      },
     };
 
     const SHAPE_META = {
@@ -660,15 +781,32 @@
         areaFactor: (k) => k,
         integralFactorTex: (k) => `${Number(k).toFixed(2)}·`,
       },
+      disc: {
+        title: 'Disc Method (Solid of Revolution)',
+        formulaBadge: 'A(x) = πR²',
+        heightFactor: () => 1.0,
+        areaFactor: () => Math.PI,
+        integralFactorTex: 'π·',
+      },
+      washer: {
+        title: 'Washer Method (Hollow Revolution)',
+        formulaBadge: 'A(x) = π(R² - r²)',
+        heightFactor: () => 1.0,
+        areaFactor: () => Math.PI,
+        integralFactorTex: 'π·',
+      },
     };
 
     const AppState = {
       fxRaw: 'sqrt(9 - x^2)',
       gxRaw: '-sqrt(9 - x^2)',
+      savedGxForWasher: '-sqrt(9 - x^2)',
       aRaw: '-3',
       bRaw: '3',
       a: -3,
       b: 3,
+      axisYRaw: '0',
+      axisY: 0,
       autoBounds: true,
       detectedRoots: [],
       detectedIntervals: [],
@@ -795,15 +933,31 @@
 
       evaluateAt(x) {
         const yTop = this.safeEval(AppState.fxCompiled, x);
-        const yBot = this.safeEval(AppState.gxCompiled, x);
-        if (Number.isNaN(yTop) || Number.isNaN(yBot)) {
-          return { valid: false, yTop: NaN, yBot: NaN, s: 0, h: 0, area: 0 };
+        const yBotRaw = AppState.shape === 'disc' ? AppState.axisY : this.safeEval(AppState.gxCompiled, x);
+        if (Number.isNaN(yTop) || Number.isNaN(yBotRaw)) {
+          return { valid: false, yTop: NaN, yBot: NaN, s: 0, h: 0, area: 0, R: 0, r: 0 };
         }
-        const s = Math.abs(yTop - yBot);
+
+        if (AppState.shape === 'disc') {
+          const R = Math.abs(yTop - AppState.axisY);
+          const area = Math.PI * R * R;
+          return { valid: true, yTop, yBot: AppState.axisY, s: R, h: 2 * R, area, R, r: 0 };
+        }
+
+        if (AppState.shape === 'washer') {
+          const d1 = Math.abs(yTop - AppState.axisY);
+          const d2 = Math.abs(yBotRaw - AppState.axisY);
+          const R = Math.max(d1, d2);
+          const r = Math.min(d1, d2);
+          const area = Math.PI * Math.max(0, R * R - r * r);
+          return { valid: true, yTop, yBot: yBotRaw, s: Math.abs(yTop - yBotRaw), h: R - r, area, R, r };
+        }
+
+        const s = Math.abs(yTop - yBotRaw);
         const meta = SHAPE_META[AppState.shape];
         const h = meta.heightFactor(AppState.rectRatio) * s;
         const area = meta.areaFactor(AppState.rectRatio) * s * s;
-        return { valid: true, yTop, yBot, s, h, area };
+        return { valid: true, yTop, yBot: yBotRaw, s, h, area, R: s, r: 0 };
       },
 
       computeExactVolume(a, b) {
@@ -1112,6 +1266,10 @@
     // 3. 3D GEOMETRY & MESH BUILDER
     // =========================================================================
     const GeometryBuilder = {
+      isRevolutionShape(shape) {
+        return shape === 'disc' || shape === 'washer';
+      },
+
       getProfilePoints(shape, rectRatio) {
         switch (shape) {
           case 'square':
@@ -1176,27 +1334,27 @@
         return new THREE.Vector3(x, heightWorld, -yMath);
       },
 
+      /**
+       * Builds a smooth lofted 3D solid for known cross-section shapes perpendicular to the x-axis
+       */
       buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride = null) {
         const lo = Math.min(a, b);
         const rawHi = Math.max(a, b);
         const hi = maxXOverride !== null ? Math.max(lo + 1e-4, Math.min(rawHi, maxXOverride)) : rawHi;
-        const steps = 120;
+        const steps = 110;
         const profile = this.getProfilePoints(shape, rectRatio);
         const M = profile.length;
 
         const slices = [];
         for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
-          const x = lo + t * (hi - lo);
-          const evalRes = MathEngine.evaluateAt(x);
-          if (!evalRes.valid) {
+          const x = lo + (i / steps) * (hi - lo);
+          const res = MathEngine.evaluateAt(x);
+          if (!res.valid) {
             slices.push(null);
             continue;
           }
-          const ring = profile.map(([u, v]) =>
-            this.mapPoint(x, evalRes.yTop, evalRes.yBot, u, v)
-          );
-          slices.push({ ring, s: evalRes.s });
+          const ring = profile.map(([u, v]) => this.mapPoint(x, res.yTop, res.yBot, u, v));
+          slices.push({ ring, s: res.s });
         }
 
         const positions = [];
@@ -1211,22 +1369,23 @@
 
           for (let j = 0; j < M; j++) {
             const jNext = (j + 1) % M;
-            addTri(curr.ring[j], curr.ring[jNext], next.ring[jNext]);
-            addTri(curr.ring[j], next.ring[jNext], next.ring[j]);
+            addTri(curr.ring[j], next.ring[j], next.ring[jNext]);
+            addTri(curr.ring[j], next.ring[jNext], curr.ring[jNext]);
           }
         }
 
         const capSlice = (slice, flip) => {
           if (!slice || slice.s < 1e-4) return;
-          const ring = slice.ring;
+          const r = slice.ring;
           for (let j = 1; j < M - 1; j++) {
             if (flip) {
-              addTri(ring[0], ring[j + 1], ring[j]);
+              addTri(r[0], r[j + 1], r[j]);
             } else {
-              addTri(ring[0], ring[j], ring[j + 1]);
+              addTri(r[0], r[j], r[j + 1]);
             }
           }
         };
+
         const firstValid = slices.find((sl) => sl && sl.s >= 1e-4);
         const lastValid = [...slices].reverse().find((sl) => sl && sl.s >= 1e-4);
         capSlice(firstValid, true);
@@ -1253,6 +1412,9 @@
         return new THREE.Mesh(geometry, material);
       },
 
+      /**
+       * Builds wireframe cross-section ribs along [a, b] for Hybrid mode
+       */
       buildWireframeRibs(a, b, N, shape, rectRatio, maxXOverride = null) {
         const lo = Math.min(a, b);
         const rawHi = Math.max(a, b);
@@ -1264,12 +1426,10 @@
         for (let i = 0; i <= N; i++) {
           const x = lo + (i / N) * (rawHi - lo);
           if (x > hi + 1e-6) break;
-          const evalRes = MathEngine.evaluateAt(x);
-          if (!evalRes.valid || evalRes.s < 1e-5) continue;
+          const res = MathEngine.evaluateAt(x);
+          if (!res.valid || res.s < 1e-5) continue;
 
-          const ring = profile.map(([u, v]) =>
-            this.mapPoint(x, evalRes.yTop, evalRes.yBot, u, v)
-          );
+          const ring = profile.map(([u, v]) => this.mapPoint(x, res.yTop, res.yBot, u, v));
           for (let j = 0; j < M; j++) {
             const p1 = ring[j];
             const p2 = ring[(j + 1) % M];
@@ -1287,6 +1447,9 @@
         return new THREE.LineSegments(geo, mat);
       },
 
+      /**
+       * Builds extruded Riemann prism slabs for known cross-section solids
+       */
       buildRiemannSlabs(a, b, N, shape, rectRatio, opacity, maxXOverride = null) {
         const group = new THREE.Group();
         const lo = Math.min(a, b);
@@ -1307,16 +1470,12 @@
           if (x0 >= hi - 1e-6) break;
           const x1 = Math.min(x0 + dx, hi);
           const xMid = 0.5 * (x0 + x1);
-          const evalRes = MathEngine.evaluateAt(xMid);
-          if (!evalRes.valid || evalRes.s < 1e-5) continue;
+          const res = MathEngine.evaluateAt(xMid);
+          if (!res.valid || res.s < 1e-5) continue;
 
           const inset = Math.min(dx * 0.03, (x1 - x0) * 0.25);
-          const leftRing = profile.map(([u, v]) =>
-            this.mapPoint(x0 + inset, evalRes.yTop, evalRes.yBot, u, v)
-          );
-          const rightRing = profile.map(([u, v]) =>
-            this.mapPoint(x1 - inset, evalRes.yTop, evalRes.yBot, u, v)
-          );
+          const leftRing = profile.map(([u, v]) => this.mapPoint(x0 + inset, res.yTop, res.yBot, u, v));
+          const rightRing = profile.map(([u, v]) => this.mapPoint(x1 - inset, res.yTop, res.yBot, u, v));
 
           for (let j = 0; j < M; j++) {
             const jNext = (j + 1) % M;
@@ -1327,7 +1486,9 @@
               leftRing[j].x, leftRing[j].y, leftRing[j].z,
               leftRing[jNext].x, leftRing[jNext].y, leftRing[jNext].z,
               rightRing[j].x, rightRing[j].y, rightRing[j].z,
-              rightRing[jNext].x, rightRing[jNext].y, rightRing[jNext].z
+              rightRing[jNext].x, rightRing[jNext].y, rightRing[jNext].z,
+              leftRing[j].x, leftRing[j].y, leftRing[j].z,
+              rightRing[j].x, rightRing[j].y, rightRing[j].z
             );
           }
 
@@ -1358,9 +1519,377 @@
         const edgeMat = new THREE.LineBasicMaterial({
           color: 0xe0f2fe,
           transparent: true,
-          opacity: 0.58,
+          opacity: 0.55,
         });
         group.add(new THREE.LineSegments(edgeGeo, edgeMat));
+
+        return group;
+      },
+
+      /**
+       * Helper: generates a ring of 3D points around the horizontal axis y = axisY at coordinate x
+       */
+      getRevolutionRing(x, radius, axisY, radialSegs = 48) {
+        const pts = [];
+        for (let j = 0; j < radialSegs; j++) {
+          const theta = (j / radialSegs) * Math.PI * 2;
+          const yWorld = radius * Math.sin(theta);
+          const zWorld = -axisY - radius * Math.cos(theta);
+          pts.push(new THREE.Vector3(x, yWorld, zWorld));
+        }
+        return pts;
+      },
+
+      /**
+       * Builds a smooth lofted 3D solid of revolution (Disc or Washer) around y = axisY
+       */
+      buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride = null) {
+        const lo = Math.min(a, b);
+        const rawHi = Math.max(a, b);
+        const hi = maxXOverride !== null ? Math.max(lo + 1e-4, Math.min(rawHi, maxXOverride)) : rawHi;
+        const steps = 110;
+        const radialSegs = 56;
+        const isWasher = shape === 'washer';
+
+        const slices = [];
+        for (let i = 0; i <= steps; i++) {
+          const x = lo + (i / steps) * (hi - lo);
+          const res = MathEngine.evaluateAt(x);
+          if (!res.valid) {
+            slices.push(null);
+            continue;
+          }
+          const outerRing = this.getRevolutionRing(x, res.R, axisY, radialSegs);
+          const innerRing = isWasher ? this.getRevolutionRing(x, res.r, axisY, radialSegs) : null;
+          slices.push({ outerRing, innerRing, R: res.R, r: res.r });
+        }
+
+        const positions = [];
+        const addTri = (p1, p2, p3) => {
+          positions.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z, p3.x, p3.y, p3.z);
+        };
+
+        for (let i = 0; i < steps; i++) {
+          const curr = slices[i];
+          const next = slices[i + 1];
+          if (!curr || !next) continue;
+
+          for (let j = 0; j < radialSegs; j++) {
+            const jNext = (j + 1) % radialSegs;
+            // Outer shell
+            addTri(curr.outerRing[j], curr.outerRing[jNext], next.outerRing[jNext]);
+            addTri(curr.outerRing[j], next.outerRing[jNext], next.outerRing[j]);
+
+            // Inner bore shell for Washer
+            if (isWasher) {
+              addTri(curr.innerRing[j], next.innerRing[jNext], curr.innerRing[jNext]);
+              addTri(curr.innerRing[j], next.innerRing[j], next.innerRing[jNext]);
+            }
+          }
+        }
+
+        const capRevolutionSlice = (slice, flip) => {
+          if (!slice || slice.R - slice.r < 1e-4) return;
+          if (isWasher && slice.r > 1e-4) {
+            // Annular quad strip between outerRing and innerRing
+            for (let j = 0; j < radialSegs; j++) {
+              const jNext = (j + 1) % radialSegs;
+              const o0 = slice.outerRing[j];
+              const o1 = slice.outerRing[jNext];
+              const i0 = slice.innerRing[j];
+              const i1 = slice.innerRing[jNext];
+              if (flip) {
+                addTri(o0, i1, o1);
+                addTri(o0, i0, i1);
+              } else {
+                addTri(o0, o1, i1);
+                addTri(o0, i1, i0);
+              }
+            }
+          } else {
+            // Solid disc fan
+            const o = slice.outerRing;
+            for (let j = 1; j < radialSegs - 1; j++) {
+              if (flip) {
+                addTri(o[0], o[j + 1], o[j]);
+              } else {
+                addTri(o[0], o[j], o[j + 1]);
+              }
+            }
+          }
+        };
+
+        const firstValid = slices.find((sl) => sl && sl.R - sl.r >= 1e-4);
+        const lastValid = [...slices].reverse().find((sl) => sl && sl.R - sl.r >= 1e-4);
+        capRevolutionSlice(firstValid, true);
+        capRevolutionSlice(lastValid, false);
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geometry.computeVertexNormals();
+
+        const material = new THREE.MeshPhysicalMaterial({
+          color: isWasher ? 0x8b5cf6 : 0x0ea5e9,
+          emissive: isWasher ? 0x5b21b6 : 0x0284c7,
+          emissiveIntensity: 0.22,
+          roughness: 0.24,
+          metalness: 0.1,
+          clearcoat: 0.35,
+          clearcoatRoughness: 0.25,
+          transparent: opacity < 0.99,
+          opacity: opacity,
+          side: THREE.DoubleSide,
+          depthWrite: opacity >= 0.95,
+        });
+
+        return new THREE.Mesh(geometry, material);
+      },
+
+      /**
+       * Builds wireframe circular cross-section ribs for Disc & Washer solids
+       */
+      buildRevolutionRibs(a, b, N, shape, axisY, maxXOverride = null) {
+        const lo = Math.min(a, b);
+        const rawHi = Math.max(a, b);
+        const hi = maxXOverride !== null ? Math.max(lo + 1e-4, Math.min(rawHi, maxXOverride)) : rawHi;
+        const radialSegs = 48;
+        const linePositions = [];
+
+        for (let i = 0; i <= N; i++) {
+          const x = lo + (i / N) * (rawHi - lo);
+          if (x > hi + 1e-6) break;
+          const res = MathEngine.evaluateAt(x);
+          if (!res.valid || res.R < 1e-5) continue;
+
+          const outer = this.getRevolutionRing(x, res.R, axisY, radialSegs);
+          for (let j = 0; j < radialSegs; j++) {
+            const p1 = outer[j];
+            const p2 = outer[(j + 1) % radialSegs];
+            linePositions.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+          }
+
+          if (shape === 'washer' && res.r > 1e-5) {
+            const inner = this.getRevolutionRing(x, res.r, axisY, radialSegs);
+            for (let j = 0; j < radialSegs; j++) {
+              const p1 = inner[j];
+              const p2 = inner[(j + 1) % radialSegs];
+              linePositions.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+            }
+          }
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+        const mat = new THREE.LineBasicMaterial({
+          color: 0xbae6fd,
+          transparent: true,
+          opacity: 0.48,
+        });
+        return new THREE.LineSegments(geo, mat);
+      },
+
+      /**
+       * Builds extruded cylindrical discs or hollow washers for Riemann Slab mode
+       */
+      buildRevolutionSlabs(a, b, N, shape, axisY, opacity, maxXOverride = null) {
+        const group = new THREE.Group();
+        const lo = Math.min(a, b);
+        const rawHi = Math.max(a, b);
+        const hi = maxXOverride !== null ? Math.max(lo + 1e-4, Math.min(rawHi, maxXOverride)) : rawHi;
+        const dx = (rawHi - lo) / N;
+        const radialSegs = 44;
+        const isWasher = shape === 'washer';
+
+        const positions = [];
+        const edgePositions = [];
+        const addTri = (p1, p2, p3) => {
+          positions.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z, p3.x, p3.y, p3.z);
+        };
+
+        for (let i = 0; i < N; i++) {
+          const x0 = lo + i * dx;
+          if (x0 >= hi - 1e-6) break;
+          const x1 = Math.min(x0 + dx, hi);
+          const xMid = 0.5 * (x0 + x1);
+          const res = MathEngine.evaluateAt(xMid);
+          if (!res.valid || res.R - res.r < 1e-5) continue;
+
+          const inset = Math.min(dx * 0.03, (x1 - x0) * 0.25);
+          const leftOuter = this.getRevolutionRing(x0 + inset, res.R, axisY, radialSegs);
+          const rightOuter = this.getRevolutionRing(x1 - inset, res.R, axisY, radialSegs);
+          const hasHole = isWasher && res.r > 1e-4;
+          const leftInner = hasHole ? this.getRevolutionRing(x0 + inset, res.r, axisY, radialSegs) : null;
+          const rightInner = hasHole ? this.getRevolutionRing(x1 - inset, res.r, axisY, radialSegs) : null;
+
+          for (let j = 0; j < radialSegs; j++) {
+            const jNext = (j + 1) % radialSegs;
+            addTri(leftOuter[j], rightOuter[j], rightOuter[jNext]);
+            addTri(leftOuter[j], rightOuter[jNext], leftOuter[jNext]);
+
+            edgePositions.push(
+              leftOuter[j].x, leftOuter[j].y, leftOuter[j].z,
+              leftOuter[jNext].x, leftOuter[jNext].y, leftOuter[jNext].z,
+              rightOuter[j].x, rightOuter[j].y, rightOuter[j].z,
+              rightOuter[jNext].x, rightOuter[jNext].y, rightOuter[jNext].z
+            );
+
+            if (hasHole) {
+              addTri(leftInner[j], rightInner[jNext], rightInner[j]);
+              addTri(leftInner[j], leftInner[jNext], rightInner[jNext]);
+
+              addTri(leftOuter[j], leftInner[jNext], leftOuter[jNext]);
+              addTri(leftOuter[j], leftInner[j], leftInner[jNext]);
+
+              addTri(rightOuter[j], rightOuter[jNext], rightInner[jNext]);
+              addTri(rightOuter[j], rightInner[jNext], rightInner[j]);
+
+              edgePositions.push(
+                leftInner[j].x, leftInner[j].y, leftInner[j].z,
+                leftInner[jNext].x, leftInner[jNext].y, leftInner[jNext].z,
+                rightInner[j].x, rightInner[j].y, rightInner[j].z,
+                rightInner[jNext].x, rightInner[jNext].y, rightInner[jNext].z
+              );
+            }
+          }
+
+          if (!hasHole) {
+            for (let j = 1; j < radialSegs - 1; j++) {
+              addTri(leftOuter[0], leftOuter[j + 1], leftOuter[j]);
+              addTri(rightOuter[0], rightOuter[j], rightOuter[j + 1]);
+            }
+          }
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geo.computeVertexNormals();
+
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: isWasher ? 0xa78bfa : 0x38bdf8,
+          emissive: isWasher ? 0x5b21b6 : 0x0284c7,
+          emissiveIntensity: 0.22,
+          roughness: 0.26,
+          metalness: 0.08,
+          transparent: opacity < 0.99,
+          opacity: opacity,
+          side: THREE.DoubleSide,
+        });
+        group.add(new THREE.Mesh(geo, mat));
+
+        const edgeGeo = new THREE.BufferGeometry();
+        edgeGeo.setAttribute('position', new THREE.Float32BufferAttribute(edgePositions, 3));
+        const edgeMat = new THREE.LineBasicMaterial({
+          color: 0xe0f2fe,
+          transparent: true,
+          opacity: 0.55,
+        });
+        group.add(new THREE.LineSegments(edgeGeo, edgeMat));
+
+        return group;
+      },
+
+      /**
+       * Builds the glowing amber inspector disc or washer annulus at x0 with radius indicators
+       */
+      buildRevolutionInspectorSlice(x0, shape, axisY) {
+        const group = new THREE.Group();
+        const res = MathEngine.evaluateAt(x0);
+        if (!res.valid || res.R - res.r < 1e-5) return group;
+
+        const radialSegs = 64;
+        const isWasher = shape === 'washer' && res.r > 1e-4;
+        const outer = this.getRevolutionRing(x0, res.R, axisY, radialSegs);
+        const inner = isWasher ? this.getRevolutionRing(x0, res.r, axisY, radialSegs) : null;
+
+        const positions = [];
+        if (isWasher) {
+          for (let j = 0; j < radialSegs; j++) {
+            const jNext = (j + 1) % radialSegs;
+            positions.push(
+              outer[j].x, outer[j].y, outer[j].z,
+              outer[jNext].x, outer[jNext].y, outer[jNext].z,
+              inner[jNext].x, inner[jNext].y, inner[jNext].z,
+              outer[j].x, outer[j].y, outer[j].z,
+              inner[jNext].x, inner[jNext].y, inner[jNext].z,
+              inner[j].x, inner[j].y, inner[j].z
+            );
+          }
+        } else {
+          for (let j = 1; j < radialSegs - 1; j++) {
+            positions.push(
+              outer[0].x, outer[0].y, outer[0].z,
+              outer[j].x, outer[j].y, outer[j].z,
+              outer[j + 1].x, outer[j + 1].y, outer[j + 1].z
+            );
+          }
+        }
+
+        const fillGeo = new THREE.BufferGeometry();
+        fillGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        fillGeo.computeVertexNormals();
+        const fillMat = new THREE.MeshBasicMaterial({
+          color: 0xfbbf24,
+          transparent: true,
+          opacity: 0.65,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        });
+        group.add(new THREE.Mesh(fillGeo, fillMat));
+
+        const borderMat = new THREE.LineBasicMaterial({ color: 0xfef08a });
+        group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([...outer, outer[0]]), borderMat));
+        if (isWasher) {
+          group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([...inner, inner[0]]), borderMat));
+        }
+
+        // Outer radius R(x0) indicator line (emerald) and inner radius r(x0) indicator line (cyan)
+        const centerPt = new THREE.Vector3(x0, 0, -axisY);
+        const outerPt = new THREE.Vector3(x0, res.R, -axisY);
+        group.add(
+          new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints([centerPt, outerPt]),
+            new THREE.LineBasicMaterial({ color: 0x34d399 })
+          )
+        );
+        if (isWasher) {
+          const innerPt = new THREE.Vector3(x0, 0, -(axisY + res.r));
+          group.add(
+            new THREE.Line(
+              new THREE.BufferGeometry().setFromPoints([centerPt, innerPt]),
+              new THREE.LineBasicMaterial({ color: 0x22d3ee })
+            )
+          );
+        }
+
+        return group;
+      },
+
+      /**
+       * Renders a dashed line and floating label for the axis of revolution y = axisY
+       */
+      buildAxisOfRevolution(a, b, axisY) {
+        const group = new THREE.Group();
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        const pad = Math.max(1.2, (hi - lo) * 0.25);
+
+        const lineGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(lo - pad, 0.008, -axisY),
+          new THREE.Vector3(hi + pad, 0.008, -axisY),
+        ]);
+        const lineMat = new THREE.LineDashedMaterial({
+          color: 0xf43f5e,
+          dashSize: 0.28,
+          gapSize: 0.16,
+        });
+        const line = new THREE.Line(lineGeo, lineMat);
+        line.computeLineDistances();
+        group.add(line);
+
+        const labelText = `y=${MathEngine.formatRoot(axisY)}`;
+        const sprite = this.makeAxisSprite(labelText, '#fb7185');
+        sprite.position.set(hi + pad + 0.65, 0.2, -axisY);
+        group.add(sprite);
 
         return group;
       },
@@ -1661,6 +2190,7 @@
           b,
           shape,
           rectRatio,
+          axisY,
           renderMode,
           sliceCount,
           opacity,
@@ -1676,17 +2206,30 @@
         const baseRegion = GeometryBuilder.buildBaseRegion(a, b, detectedRoots);
         this.solidGroup.add(baseRegion);
 
-        if (renderMode === 'smooth') {
-          const mesh = GeometryBuilder.buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride);
-          this.solidGroup.add(mesh);
-        } else if (renderMode === 'hybrid') {
-          const mesh = GeometryBuilder.buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride);
-          const ribs = GeometryBuilder.buildWireframeRibs(a, b, sliceCount, shape, rectRatio, maxXOverride);
-          this.solidGroup.add(mesh);
-          this.solidGroup.add(ribs);
-        } else if (renderMode === 'riemann') {
-          const slabs = GeometryBuilder.buildRiemannSlabs(a, b, sliceCount, shape, rectRatio, opacity, maxXOverride);
-          this.solidGroup.add(slabs);
+        if (GeometryBuilder.isRevolutionShape(shape)) {
+          this.solidGroup.add(GeometryBuilder.buildAxisOfRevolution(a, b, axisY));
+
+          if (renderMode === 'smooth') {
+            this.solidGroup.add(GeometryBuilder.buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride));
+          } else if (renderMode === 'hybrid') {
+            this.solidGroup.add(GeometryBuilder.buildRevolutionSolid(a, b, shape, axisY, opacity, maxXOverride));
+            this.solidGroup.add(GeometryBuilder.buildRevolutionRibs(a, b, sliceCount, shape, axisY, maxXOverride));
+          } else if (renderMode === 'riemann') {
+            this.solidGroup.add(GeometryBuilder.buildRevolutionSlabs(a, b, sliceCount, shape, axisY, opacity, maxXOverride));
+          }
+        } else {
+          if (renderMode === 'smooth') {
+            const mesh = GeometryBuilder.buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride);
+            this.solidGroup.add(mesh);
+          } else if (renderMode === 'hybrid') {
+            const mesh = GeometryBuilder.buildSmoothSolid(a, b, shape, rectRatio, opacity, maxXOverride);
+            const ribs = GeometryBuilder.buildWireframeRibs(a, b, sliceCount, shape, rectRatio, maxXOverride);
+            this.solidGroup.add(mesh);
+            this.solidGroup.add(ribs);
+          } else if (renderMode === 'riemann') {
+            const slabs = GeometryBuilder.buildRiemannSlabs(a, b, sliceCount, shape, rectRatio, opacity, maxXOverride);
+            this.solidGroup.add(slabs);
+          }
         }
 
         const prevCenter = this.boundingCenter.clone();
@@ -1719,11 +2262,9 @@
         const hi = Math.max(AppState.a, AppState.b);
         const x0 = lo + AppState.inspectorT * (hi - lo);
 
-        const sliceMesh = GeometryBuilder.buildInspectorSlice(
-          x0,
-          AppState.shape,
-          AppState.rectRatio
-        );
+        const sliceMesh = GeometryBuilder.isRevolutionShape(AppState.shape)
+          ? GeometryBuilder.buildRevolutionInspectorSlice(x0, AppState.shape, AppState.axisY)
+          : GeometryBuilder.buildInspectorSlice(x0, AppState.shape, AppState.rectRatio);
         this.inspectorGroup.add(sliceMesh);
       },
 
@@ -1876,8 +2417,10 @@
 
             document.getElementById('fxInput').value = preset.fx;
             document.getElementById('gxInput').value = preset.gx;
+            AppState.savedGxForWasher = preset.gx;
             document.getElementById('boundAInput').value = preset.a;
             document.getElementById('boundBInput').value = preset.b;
+            document.getElementById('axisYInput').value = preset.axisY || '0';
 
             this.setAutoBoundsMode(true);
 
@@ -1914,6 +2457,21 @@
           SceneManager.rebuildSolid(false);
         });
 
+        // Axis of Revolution Input & Quick Preset Buttons
+        document.getElementById('axisYInput').addEventListener('input', () => {
+          clearTimeout(this.debounceTimer);
+          this.debounceTimer = setTimeout(() => {
+            this.recomputeAndRender(false, AppState.autoBounds && AppState.shape === 'disc');
+          }, 160);
+        });
+
+        document.querySelectorAll('.axis-preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('axisYInput').value = btn.dataset.axis;
+            this.recomputeAndRender(true, AppState.autoBounds && AppState.shape === 'disc');
+          });
+        });
+
         // Animated Sweep Button
         document.getElementById('playSweepBtn').addEventListener('click', (e) => {
           AppState.isSweeping = !AppState.isSweeping;
@@ -1928,9 +2486,14 @@
             : 'px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition';
         });
 
-        // Cutaway Toggle
+        // Cutaway Toggle Button
         document.getElementById('cutawayToggleBtn').addEventListener('click', (e) => {
           AppState.cutaway = !AppState.cutaway;
+          if (AppState.cutaway && !AppState.showInspector) {
+            AppState.showInspector = true;
+            document.getElementById('inspectorToggle').checked = true;
+            document.getElementById('inspectorHud').classList.remove('hidden');
+          }
           e.target.textContent = `Cutaway: ${AppState.cutaway ? 'On' : 'Off'}`;
           e.target.className = AppState.cutaway
             ? 'px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition'
@@ -1938,13 +2501,13 @@
           SceneManager.rebuildSolid(false);
         });
 
-        // Solid Render Mode
+        // 3D Render Mode Switcher (Hybrid / Solid / Slabs)
         document.querySelectorAll('.mode-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             AppState.renderMode = btn.dataset.mode;
             document.querySelectorAll('.mode-btn').forEach((b) => {
-              const active = b.dataset.mode === AppState.renderMode;
-              b.className = active
+              const isActive = b.dataset.mode === AppState.renderMode;
+              b.className = isActive
                 ? 'mode-btn py-1 px-2.5 rounded-lg text-[11px] font-semibold bg-sky-500 text-slate-950 shadow transition'
                 : 'mode-btn py-1 px-2.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition';
             });
@@ -2087,10 +2650,15 @@
         let yMin = Infinity;
         let yMax = -Infinity;
 
+        if (GeometryBuilder.isRevolutionShape(AppState.shape) && Number.isFinite(AppState.axisY)) {
+          yMin = Math.min(yMin, AppState.axisY);
+          yMax = Math.max(yMax, AppState.axisY);
+        }
+
         for (let i = 0; i <= samples; i++) {
           const x = xMin + (i / samples) * (xMax - xMin);
           const yf = MathEngine.safeEval(AppState.fxCompiled, x);
-          const yg = MathEngine.safeEval(AppState.gxCompiled, x);
+          const yg = AppState.shape === 'disc' ? AppState.axisY : MathEngine.safeEval(AppState.gxCompiled, x);
           ptsF.push({ x, y: yf });
           ptsG.push({ x, y: yg });
           if (Number.isFinite(yf) && Math.abs(yf) < 1e4) {
@@ -2169,7 +2737,15 @@
         };
 
         html += `<path d="${buildPath(ptsF)}" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" />`;
-        html += `<path d="${buildPath(ptsG)}" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />`;
+        if (AppState.shape !== 'disc') {
+          html += `<path d="${buildPath(ptsG)}" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />`;
+        }
+
+        // Axis of Revolution dashed line in 2D plot
+        if (GeometryBuilder.isRevolutionShape(AppState.shape) && Number.isFinite(AppState.axisY)) {
+          const ay = mapY(AppState.axisY).toFixed(1);
+          html += `<line x1="0" y1="${ay}" x2="${W}" y2="${ay}" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="4,3" />`;
+        }
 
         // Glowing intersection dots
         (AppState.detectedRoots || []).forEach((ro) => {
@@ -2209,21 +2785,42 @@
       },
 
       selectShape(shapeKey, triggerRender = true) {
+        const prevShape = AppState.shape;
         AppState.shape = shapeKey;
+
+        const gxInputEl = document.getElementById('gxInput');
+        const lockBadge = document.getElementById('discAxisLockBadge');
+
+        if (shapeKey === 'disc' && prevShape !== 'disc') {
+          AppState.savedGxForWasher = gxInputEl.value;
+          gxInputEl.value = document.getElementById('axisYInput').value || '0';
+          gxInputEl.disabled = true;
+          lockBadge.classList.remove('hidden');
+        } else if (shapeKey !== 'disc' && prevShape === 'disc') {
+          gxInputEl.disabled = false;
+          lockBadge.classList.add('hidden');
+          if (AppState.savedGxForWasher !== undefined) {
+            gxInputEl.value = AppState.savedGxForWasher;
+          }
+        }
 
         document.querySelectorAll('.shape-card').forEach((card) => {
           const isSelected = card.dataset.shape === shapeKey;
+          const isRev = card.dataset.shape === 'disc' || card.dataset.shape === 'washer';
+          const activeClasses = isRev
+            ? 'shape-card active p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 bg-rose-500/15 border-rose-400/60 text-white'
+            : 'shape-card active p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 bg-sky-500/15 border-sky-400/60 text-white';
           card.className = isSelected
-            ? 'shape-card active p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 bg-sky-500/15 border-sky-400/60 text-white'
+            ? activeClasses
             : 'shape-card p-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 text-left transition flex items-center gap-2.5';
         });
 
         document.getElementById('rectRatioContainer').classList.toggle('hidden', shapeKey !== 'rectangle');
+        document.getElementById('revolutionAxisContainer').classList.toggle('hidden', !GeometryBuilder.isRevolutionShape(shapeKey));
         this.updateShapeDiagrams();
 
         if (triggerRender) {
-          this.updateMathHUD();
-          SceneManager.rebuildSolid(false);
+          this.recomputeAndRender(true, AppState.autoBounds);
         }
       },
 
@@ -2259,15 +2856,42 @@
             shapeSvg = `<rect x="12" y="${y}" width="56" height="${h}" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2" />`;
             break;
           }
+          case 'disc':
+            svg.innerHTML = `
+              <circle cx="40" cy="30" r="22" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2" />
+              <line x1="40" y1="30" x2="62" y2="30" stroke="#34d399" stroke-width="2" />
+              <circle cx="40" cy="30" r="2.2" fill="#fb7185" />
+              <text x="51" y="26" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono" text-anchor="middle">R</text>
+            `;
+            return;
+          case 'washer':
+            svg.innerHTML = `
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M40 7A23 23 0 1 1 40 53A23 23 0 1 1 40 7ZM40 20A10 10 0 1 0 40 40A10 10 0 1 0 40 20Z" fill="rgba(167,139,250,0.24)" stroke="#a78bfa" stroke-width="1.8" />
+              <line x1="40" y1="30" x2="63" y2="30" stroke="#34d399" stroke-width="1.8" />
+              <line x1="40" y1="30" x2="40" y2="20" stroke="#22d3ee" stroke-width="1.8" />
+              <circle cx="40" cy="30" r="2" fill="#fb7185" />
+              <text x="54" y="26" fill="#6ee7b7" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">R</text>
+              <text x="34" y="25" fill="#67e8f9" font-size="8.5" font-family="JetBrains Mono" text-anchor="end">r</text>
+            `;
+            return;
         }
         svg.innerHTML = shapeSvg + baseLine;
       },
 
       recomputeAndRender(autoFrame = false, detectIntersections = false, explicitClick = false) {
         const fxStr = document.getElementById('fxInput').value;
-        const gxStr = document.getElementById('gxInput').value;
+        const axisStr = document.getElementById('axisYInput').value;
 
         try {
+          const axisVal = MathEngine.evalScalar(axisStr);
+          AppState.axisYRaw = axisStr;
+          AppState.axisY = axisVal;
+
+          if (AppState.shape === 'disc') {
+            document.getElementById('gxInput').value = axisStr;
+          }
+
+          const gxStr = AppState.shape === 'disc' ? axisStr : document.getElementById('gxInput').value;
           const { fComp, gComp } = MathEngine.compileEquations(fxStr, gxStr);
           AppState.fxRaw = fxStr;
           AppState.gxRaw = gxStr;
@@ -2362,14 +2986,38 @@
             ? meta.integralFactorTex(rectRatio)
             : meta.integralFactorTex;
         const gxTrim = gxRaw.trim();
-        const baseExpr =
-          gxTrim === '0' || gxTrim === '0.0'
-            ? `(${fxRaw.trim()})`
-            : `|(${fxRaw.trim()}) - (${gxTrim})|`;
+        const axisTrim = AppState.axisYRaw.trim();
 
-        document.getElementById(
-          'integralFormulaDisplay'
-        ).textContent = `V = ∫[${AppState.aRaw} to ${AppState.bRaw}] ${coeff}[${baseExpr}]² dx`;
+        if (shape === 'disc') {
+          const radExpr =
+            axisTrim === '0' || axisTrim === '0.0'
+              ? `(${fxRaw.trim()})`
+              : `|(${fxRaw.trim()}) - (${axisTrim})|`;
+          document.getElementById(
+            'integralFormulaDisplay'
+          ).textContent = `V = π · ∫[${AppState.aRaw} to ${AppState.bRaw}] [${radExpr}]² dx`;
+        } else if (shape === 'washer') {
+          const r1Expr =
+            axisTrim === '0' || axisTrim === '0.0'
+              ? `(${fxRaw.trim()})`
+              : `(${fxRaw.trim()}) - (${axisTrim})`;
+          const r2Expr =
+            axisTrim === '0' || axisTrim === '0.0'
+              ? `(${gxTrim})`
+              : `(${gxTrim}) - (${axisTrim})`;
+          document.getElementById(
+            'integralFormulaDisplay'
+          ).textContent = `V = π · ∫[${AppState.aRaw} to ${AppState.bRaw}] ([${r1Expr}]² - [${r2Expr}]²) dx`;
+        } else {
+          const baseExpr =
+            gxTrim === '0' || gxTrim === '0.0'
+              ? `(${fxRaw.trim()})`
+              : `|(${fxRaw.trim()}) - (${gxTrim})|`;
+
+          document.getElementById(
+            'integralFormulaDisplay'
+          ).textContent = `V = ∫[${AppState.aRaw} to ${AppState.bRaw}] ${coeff}[${baseExpr}]² dx`;
+        }
 
         this.updateInspectorHUD();
       },
@@ -2382,10 +3030,38 @@
 
         document.getElementById('inspectorXVal').textContent = `x₀ = ${x0.toFixed(2)}`;
 
+        const lbl1 = document.getElementById('hudMetric1Label');
+        const lbl2 = document.getElementById('hudMetric2Label');
+        const lbl3 = document.getElementById('hudMetric3Label');
+
+        if (AppState.shape === 'disc') {
+          lbl1.textContent = 'Radius R(x₀)';
+          lbl2.textContent = 'Diameter 2R';
+          lbl3.textContent = 'Area A(x₀)';
+        } else if (AppState.shape === 'washer') {
+          lbl1.textContent = 'Outer R(x₀)';
+          lbl2.textContent = 'Inner r(x₀)';
+          lbl3.textContent = 'Area A(x₀)';
+        } else {
+          lbl1.textContent = 'Base s(x₀)';
+          lbl2.textContent = 'Height h(x₀)';
+          lbl3.textContent = 'Area A(x₀)';
+        }
+
         if (res.valid) {
-          document.getElementById('hudSliceBase').textContent = res.s.toFixed(3);
-          document.getElementById('hudSliceHeight').textContent = res.h.toFixed(3);
-          document.getElementById('hudSliceArea').textContent = res.area.toFixed(3);
+          if (AppState.shape === 'disc') {
+            document.getElementById('hudSliceBase').textContent = res.R.toFixed(3);
+            document.getElementById('hudSliceHeight').textContent = (2 * res.R).toFixed(3);
+            document.getElementById('hudSliceArea').textContent = res.area.toFixed(3);
+          } else if (AppState.shape === 'washer') {
+            document.getElementById('hudSliceBase').textContent = res.R.toFixed(3);
+            document.getElementById('hudSliceHeight').textContent = res.r.toFixed(3);
+            document.getElementById('hudSliceArea').textContent = res.area.toFixed(3);
+          } else {
+            document.getElementById('hudSliceBase').textContent = res.s.toFixed(3);
+            document.getElementById('hudSliceHeight').textContent = res.h.toFixed(3);
+            document.getElementById('hudSliceArea').textContent = res.area.toFixed(3);
+          }
         } else {
           document.getElementById('hudSliceBase').textContent = 'N/A';
           document.getElementById('hudSliceHeight').textContent = 'N/A';
